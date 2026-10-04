@@ -1,6 +1,7 @@
 
 
 package com.mycompany.vlag;
+import com.mycompany.vlag.modelo.Cliente;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
