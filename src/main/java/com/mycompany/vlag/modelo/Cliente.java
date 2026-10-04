@@ -1,4 +1,4 @@
-package com.mycompany.vlag;
+package com.mycompany.vlag.modelo;
 
 public class Cliente {
     private int idCliente;
