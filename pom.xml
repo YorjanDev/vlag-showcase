@@ -25,6 +25,10 @@
     <version>RELEASE240</version>
     </dependency>
         
-             
+         <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt-0.4</artifactId>
+            <version>0.4</version>
+        </dependency>
     </dependencies>
 </project>

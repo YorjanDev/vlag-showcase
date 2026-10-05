@@ -8,6 +8,6 @@ package com.mycompany.vlag.vista.modelos;
  *
  * @author Usuario
  */
-public class ObjetoTableModel {
+public class ClienteTableModel {
     
 }
