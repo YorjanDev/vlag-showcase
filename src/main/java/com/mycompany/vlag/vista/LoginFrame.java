@@ -17,10 +17,10 @@ public class LoginFrame extends javax.swing.JFrame {
      */
     public LoginFrame() {
         initComponents();
-        //setImageLabel(wallPaper, "/images/logoVlagBlanco.jpeg", 440, 420);
+        setImageLabel(wallPaper, "/images/logoVlagBlanco.jpeg", 440, 420);
     }
     
-    /private void setImageLabel(javax.swing.JLabel labelName, String root, int width, int height) {
+    private void setImageLabel(javax.swing.JLabel labelName, String root, int width, int height) {
     java.net.URL imgUrl = getClass().getResource(root);
     if (imgUrl != null) {
         javax.swing.ImageIcon image = new javax.swing.ImageIcon(imgUrl);
@@ -108,6 +108,7 @@ public class LoginFrame extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(51, 51, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        wallPaper.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logoVlagBlanco.jpeg"))); // NOI18N
         wallPaper.addPropertyChangeListener(this::wallPaperPropertyChange);
         jPanel3.add(wallPaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 420));
 
