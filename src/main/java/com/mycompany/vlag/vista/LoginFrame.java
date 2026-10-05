@@ -106,11 +106,17 @@ public class LoginFrame extends javax.swing.JFrame {
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 0, 490, 420));
 
         jPanel3.setBackground(new java.awt.Color(51, 51, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        wallPaper.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logoVlagBlanco.jpeg"))); // NOI18N
-        wallPaper.addPropertyChangeListener(this::wallPaperPropertyChange);
-        jPanel3.add(wallPaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 420));
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(wallPaper, javax.swing.GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE)
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(wallPaper, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
+        );
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 420));
 
@@ -131,10 +137,6 @@ public class LoginFrame extends javax.swing.JFrame {
     private void txt_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_passwordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txt_passwordActionPerformed
-
-    private void wallPaperPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_wallPaperPropertyChange
-        // TODO add your handling code here:
-    }//GEN-LAST:event_wallPaperPropertyChange
 
     /**
      * @param args the command line arguments
