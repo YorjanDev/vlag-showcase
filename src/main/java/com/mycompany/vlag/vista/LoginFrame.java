@@ -17,7 +17,26 @@ public class LoginFrame extends javax.swing.JFrame {
      */
     public LoginFrame() {
         initComponents();
+        //setImageLabel(wallPaper, "/images/logoVlagBlanco.jpeg", 440, 420);
     }
+    
+    /private void setImageLabel(javax.swing.JLabel labelName, String root, int width, int height) {
+    java.net.URL imgUrl = getClass().getResource(root);
+    if (imgUrl != null) {
+        javax.swing.ImageIcon image = new javax.swing.ImageIcon(imgUrl);
+        javax.swing.Icon icon = new javax.swing.ImageIcon(
+            image.getImage().getScaledInstance(
+                width, 
+                height, 
+                java.awt.Image.SCALE_SMOOTH
+            )
+        );
+        labelName.setIcon(icon);
+        this.repaint();
+    } else {
+        logger.log(java.util.logging.Level.SEVERE, "No se encontró la imagen en la ruta: {0}", root);
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,9 +56,11 @@ public class LoginFrame extends javax.swing.JFrame {
         txt_password = new javax.swing.JPasswordField();
         btn_enter = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        wallPaper = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jPanel1.setMinimumSize(new java.awt.Dimension(420, 420));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
@@ -86,15 +107,17 @@ public class LoginFrame extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(51, 51, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        wallPaper.addPropertyChangeListener(this::wallPaperPropertyChange);
+        jPanel3.add(wallPaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 420));
+
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 440, 420));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 180, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -107,6 +130,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private void txt_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_passwordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txt_passwordActionPerformed
+
+    private void wallPaperPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_wallPaperPropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_wallPaperPropertyChange
 
     /**
      * @param args the command line arguments
@@ -143,5 +170,6 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPasswordField txt_password;
     private javax.swing.JTextField txt_userName;
+    private javax.swing.JLabel wallPaper;
     // End of variables declaration//GEN-END:variables
 }
