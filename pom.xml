@@ -27,7 +27,7 @@
         
          <dependency>
             <groupId>org.mindrot</groupId>
-            <artifactId>jbcrypt-0.4</artifactId>
+            <artifactId>jbcrypt</artifactId>
             <version>0.4</version>
         </dependency>
     </dependencies>
