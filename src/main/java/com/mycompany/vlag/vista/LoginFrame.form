@@ -203,6 +203,9 @@
               <Events>
                 <EventHandler event="propertyChange" listener="java.beans.PropertyChangeListener" parameters="java.beans.PropertyChangeEvent" handler="wallPaperPropertyChange"/>
               </Events>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_CreateCodePost" type="java.lang.String" value="java.net.URL imgUrl = getClass().getResource(&quot;/images/logoVlagBlanco.jpeg&quot;);&#xa;if (imgUrl != null) {&#xa;    javax.swing.ImageIcon imgIcon = new javax.swing.ImageIcon(imgUrl);&#xa;    wallPaper.setIcon(new javax.swing.ImageIcon(&#xa;        imgIcon.getImage().getScaledInstance(440, 420, java.awt.Image.SCALE_SMOOTH)&#xa;    ));&#xa;}"/>
+              </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
                   <AbsoluteConstraints x="0" y="0" width="440" height="420"/>
