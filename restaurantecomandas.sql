@@ -6,6 +6,8 @@
 -- Tiempo de generación: 04-10-2026 a las 20:55:58
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
+CREATE DATABASE IF NOT EXISTS `restaurantecomandas`;
+USE `restaurantecomandas`;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
