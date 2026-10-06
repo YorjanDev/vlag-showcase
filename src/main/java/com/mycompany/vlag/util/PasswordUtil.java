@@ -29,14 +29,14 @@ public class PasswordUtil {
     }
 
       public static void main(String[] args) {
-        String contrasenaAdmin = "123456";
+        String contrasenaAdmin = "1234";
         String hashAdmin = hashContrasena(contrasenaAdmin);
-        System.out.println("Hash para 'admin123': " + hashAdmin);
+        System.out.println("Hash para '1234: " + hashAdmin);
         // Copia este hash para insertarlo en tu BD para el usuario 'admin'
 
         String contrasenaUsuario = "usuario123";
         String hashUsuario = hashContrasena(contrasenaUsuario);
-        System.out.println("Hash para 'usuario123': " + hashUsuario);
+        System.out.println("Hash para 'jose123': " + hashUsuario);
         // Copia este hash para insertarlo en tu BD para el usuario 'usuario'
     }
      

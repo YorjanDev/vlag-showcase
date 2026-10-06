@@ -4,6 +4,11 @@
  */
 package com.mycompany.vlag.vista;
 
+import com.mycompany.vlag.modelo.Usuario;
+import com.mycompany.vlag.servicio.AutenticacionService;
+import java.awt.Color;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Usuario
@@ -12,13 +17,59 @@ public class LoginFrameVlag extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrameVlag.class.getName());
 
-    /**
-     * Creates new form LoginFrameV
-     */
-    public LoginFrameVlag() {
-        initComponents();
+    int xmouse, ymouse;
+  public LoginFrameVlag() {
+    this.setUndecorated(true); // Quita la barra superior 
+    initComponents();
+    this.setLocationRelativeTo(null); // Centra la ventana en la pantalla
+}
+  private void ejecutarLogin() {
+    String usuario = txtUser.getText().trim();
+    String clave = new String(txtContraseña.getPassword());
+
+    // Validar placeholders o campos vacíos
+    if (usuario.isEmpty() || usuario.equals("Ingrese su nombre de usuario") || 
+        clave.isEmpty() || clave.equals("********")) {
+        
+        JOptionPane.showMessageDialog(this, 
+            "Por favor, ingrese su usuario y contraseña.", 
+            "Campos vacíos", 
+            JOptionPane.WARNING_MESSAGE);
+        return;
     }
 
+    try {
+        AutenticacionService servicio = new AutenticacionService();
+        Usuario usuarioLogueado = servicio.autenticar(usuario, clave);
+
+        if (usuarioLogueado != null) {
+            JOptionPane.showMessageDialog(this, 
+                "Bienvenido, " + usuarioLogueado.getNombre() + " (" + usuarioLogueado.getRol() + ")",
+                "Acceso Exitoso", 
+                JOptionPane.INFORMATION_MESSAGE);
+            
+            // TODO: Redirigir a la pantalla del menú principal
+            // MenuPrincipalFrame menu = new MenuPrincipalFrame(usuarioLogueado);
+            // menu.setVisible(true);
+            
+            this.dispose(); // Cierra la ventana de Login
+        } else {
+            JOptionPane.showMessageDialog(this, 
+                "Usuario o contraseña incorrectos.", 
+                "Error de Acceso", 
+                JOptionPane.ERROR_MESSAGE);
+            
+            txtContraseña.setText("");
+            txtContraseña.requestFocus();
+        }
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, 
+            "Error al conectar con la base de datos: " + e.getMessage(), 
+            "Error de Base de Datos", 
+            JOptionPane.ERROR_MESSAGE);
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -29,16 +80,169 @@ public class LoginFrameVlag extends javax.swing.JFrame {
     private void initComponents() {
 
         FondoLogin = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        LogoVlag = new javax.swing.JLabel();
+        IniciarSesionLabel = new javax.swing.JLabel();
+        UsuarioLabel = new javax.swing.JLabel();
+        ContraseñaLabel = new javax.swing.JLabel();
+        IconoUsuario = new javax.swing.JLabel();
+        IconoContraseña = new javax.swing.JLabel();
+        SeparadorContraseña = new javax.swing.JSeparator();
+        SeparadorUser = new javax.swing.JSeparator();
+        txtUser = new javax.swing.JTextField();
+        txtContraseña = new javax.swing.JPasswordField();
+        IngresarBoton = new javax.swing.JPanel();
+        txtIngresar = new javax.swing.JLabel();
+        BotonCerrar = new javax.swing.JPanel();
+        txtCerrar = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setLocationByPlatform(true);
+        setUndecorated(true);
+        setResizable(false);
 
         FondoLogin.setBackground(new java.awt.Color(255, 255, 255));
         FondoLogin.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/FondoLogoVlag.jpg"))); // NOI18N
-        FondoLogin.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 0, -1, -1));
+        LogoVlag.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LogoVlag.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/LogoVlag.jpg"))); // NOI18N
+        FondoLogin.add(LogoVlag, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, -30, 330, 510));
+
+        IniciarSesionLabel.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
+        IniciarSesionLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IniciarSesionLabel.setText("INICIAR SESIÓN");
+        FondoLogin.add(IniciarSesionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, 300, 50));
+
+        UsuarioLabel.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
+        UsuarioLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        UsuarioLabel.setText("Usuario:");
+        FondoLogin.add(UsuarioLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 140, 110, -1));
+
+        ContraseñaLabel.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
+        ContraseñaLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ContraseñaLabel.setText("Contraseña:");
+        FondoLogin.add(ContraseñaLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 280, 140, -1));
+
+        IconoUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IconoUsuario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/UserIcon.png"))); // NOI18N
+        FondoLogin.add(IconoUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 170, 50, -1));
+
+        IconoContraseña.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        IconoContraseña.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/PasswordIcon.png"))); // NOI18N
+        FondoLogin.add(IconoContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 310, -1, -1));
+
+        SeparadorContraseña.setForeground(new java.awt.Color(0, 0, 0));
+        FondoLogin.add(SeparadorContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 350, 270, 10));
+
+        SeparadorUser.setForeground(new java.awt.Color(0, 0, 0));
+        FondoLogin.add(SeparadorUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 210, 270, 10));
+
+        txtUser.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        txtUser.setForeground(new java.awt.Color(102, 102, 102));
+        txtUser.setText("Ingrese su nombre de usuario");
+        txtUser.setBorder(null);
+        txtUser.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                txtUserMousePressed(evt);
+            }
+        });
+        txtUser.addActionListener(this::txtUserActionPerformed);
+        FondoLogin.add(txtUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 170, 260, 40));
+
+        txtContraseña.setForeground(new java.awt.Color(153, 153, 153));
+        txtContraseña.setText("********");
+        txtContraseña.setBorder(null);
+        txtContraseña.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                txtContraseñaMousePressed(evt);
+            }
+        });
+        txtContraseña.addActionListener(this::txtContraseñaActionPerformed);
+        FondoLogin.add(txtContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 310, 250, 40));
+
+        IngresarBoton.setBackground(new java.awt.Color(44, 108, 217));
+        IngresarBoton.setForeground(new java.awt.Color(44, 108, 207));
+        IngresarBoton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        IngresarBoton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                IngresarBotonMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                IngresarBotonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                IngresarBotonMouseExited(evt);
+            }
+        });
+
+        txtIngresar.setFont(new java.awt.Font("SansSerif", 1, 16)); // NOI18N
+        txtIngresar.setForeground(new java.awt.Color(255, 255, 255));
+        txtIngresar.setText("Ingresar");
+        txtIngresar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        javax.swing.GroupLayout IngresarBotonLayout = new javax.swing.GroupLayout(IngresarBoton);
+        IngresarBoton.setLayout(IngresarBotonLayout);
+        IngresarBotonLayout.setHorizontalGroup(
+            IngresarBotonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(IngresarBotonLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(txtIngresar)
+                .addContainerGap(35, Short.MAX_VALUE))
+        );
+        IngresarBotonLayout.setVerticalGroup(
+            IngresarBotonLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, IngresarBotonLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(txtIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        FondoLogin.add(IngresarBoton, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 380, 130, 40));
+
+        BotonCerrar.setBackground(new java.awt.Color(255, 255, 255));
+        BotonCerrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        BotonCerrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                BotonCerrarMouseEntered(evt);
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                BotonCerrarMouseReleased(evt);
+            }
+        });
+
+        txtCerrar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        txtCerrar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtCerrar.setText("X");
+        txtCerrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        txtCerrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtCerrarMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                txtCerrarMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                txtCerrarMouseExited(evt);
+            }
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                txtCerrarMousePressed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout BotonCerrarLayout = new javax.swing.GroupLayout(BotonCerrar);
+        BotonCerrar.setLayout(BotonCerrarLayout);
+        BotonCerrarLayout.setHorizontalGroup(
+            BotonCerrarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(BotonCerrarLayout.createSequentialGroup()
+                .addComponent(txtCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 2, Short.MAX_VALUE))
+        );
+        BotonCerrarLayout.setVerticalGroup(
+            BotonCerrarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, BotonCerrarLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(txtCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        FondoLogin.add(BotonCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 40, 40));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -48,39 +252,108 @@ public class LoginFrameVlag extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(FondoLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(FondoLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 450, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    
+    private void txtUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUserActionPerformed
+        ejecutarLogin();
+    }//GEN-LAST:event_txtUserActionPerformed
+
+    private void txtCerrarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCerrarMousePressed
+        xmouse = evt.getX();
+        ymouse = evt.getY();
+    }//GEN-LAST:event_txtCerrarMousePressed
+
+    private void BotonCerrarMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonCerrarMouseReleased
+        int x = evt.getXOnScreen();
+        int y = evt.getYOnScreen();
+        this.setLocation(x - xmouse, y - ymouse);
+    }//GEN-LAST:event_BotonCerrarMouseReleased
+
+    private void txtCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCerrarMouseClicked
+       System.exit(0);
+    }//GEN-LAST:event_txtCerrarMouseClicked
+
+    private void txtCerrarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCerrarMouseEntered
+      BotonCerrar.setBackground(java.awt.Color.RED);
+      txtCerrar.setForeground(java.awt.Color.WHITE);
+    }//GEN-LAST:event_txtCerrarMouseEntered
+
+    private void BotonCerrarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonCerrarMouseEntered
+       BotonCerrar.setBackground(java.awt.Color.RED);
+    }//GEN-LAST:event_BotonCerrarMouseEntered
+
+    private void txtCerrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCerrarMouseExited
+      BotonCerrar.setBackground(java.awt.Color.WHITE); // O el color original de tu panel
+    txtCerrar.setForeground(java.awt.Color.BLACK);
+    }//GEN-LAST:event_txtCerrarMouseExited
+
+    private void IngresarBotonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IngresarBotonMouseEntered
+        IngresarBoton.setBackground(new Color(87, 140, 219));
+    }//GEN-LAST:event_IngresarBotonMouseEntered
+
+    private void IngresarBotonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IngresarBotonMouseExited
+       IngresarBoton.setBackground(new Color(44, 108, 207)); 
+    }//GEN-LAST:event_IngresarBotonMouseExited
+
+    private void txtUserMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUserMousePressed
+        if (txtUser.getText().equals("Ingrese su nombre de usuario")) {
+        txtUser.setText("");
+        txtUser.setForeground(Color.black);
+    }
+    if (String.valueOf(txtContraseña.getPassword()).isEmpty()) {
+        txtContraseña.setText("********");
+        txtContraseña.setForeground(Color.gray);
+    }
+    }//GEN-LAST:event_txtUserMousePressed
+
+    private void txtContraseñaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtContraseñaMousePressed
+        if (String.valueOf(txtContraseña.getPassword()).equals("********")) {
+        txtContraseña.setText("");
+        txtContraseña.setForeground(Color.black);
+    }
+    if (txtUser.getText().isEmpty()) {
+        txtUser.setText("Ingrese su nombre de usuario");
+        txtUser.setForeground(Color.gray);
+    };
+    }//GEN-LAST:event_txtContraseñaMousePressed
+
+    private void txtContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtContraseñaActionPerformed
+        ejecutarLogin();
+    }//GEN-LAST:event_txtContraseñaActionPerformed
+
+    private void IngresarBotonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IngresarBotonMouseClicked
+        ejecutarLogin();
+    }//GEN-LAST:event_IngresarBotonMouseClicked
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LoginFrameVlag().setVisible(true));
-    }
+    java.awt.EventQueue.invokeLater(() -> {
+        new LoginFrameVlag().setVisible(true);
+    });
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel BotonCerrar;
+    private javax.swing.JLabel ContraseñaLabel;
     private javax.swing.JPanel FondoLogin;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel IconoContraseña;
+    private javax.swing.JLabel IconoUsuario;
+    private javax.swing.JPanel IngresarBoton;
+    private javax.swing.JLabel IniciarSesionLabel;
+    private javax.swing.JLabel LogoVlag;
+    private javax.swing.JSeparator SeparadorContraseña;
+    private javax.swing.JSeparator SeparadorUser;
+    private javax.swing.JLabel UsuarioLabel;
+    private javax.swing.JLabel txtCerrar;
+    private javax.swing.JPasswordField txtContraseña;
+    private javax.swing.JLabel txtIngresar;
+    private javax.swing.JTextField txtUser;
     // End of variables declaration//GEN-END:variables
 }
