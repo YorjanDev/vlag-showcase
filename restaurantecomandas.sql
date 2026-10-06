@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Oct 06, 2026 at 04:54 PM
+-- Generation Time: Oct 06, 2026 at 05:29 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -71,7 +71,7 @@ CREATE TABLE `empleado` (
 --
 
 INSERT INTO `empleado` (`id_empleado`, `nombre`, `telefono`, `cedula_empleado`, `direccion`, `usuario`, `contrasena`, `rol`, `estado`) VALUES
-(1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$10$wT8K8U9S7b7i2xY8X9vUde3G2M7P7N5J4K3L2M1N0O9P8Q7R6S5T6', 'Administrador', 'Activo'),
+(1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$12$vmRQUy7ws7B4KnlVG5eibua2wHkBDoKztiB2SNMiPepQawpHBliti', 'Administrador', 'Activo'),
 (2, 'Jose gonzales', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', 'jose123', 'empleado', 'Activo');
 
 -- --------------------------------------------------------
