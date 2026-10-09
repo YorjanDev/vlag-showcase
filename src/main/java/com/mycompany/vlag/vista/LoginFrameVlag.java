@@ -43,15 +43,9 @@ public class LoginFrameVlag extends javax.swing.JFrame {
         Usuario usuarioLogueado = servicio.autenticar(usuario, clave);
 
         if (usuarioLogueado != null) {
-            JOptionPane.showMessageDialog(this, 
-                "Bienvenido, " + usuarioLogueado.getNombre() + " (" + usuarioLogueado.getRol() + ")",
-                "Acceso Exitoso", 
-                JOptionPane.INFORMATION_MESSAGE);
-            
-            // TODO: Redirigir a la pantalla del menú principal
-            // MenuPrincipalFrame menu = new MenuPrincipalFrame(usuarioLogueado);
-            // menu.setVisible(true);
-            
+            DashboardFrame dashboard = new DashboardFrame(usuarioLogueado);
+            dashboard.setVisible(true);
+
             this.dispose(); // Cierra la ventana de Login
         } else {
             JOptionPane.showMessageDialog(this, 
