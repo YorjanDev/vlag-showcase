@@ -110,7 +110,10 @@ public class LoginFrameVlag extends javax.swing.JFrame {
         IniciarSesionLabel.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
         IniciarSesionLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         IniciarSesionLabel.setText("INICIAR SESIÓN");
-        FondoLogin.add(IniciarSesionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, 300, 50));
+        IniciarSesionLabel.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        IniciarSesionLabel.setMaximumSize(new java.awt.Dimension(320, 47));
+        IniciarSesionLabel.setMinimumSize(new java.awt.Dimension(320, 47));
+        FondoLogin.add(IniciarSesionLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 460, 50));
 
         UsuarioLabel.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
         UsuarioLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
