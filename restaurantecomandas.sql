@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Oct 06, 2026 at 05:29 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 09-10-2026 a las 04:40:12
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,14 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `restaurantecomandas`
+-- Base de datos: `restaurantecomandas`
 --
-
+CREATE DATABASE IF NOT EXISTS restaurantecomandas;
+USE restaurantecomandas;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `categoria`
+-- Estructura de tabla para la tabla `categoria`
 --
 
 CREATE TABLE `categoria` (
@@ -36,7 +37,7 @@ CREATE TABLE `categoria` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `detalle_pedido`
+-- Estructura de tabla para la tabla `detalle_pedido`
 --
 
 CREATE TABLE `detalle_pedido` (
@@ -51,9 +52,10 @@ CREATE TABLE `detalle_pedido` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `empleado`
+-- Estructura de tabla para la tabla `empleado`
 --
 
+DROP TABLE IF EXISTS `empleado`;
 CREATE TABLE `empleado` (
   `id_empleado` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
@@ -67,17 +69,18 @@ CREATE TABLE `empleado` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `empleado`
+-- Volcado de datos para la tabla `empleado`
 --
 
 INSERT INTO `empleado` (`id_empleado`, `nombre`, `telefono`, `cedula_empleado`, `direccion`, `usuario`, `contrasena`, `rol`, `estado`) VALUES
-(1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$12$vmRQUy7ws7B4KnlVG5eibua2wHkBDoKztiB2SNMiPepQawpHBliti', 'Administrador', 'Activo'),
-(2, 'Jose gonzales', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', 'jose123', 'empleado', 'Activo');
+(1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'Administrador', 'Activo'),
+(2, 'Jose gonzales', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'empleado', 'Activo'),
+(3, 'neyris', '04146825843', '32384268', 'sur america', 'neyris', '$2a$12$w3NRq1rGEraHMALiMhn2MuEHSYh2PEsjMvqvTtelEnuC7pfYyJRmW', 'empleado', 'Activo');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `factura`
+-- Estructura de tabla para la tabla `factura`
 --
 
 CREATE TABLE `factura` (
@@ -94,7 +97,7 @@ CREATE TABLE `factura` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `gestion_cliente`
+-- Estructura de tabla para la tabla `gestion_cliente`
 --
 
 CREATE TABLE `gestion_cliente` (
@@ -107,7 +110,7 @@ CREATE TABLE `gestion_cliente` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `gestion_cliente`
+-- Volcado de datos para la tabla `gestion_cliente`
 --
 
 INSERT INTO `gestion_cliente` (`id_cliente`, `nombre`, `apellido`, `cedula`, `direccion`, `telefono`) VALUES
@@ -117,7 +120,7 @@ INSERT INTO `gestion_cliente` (`id_cliente`, `nombre`, `apellido`, `cedula`, `di
 -- --------------------------------------------------------
 
 --
--- Table structure for table `mesa`
+-- Estructura de tabla para la tabla `mesa`
 --
 
 CREATE TABLE `mesa` (
@@ -131,7 +134,7 @@ CREATE TABLE `mesa` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pedido`
+-- Estructura de tabla para la tabla `pedido`
 --
 
 CREATE TABLE `pedido` (
@@ -147,7 +150,7 @@ CREATE TABLE `pedido` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `producto`
+-- Estructura de tabla para la tabla `producto`
 --
 
 CREATE TABLE `producto` (
@@ -162,7 +165,7 @@ CREATE TABLE `producto` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tasa_cambio`
+-- Estructura de tabla para la tabla `tasa_cambio`
 --
 
 CREATE TABLE `tasa_cambio` (
@@ -172,7 +175,7 @@ CREATE TABLE `tasa_cambio` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `tasa_cambio`
+-- Volcado de datos para la tabla `tasa_cambio`
 --
 
 INSERT INTO `tasa_cambio` (`id_tasa`, `valor_bs_por_usd`, `fecha_actualizacion`) VALUES
@@ -180,17 +183,17 @@ INSERT INTO `tasa_cambio` (`id_tasa`, `valor_bs_por_usd`, `fecha_actualizacion`)
 (2, 845.45, '2026-10-04 14:52:01');
 
 --
--- Indexes for dumped tables
+-- Índices para tablas volcadas
 --
 
 --
--- Indexes for table `categoria`
+-- Indices de la tabla `categoria`
 --
 ALTER TABLE `categoria`
   ADD PRIMARY KEY (`id_categoria`);
 
 --
--- Indexes for table `detalle_pedido`
+-- Indices de la tabla `detalle_pedido`
 --
 ALTER TABLE `detalle_pedido`
   ADD PRIMARY KEY (`id_detalle`),
@@ -198,14 +201,14 @@ ALTER TABLE `detalle_pedido`
   ADD KEY `id_producto` (`id_producto`);
 
 --
--- Indexes for table `empleado`
+-- Indices de la tabla `empleado`
 --
 ALTER TABLE `empleado`
   ADD PRIMARY KEY (`id_empleado`),
   ADD UNIQUE KEY `usuario` (`usuario`);
 
 --
--- Indexes for table `factura`
+-- Indices de la tabla `factura`
 --
 ALTER TABLE `factura`
   ADD PRIMARY KEY (`id_factura`),
@@ -213,20 +216,20 @@ ALTER TABLE `factura`
   ADD KEY `id_tasa` (`id_tasa`);
 
 --
--- Indexes for table `gestion_cliente`
+-- Indices de la tabla `gestion_cliente`
 --
 ALTER TABLE `gestion_cliente`
   ADD PRIMARY KEY (`id_cliente`);
 
 --
--- Indexes for table `mesa`
+-- Indices de la tabla `mesa`
 --
 ALTER TABLE `mesa`
   ADD PRIMARY KEY (`id_mesa`),
   ADD UNIQUE KEY `numero_mesa` (`numero_mesa`);
 
 --
--- Indexes for table `pedido`
+-- Indices de la tabla `pedido`
 --
 ALTER TABLE `pedido`
   ADD PRIMARY KEY (`id_pedido`),
@@ -235,96 +238,96 @@ ALTER TABLE `pedido`
   ADD KEY `id_cliente` (`id_cliente`);
 
 --
--- Indexes for table `producto`
+-- Indices de la tabla `producto`
 --
 ALTER TABLE `producto`
   ADD PRIMARY KEY (`id_producto`),
   ADD KEY `id_categoria` (`id_categoria`);
 
 --
--- Indexes for table `tasa_cambio`
+-- Indices de la tabla `tasa_cambio`
 --
 ALTER TABLE `tasa_cambio`
   ADD PRIMARY KEY (`id_tasa`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT de las tablas volcadas
 --
 
 --
--- AUTO_INCREMENT for table `categoria`
+-- AUTO_INCREMENT de la tabla `categoria`
 --
 ALTER TABLE `categoria`
   MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `detalle_pedido`
+-- AUTO_INCREMENT de la tabla `detalle_pedido`
 --
 ALTER TABLE `detalle_pedido`
   MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `empleado`
+-- AUTO_INCREMENT de la tabla `empleado`
 --
 ALTER TABLE `empleado`
-  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `factura`
+-- AUTO_INCREMENT de la tabla `factura`
 --
 ALTER TABLE `factura`
   MODIFY `id_factura` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `gestion_cliente`
+-- AUTO_INCREMENT de la tabla `gestion_cliente`
 --
 ALTER TABLE `gestion_cliente`
   MODIFY `id_cliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `mesa`
+-- AUTO_INCREMENT de la tabla `mesa`
 --
 ALTER TABLE `mesa`
   MODIFY `id_mesa` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `pedido`
+-- AUTO_INCREMENT de la tabla `pedido`
 --
 ALTER TABLE `pedido`
   MODIFY `id_pedido` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `producto`
+-- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
   MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `tasa_cambio`
+-- AUTO_INCREMENT de la tabla `tasa_cambio`
 --
 ALTER TABLE `tasa_cambio`
   MODIFY `id_tasa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- Constraints for dumped tables
+-- Restricciones para tablas volcadas
 --
 
 --
--- Constraints for table `detalle_pedido`
+-- Filtros para la tabla `detalle_pedido`
 --
 ALTER TABLE `detalle_pedido`
   ADD CONSTRAINT `detalle_pedido_ibfk_1` FOREIGN KEY (`id_pedido`) REFERENCES `pedido` (`id_pedido`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `detalle_pedido_ibfk_2` FOREIGN KEY (`id_producto`) REFERENCES `producto` (`id_producto`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `factura`
+-- Filtros para la tabla `factura`
 --
 ALTER TABLE `factura`
   ADD CONSTRAINT `factura_ibfk_1` FOREIGN KEY (`id_pedido`) REFERENCES `pedido` (`id_pedido`) ON UPDATE CASCADE,
   ADD CONSTRAINT `factura_ibfk_2` FOREIGN KEY (`id_tasa`) REFERENCES `tasa_cambio` (`id_tasa`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `pedido`
+-- Filtros para la tabla `pedido`
 --
 ALTER TABLE `pedido`
   ADD CONSTRAINT `pedido_ibfk_1` FOREIGN KEY (`id_empleado`) REFERENCES `empleado` (`id_empleado`) ON DELETE SET NULL ON UPDATE CASCADE,
@@ -332,7 +335,7 @@ ALTER TABLE `pedido`
   ADD CONSTRAINT `pedido_ibfk_3` FOREIGN KEY (`id_cliente`) REFERENCES `gestion_cliente` (`id_cliente`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `producto`
+-- Filtros para la tabla `producto`
 --
 ALTER TABLE `producto`
   ADD CONSTRAINT `producto_ibfk_1` FOREIGN KEY (`id_categoria`) REFERENCES `categoria` (`id_categoria`) ON UPDATE CASCADE;
