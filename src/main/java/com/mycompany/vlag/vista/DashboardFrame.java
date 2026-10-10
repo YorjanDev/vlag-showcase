@@ -17,7 +17,25 @@ public class DashboardFrame extends javax.swing.JFrame {
     public DashboardFrame(Usuario usuario) {
     this.usuarioActual = usuario;
     initComponents();
+    this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     this.setLocationRelativeTo(null);
+ 
+        
+      // Forzar actualización de tamaño al maximizar
+        java.awt.Dimension pantalla = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+        
+        // Actualizar posiciones y tamaños usando AbsoluteConstraints
+        BarraModulos.setBounds(0, HeaderLogos.getHeight(), BarraModulos.getWidth(), pantalla.height - HeaderLogos.getHeight());
+        
+        int anchoRestante = pantalla.width - BarraModulos.getWidth();
+        HeaderLogos.setBounds(BarraModulos.getWidth(), 0, anchoRestante, HeaderLogos.getHeight());
+        
+        jPanel3.setBounds(
+            BarraModulos.getWidth() + 20, 
+            HeaderLogos.getHeight() + 20, 
+            anchoRestante - 40, 
+            pantalla.height - HeaderLogos.getHeight() - 80
+        );
 }
 
     /**
@@ -25,6 +43,8 @@ public class DashboardFrame extends javax.swing.JFrame {
      */
     public DashboardFrame() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -38,48 +58,61 @@ public class DashboardFrame extends javax.swing.JFrame {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jEditorPane1 = new javax.swing.JEditorPane();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        FondoDashboard = new javax.swing.JPanel();
+        BarraModulos = new javax.swing.JPanel();
+        HeaderLogos = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
 
         jScrollPane1.setViewportView(jEditorPane1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("textoPrueba");
+        FondoDashboard.setBackground(new java.awt.Color(241, 245, 248));
+        FondoDashboard.setToolTipText("");
+        FondoDashboard.setPreferredSize(new java.awt.Dimension(1200, 750));
+        FondoDashboard.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(jLabel1)
-                .addContainerGap(17, Short.MAX_VALUE))
+        BarraModulos.setBackground(new java.awt.Color(27, 56, 134));
+        BarraModulos.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        BarraModulos.setPreferredSize(new java.awt.Dimension(200, 0));
+
+        javax.swing.GroupLayout BarraModulosLayout = new javax.swing.GroupLayout(BarraModulos);
+        BarraModulos.setLayout(BarraModulosLayout);
+        BarraModulosLayout.setHorizontalGroup(
+            BarraModulosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 196, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(jLabel1)
-                .addContainerGap(43, Short.MAX_VALUE))
+        BarraModulosLayout.setVerticalGroup(
+            BarraModulosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 626, Short.MAX_VALUE)
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(142, 142, 142)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(158, Short.MAX_VALUE))
+        FondoDashboard.add(BarraModulos, java.awt.BorderLayout.WEST);
+        BarraModulos.getAccessibleContext().setAccessibleName("");
+
+        HeaderLogos.setBackground(new java.awt.Color(255, 255, 255));
+        HeaderLogos.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        HeaderLogos.setToolTipText("");
+
+        javax.swing.GroupLayout HeaderLogosLayout = new javax.swing.GroupLayout(HeaderLogos);
+        HeaderLogos.setLayout(HeaderLogosLayout);
+        HeaderLogosLayout.setHorizontalGroup(
+            HeaderLogosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(77, 77, 77)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(123, Short.MAX_VALUE))
+        HeaderLogosLayout.setVerticalGroup(
+            HeaderLogosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 116, Short.MAX_VALUE)
         );
+
+        FondoDashboard.add(HeaderLogos, java.awt.BorderLayout.NORTH);
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        jPanel3.setLayout(new java.awt.CardLayout());
+        FondoDashboard.add(jPanel3, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(FondoDashboard, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -110,9 +143,11 @@ public class DashboardFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel BarraModulos;
+    private javax.swing.JPanel FondoDashboard;
+    private javax.swing.JPanel HeaderLogos;
     private javax.swing.JEditorPane jEditorPane1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
