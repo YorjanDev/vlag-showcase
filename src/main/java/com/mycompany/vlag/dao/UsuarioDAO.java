@@ -84,7 +84,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
             sentencia.setString(4, usuario.getUsuario());
             sentencia.setString(5, claveHash);
             sentencia.setString(6, usuario.getRol());
-            sentencia.setString(7, usuario.getEstado() != null ? usuario.getEstado() : "activo");
+            sentencia.setString(7, usuario.getEstado() != null ? usuario.getEstado() : "Activo");
 
             return sentencia.executeUpdate() > 0;
         }
@@ -122,8 +122,8 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
         }
     }
 
-    public boolean eliminarUsuario(int idEmpleado) throws SQLException {
-        String sql = "DELETE FROM empleado WHERE id_empleado = ?";
+    public boolean desactivarUsuario(int idEmpleado) throws SQLException {
+        String sql = "UPDATE empleado SET estado = 'Inactivo' WHERE id_empleado = ?";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -131,6 +131,32 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
             sentencia.setInt(1, idEmpleado);
             return sentencia.executeUpdate() > 0;
         }
+    }
+
+    public Usuario obtenerPorId(int idEmpleado) throws SQLException {
+        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, usuario, rol, estado " +
+                     "FROM empleado WHERE id_empleado = ?";
+
+        try (Connection conexion = DatabaseManager.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+
+            sentencia.setInt(1, idEmpleado);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
+                    Usuario usuario = new Usuario();
+                    usuario.setIdEmpleado(resultado.getInt("id_empleado"));
+                    usuario.setNombre(resultado.getString("nombre"));
+                    usuario.setCedulaEmpleado(resultado.getString("cedula_empleado"));
+                    usuario.setTelefono(resultado.getString("telefono"));
+                    usuario.setUsuario(resultado.getString("usuario"));
+                    usuario.setRol(resultado.getString("rol"));
+                    usuario.setEstado(resultado.getString("estado"));
+                    return usuario;
+                }
+            }
+        }
+        return null;
     }
 
     public List<Usuario> obtenerTodosLosUsuarios() throws SQLException {
@@ -170,6 +196,31 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
 
             sentencia.setString(1, nombreUsuario);
             
+            if (idExcluir > 0) {
+                sentencia.setInt(2, idExcluir);
+            }
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
+                    return resultado.getInt(1) > 0;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean existeCedula(String cedula, int idExcluir) throws SQLException {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM empleado WHERE cedula_empleado = ?");
+
+        if (idExcluir > 0) {
+            sql.append(" AND id_empleado != ?");
+        }
+
+        try (Connection conexion = DatabaseManager.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(sql.toString())) {
+
+            sentencia.setString(1, cedula);
+
             if (idExcluir > 0) {
                 sentencia.setInt(2, idExcluir);
             }
