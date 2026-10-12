@@ -5,6 +5,7 @@ import com.mycompany.vlag.dao.TasaCambioDAO;
 import com.mycompany.vlag.dao.UsuarioDAO;
 import com.mycompany.vlag.modelo.ComandaPendiente;
 import com.mycompany.vlag.modelo.Factura;
+import com.mycompany.vlag.modelo.InformeCierreCaja;
 import com.mycompany.vlag.modelo.TasaCambio;
 import com.mycompany.vlag.modelo.Usuario;
 import com.mycompany.vlag.util.AuditoriaUtil;
@@ -135,8 +136,8 @@ public class FacturacionService {
     }
 
     // Cierre de caja e informe diario
-    public Map<String, Object> consolidarCierreCaja(LocalDate fecha, BigDecimal fondoInicialUsd, 
-                                                    int idResponsable) throws SQLException {
+    public com.mycompany.vlag.modelo.InformeCierreCaja consolidarCierreCaja(LocalDate fecha, BigDecimal fondoInicialUsd, 
+                                                                            int idResponsable) throws SQLException {
         if (fondoInicialUsd == null || fondoInicialUsd.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("El fondo inicial de caja no puede ser negativo.");
         }
@@ -156,14 +157,7 @@ public class FacturacionService {
 
         BigDecimal saldoFinalCajaUsd = fondoInicialUsd.add(granTotalVentasUsd);
 
-        Map<String, Object> informe = new LinkedHashMap<>();
-        informe.put("fecha", fecha);
-        informe.put("fondoInicialUsd", fondoInicialUsd);
-        informe.put("ventasPorMetodo", ventasPorMetodo);
-        informe.put("totalVentasUsd", granTotalVentasUsd);
-        informe.put("totalVentasBs", granTotalVentasBs);
-        informe.put("ivaRecaudadoUsd", ivaEstimadoUsd);
-        informe.put("saldoFinalCajaUsd", saldoFinalCajaUsd);
+        List<Factura> facturasDelDia = facturaDAO.obtenerFacturasPorFecha(fecha);
 
         AuditoriaUtil.registrar(
             idResponsable, 
@@ -172,6 +166,11 @@ public class FacturacionService {
             granTotalVentasUsd.toPlainString() + " (Bs. " + granTotalVentasBs.toPlainString() + ")"
         );
 
+        InformeCierreCaja informe = new InformeCierreCaja(
+            fecha, fondoInicialUsd, ventasPorMetodo, 
+            granTotalVentasUsd, granTotalVentasBs, ivaEstimadoUsd, saldoFinalCajaUsd
+        );
+        informe.setFacturasDelDia(facturasDelDia);
         return informe;
     }
 
