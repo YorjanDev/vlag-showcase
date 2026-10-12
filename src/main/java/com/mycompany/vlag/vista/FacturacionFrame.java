@@ -262,8 +262,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
                                         .addGap(8, 8, 8)
                                         .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                .addGap(42, 42, 42)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
@@ -282,7 +281,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
                         .addComponent(lblTotalUsd)
                         .addGap(18, 18, 18)
                         .addComponent(lblTotalBs)))
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
         pnlEmitirFacturaLayout.setVerticalGroup(
             pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -296,13 +295,10 @@ public class FacturacionFrame extends javax.swing.JFrame {
                     .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblInfoCliente)
-                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(101, 101, 101)
-                        .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(12, 12, 12)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(metodopag)
@@ -422,7 +418,6 @@ public class FacturacionFrame extends javax.swing.JFrame {
         });
 
         cmbVistaCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        cmbVistaCierre.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Comandas Cobradas Hoy", "Resumen por Métodos" }));
         cmbVistaCierre.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbVistaCierreActionPerformed(evt);
