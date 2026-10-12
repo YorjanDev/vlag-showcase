@@ -61,6 +61,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         FondoDashboard = new javax.swing.JPanel();
         BarraModulos = new javax.swing.JPanel();
         HeaderLogos = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
 
         jScrollPane1.setViewportView(jEditorPane1);
@@ -84,25 +85,33 @@ public class DashboardFrame extends javax.swing.JFrame {
         );
         BarraModulosLayout.setVerticalGroup(
             BarraModulosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 626, Short.MAX_VALUE)
+            .addGap(0, 840, Short.MAX_VALUE)
         );
 
         FondoDashboard.add(BarraModulos, java.awt.BorderLayout.WEST);
         BarraModulos.getAccessibleContext().setAccessibleName("");
 
-        HeaderLogos.setBackground(new java.awt.Color(255, 255, 255));
+        HeaderLogos.setBackground(new java.awt.Color(244, 251, 250));
         HeaderLogos.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         HeaderLogos.setToolTipText("");
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/LogoHeader-removebg-preview.png"))); // NOI18N
+        jLabel1.setText("jLabel1");
 
         javax.swing.GroupLayout HeaderLogosLayout = new javax.swing.GroupLayout(HeaderLogos);
         HeaderLogos.setLayout(HeaderLogosLayout);
         HeaderLogosLayout.setHorizontalGroup(
             HeaderLogosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(HeaderLogosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 257, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(933, Short.MAX_VALUE))
         );
         HeaderLogosLayout.setVerticalGroup(
             HeaderLogosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 116, Short.MAX_VALUE)
+            .addGroup(HeaderLogosLayout.createSequentialGroup()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         FondoDashboard.add(HeaderLogos, java.awt.BorderLayout.NORTH);
@@ -147,6 +156,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JPanel FondoDashboard;
     private javax.swing.JPanel HeaderLogos;
     private javax.swing.JEditorPane jEditorPane1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
