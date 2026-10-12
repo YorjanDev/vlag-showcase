@@ -180,6 +180,61 @@ public class FacturaDAO {
         return resultados;
     }
 
+    // Facturas y comandas pagadas en una fecha específica para detalle de cierre
+    public List<Factura> obtenerFacturasPorFecha(LocalDate fecha) throws SQLException {
+        List<Factura> lista = new ArrayList<>();
+        String sql = "SELECT f.id_factura, f.id_pedido, f.id_tasa, f.fecha_pago, f.total_usd, f.total_bs, " +
+                     "       f.metodo_pago, f.estado_pago, " +
+                     "       CONCAT(c.nombre, ' ', c.apellido) AS nombre_cliente, " +
+                     "       c.cedula AS cedula_cliente, " +
+                     "       m.numero_mesa, " +
+                     "       t.valor_bs_por_usd AS valor_tasa " +
+                     "FROM factura f " +
+                     "JOIN pedido p ON f.id_pedido = p.id_pedido " +
+                     "JOIN gestion_cliente c ON p.id_cliente = c.id_cliente " +
+                     "LEFT JOIN mesa m ON p.id_mesa = m.id_mesa " +
+                     "JOIN tasa_cambio t ON f.id_tasa = t.id_tasa " +
+                     "WHERE DATE(f.fecha_pago) = ? AND f.estado_pago = 'Pagado' " +
+                     "ORDER BY f.fecha_pago ASC";
+
+        try (Connection con = DatabaseManager.obtenerConexion();
+             PreparedStatement stmt = con.prepareStatement(sql)) {
+
+            stmt.setDate(1, java.sql.Date.valueOf(fecha));
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Factura f = new Factura();
+                    f.setIdFactura(rs.getInt("id_factura"));
+                    f.setIdPedido(rs.getInt("id_pedido"));
+                    f.setIdTasa(rs.getInt("id_tasa"));
+
+                    Timestamp ts = rs.getTimestamp("fecha_pago");
+                    if (ts != null) {
+                        f.setFechaPago(ts.toLocalDateTime());
+                    }
+
+                    f.setTotalUsd(rs.getBigDecimal("total_usd"));
+                    f.setTotalBs(rs.getBigDecimal("total_bs"));
+                    f.setMetodoPago(rs.getString("metodo_pago"));
+                    f.setEstadoPago(rs.getString("estado_pago"));
+
+                    f.setNombreCliente(rs.getString("nombre_cliente"));
+                    f.setCedulaCliente(String.valueOf(rs.getInt("cedula_cliente")));
+
+                    int numMesa = rs.getInt("numero_mesa");
+                    if (!rs.wasNull()) {
+                        f.setNumeroMesa(numMesa);
+                    }
+
+                    f.setValorTasaBcv(rs.getBigDecimal("valor_tasa"));
+                    lista.add(f);
+                }
+            }
+        }
+        return lista;
+    }
+
     // Obtener los productos consumidos en una comanda
     public List<Object[]> obtenerItemsConsumoPedido(int idPedido) throws SQLException {
         List<Object[]> items = new ArrayList<>();

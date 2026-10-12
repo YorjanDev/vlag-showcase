@@ -1,45 +1,77 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package com.mycompany.vlag.vista;
 
 import com.mycompany.vlag.modelo.ComandaPendiente;
 import com.mycompany.vlag.modelo.Factura;
+import com.mycompany.vlag.modelo.InformeCierreCaja;
 import com.mycompany.vlag.modelo.TasaCambio;
 import com.mycompany.vlag.servicio.FacturacionService;
 import com.mycompany.vlag.servicio.TasaCambioService;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 /**
- *
- * @author robin
+ * Vista principal de Facturación y Pagos (Módulo 2.2.4).
+ * Cumple con la arquitectura por capas y las directrices de AGENTS.md.
+ * 
+ * @author Robinson Leon
  */
 public class FacturacionFrame extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FacturacionFrame.class.getName());
 
     private final FacturacionService facturacionService = new FacturacionService();
-    private final TasaCambioService tasaService = new TasaCambioService();
+    private final TasaCambioService tasaCambioService = new TasaCambioService();
+
+    private static final DecimalFormat FORMATO_NUMERO = new DecimalFormat("#,##0.00", new DecimalFormatSymbols(Locale.US));
+
     private int idEmpleadoSesion = 1;
 
     private List<ComandaPendiente> listaComandas = new ArrayList<>();
+    private List<Factura> listaHistorial = new ArrayList<>();
     private BigDecimal subtotalActualUsd = BigDecimal.ZERO;
+
+    public String formatearUsd(BigDecimal monto) {
+        if (monto == null) return "$ 0.00";
+        return "$ " + FORMATO_NUMERO.format(monto);
+    }
+
+    public String formatearBs(BigDecimal monto) {
+        if (monto == null) return "Bs. 0.00";
+        return "Bs. " + FORMATO_NUMERO.format(monto);
+    }
 
     public FacturacionFrame() {
         initComponents();
         this.setLocationRelativeTo(null);
-        configurarTablaConsumo();
+        configurarTablas();
         configurarAspectoBotones();
         cargarMetodosPago();
-        initEventosEmitirFactura();
+        initEventos();
         cargarComandasPendientes();
         cargarTasaVigente();
+        cargarHistorialFacturas();
+        ejecutarCierreCaja();
     }
 
     /**
@@ -53,14 +85,6 @@ public class FacturacionFrame extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jTabbedPane1 = new javax.swing.JTabbedPane();
-        pnlHistorialFacturas = new javax.swing.JPanel();
-        pnlTasaBCV = new javax.swing.JPanel();
-        lblTituloTasa = new javax.swing.JLabel();
-        lblTasaActual = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtNuevaTasa = new javax.swing.JTextField();
-        btnActualizarTasa = new javax.swing.JButton();
-        pnlCierreCaja = new javax.swing.JPanel();
         pnlEmitirFactura = new javax.swing.JPanel();
         tituloemitirfactura = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -69,14 +93,43 @@ public class FacturacionFrame extends javax.swing.JFrame {
         lblInfoCliente = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblConsumo = new javax.swing.JTable();
+        btnCobrar = new javax.swing.JButton();
         metodopag = new javax.swing.JLabel();
         cmbMetodoPago = new javax.swing.JComboBox<>();
         chkIva = new javax.swing.JCheckBox();
-        btnCobrar = new javax.swing.JButton();
         lblSubtotal = new javax.swing.JLabel();
         lblIva = new javax.swing.JLabel();
         lblTotalUsd = new javax.swing.JLabel();
         lblTotalBs = new javax.swing.JLabel();
+        pnlTasaBCV = new javax.swing.JPanel();
+        lblTituloTasa = new javax.swing.JLabel();
+        lblTasaActual = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtNuevaTasa = new javax.swing.JTextField();
+        btnActualizarTasa = new javax.swing.JButton();
+        pnlCierreCaja = new javax.swing.JPanel();
+        lblTituloCierre = new javax.swing.JLabel();
+        lblSubtituloCierre = new javax.swing.JLabel();
+        lblFondoInicial = new javax.swing.JLabel();
+        txtFondoInicial = new javax.swing.JTextField();
+        btnCalcularCierre = new javax.swing.JButton();
+        cmbVistaCierre = new javax.swing.JComboBox<>();
+        jScrollPaneCierre = new javax.swing.JScrollPane();
+        tblCierreMetodos = new javax.swing.JTable();
+        lblCierreTotalVentasUsd = new javax.swing.JLabel();
+        lblCierreTotalVentasBs = new javax.swing.JLabel();
+        lblCierreIvaEstimado = new javax.swing.JLabel();
+        lblCierreSaldoFinal = new javax.swing.JLabel();
+        pnlHistorialFacturas = new javax.swing.JPanel();
+        lblTituloHistorial = new javax.swing.JLabel();
+        lblBuscarHistorial = new javax.swing.JLabel();
+        txtBuscarHistorial = new javax.swing.JTextField();
+        btnBuscarHistorial = new javax.swing.JButton();
+        btnRefrescarHistorial = new javax.swing.JButton();
+        btnAnularFactura = new javax.swing.JButton();
+        jScrollPaneHistorial = new javax.swing.JScrollPane();
+        tblHistorialFacturas = new javax.swing.JTable();
+        lblNotaHistorial = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -86,20 +139,187 @@ public class FacturacionFrame extends javax.swing.JFrame {
         jPanel1.setPreferredSize(new java.awt.Dimension(1200, 750));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        pnlHistorialFacturas.setBackground(new java.awt.Color(255, 255, 255));
+        pnlEmitirFactura.setBackground(new java.awt.Color(255, 255, 255));
 
-        javax.swing.GroupLayout pnlHistorialFacturasLayout = new javax.swing.GroupLayout(pnlHistorialFacturas);
-        pnlHistorialFacturas.setLayout(pnlHistorialFacturasLayout);
-        pnlHistorialFacturasLayout.setHorizontalGroup(
-            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 740, Short.MAX_VALUE)
+        tituloemitirfactura.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        tituloemitirfactura.setForeground(new java.awt.Color(33, 47, 61));
+        tituloemitirfactura.setText("EMISIÓN Y COBRO DE FACTURA");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(44, 62, 80));
+        jLabel3.setText("Comandas Pendientes:");
+
+        cmbComandas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbComandasActionPerformed(evt);
+            }
+        });
+
+        btnRefrescarComandas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRefrescarComandas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
+        btnRefrescarComandas.setText("Refrescar");
+        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRefrescarComandas.setIconTextGap(6);
+        btnRefrescarComandas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefrescarComandasActionPerformed(evt);
+            }
+        });
+
+        lblInfoCliente.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblInfoCliente.setForeground(new java.awt.Color(79, 91, 116));
+        lblInfoCliente.setText("Cliente: Seleccione una comanda");
+
+        tblConsumo.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Platillo / Producto", "Cant.", "P. Unit ($)", "Subtotal ($)"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblConsumo.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(tblConsumo);
+
+        btnCobrar.setBackground(new java.awt.Color(39, 174, 96));
+        btnCobrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCobrar.setForeground(new java.awt.Color(255, 255, 255));
+        btnCobrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cobrar.png"))); // NOI18N
+        btnCobrar.setText("PROCESAR COBRO");
+        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnCobrar.setIconTextGap(10);
+        btnCobrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCobrarActionPerformed(evt);
+            }
+        });
+
+        metodopag.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        metodopag.setForeground(new java.awt.Color(44, 62, 80));
+        metodopag.setText("Método de Pago:");
+
+        cmbMetodoPago.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbMetodoPagoActionPerformed(evt);
+            }
+        });
+
+        chkIva.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        chkIva.setForeground(new java.awt.Color(44, 62, 80));
+        chkIva.setSelected(true);
+        chkIva.setText("Aplicar IVA (16%)");
+        chkIva.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkIvaActionPerformed(evt);
+            }
+        });
+
+        lblSubtotal.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblSubtotal.setForeground(new java.awt.Color(44, 62, 80));
+        lblSubtotal.setText("Subtotal: $0.00");
+
+        lblIva.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblIva.setForeground(new java.awt.Color(44, 62, 80));
+        lblIva.setText("IVA (16%): $0.00");
+
+        lblTotalUsd.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblTotalUsd.setForeground(new java.awt.Color(39, 174, 96));
+        lblTotalUsd.setText("TOTAL USD: $0.00");
+
+        lblTotalBs.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblTotalBs.setForeground(new java.awt.Color(30, 132, 230));
+        lblTotalBs.setText("TOTAL BS: Bs. 0.00");
+
+        javax.swing.GroupLayout pnlEmitirFacturaLayout = new javax.swing.GroupLayout(pnlEmitirFactura);
+        pnlEmitirFactura.setLayout(pnlEmitirFacturaLayout);
+        pnlEmitirFacturaLayout.setHorizontalGroup(
+            pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblInfoCliente)
+                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addGap(26, 26, 26)
+                                        .addComponent(cmbComandas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                        .addGap(18, 18, 18)
+                                        .addComponent(tituloemitirfactura))
+                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                        .addGap(8, 8, 8)
+                                        .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                .addGap(42, 42, 42)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                                .addComponent(metodopag)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(chkIva))))
+                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                        .addGap(161, 161, 161)
+                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblSubtotal, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblIva, javax.swing.GroupLayout.Alignment.LEADING)))
+                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                        .addGap(126, 126, 126)
+                        .addComponent(lblTotalUsd)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblTotalBs)))
+                .addContainerGap(59, Short.MAX_VALUE))
         );
-        pnlHistorialFacturasLayout.setVerticalGroup(
-            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 505, Short.MAX_VALUE)
+        pnlEmitirFacturaLayout.setVerticalGroup(
+            pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(tituloemitirfactura)
+                .addGap(27, 27, 27)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(cmbComandas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblInfoCliente)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
+                        .addGap(101, 101, 101)
+                        .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(metodopag)
+                    .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkIva))
+                .addGap(33, 33, 33)
+                .addComponent(lblSubtotal)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblIva)
+                .addGap(18, 18, 18)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTotalUsd)
+                    .addComponent(lblTotalBs))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
+        jTabbedPane1.addTab("Emitir Factura", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_factura.png")), pnlEmitirFactura); // NOI18N
 
         pnlTasaBCV.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -174,184 +394,240 @@ public class FacturacionFrame extends javax.swing.JFrame {
 
         pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
 
-        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
-        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
-        pnlCierreCajaLayout.setHorizontalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 740, Short.MAX_VALUE)
-        );
-        pnlCierreCajaLayout.setVerticalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 505, Short.MAX_VALUE)
-        );
+        lblTituloCierre.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTituloCierre.setForeground(new java.awt.Color(33, 47, 61));
+        lblTituloCierre.setText("CIERRE DE CAJA E INFORME DIARIO");
 
-        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
+        lblSubtituloCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblSubtituloCierre.setForeground(new java.awt.Color(127, 140, 141));
 
-        pnlEmitirFactura.setBackground(new java.awt.Color(255, 255, 255));
+        lblFondoInicial.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblFondoInicial.setForeground(new java.awt.Color(44, 62, 80));
+        lblFondoInicial.setText("Fondo Inicial (USD):");
 
-        tituloemitirfactura.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        tituloemitirfactura.setForeground(new java.awt.Color(33, 47, 61));
-        tituloemitirfactura.setText("EMISIÓN DE FACTURA Y COBRO");
+        txtFondoInicial.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtFondoInicial.setText("0.00");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(44, 62, 80));
-        jLabel3.setText("Comanda a Cobrar:");
+        btnCalcularCierre.setBackground(new java.awt.Color(44, 108, 217));
+        btnCalcularCierre.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCalcularCierre.setForeground(new java.awt.Color(255, 255, 255));
+        btnCalcularCierre.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png"))); // NOI18N
+        btnCalcularCierre.setText("Calcular Cierre");
+        btnCalcularCierre.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCalcularCierre.setIconTextGap(8);
+        btnCalcularCierre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCalcularCierreActionPerformed(evt);
+            }
+        });
 
-        cmbComandas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbVistaCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        cmbVistaCierre.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Comandas Cobradas Hoy", "Resumen por Métodos" }));
+        cmbVistaCierre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbVistaCierreActionPerformed(evt);
+            }
+        });
 
-        btnRefrescarComandas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnRefrescarComandas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
-        btnRefrescarComandas.setText("Refrescar");
-        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-
-        lblInfoCliente.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblInfoCliente.setForeground(new java.awt.Color(41, 128, 185));
-        lblInfoCliente.setText("Cliente: - | Mesa: -");
-
-        tblConsumo.setModel(new javax.swing.table.DefaultTableModel(
+        tblCierreMetodos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Platillo", "Cant.", "Precio ($)", "Total ($)"
+                "N° Fac", "Comanda", "Mesa", "Cliente", "Método", "Monto ($)", "Monto (Bs)"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tblConsumo);
+        tblCierreMetodos.getTableHeader().setReorderingAllowed(false);
+        jScrollPaneCierre.setViewportView(tblCierreMetodos);
 
-        metodopag.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        metodopag.setForeground(new java.awt.Color(44, 62, 80));
-        metodopag.setText("Método de Pago:");
+        lblCierreTotalVentasUsd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreTotalVentasUsd.setForeground(new java.awt.Color(39, 174, 96));
+        lblCierreTotalVentasUsd.setText("Total Ventas USD: $0.00");
 
-        cmbMetodoPago.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        cmbMetodoPago.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbMetodoPagoActionPerformed(evt);
-            }
-        });
+        lblCierreTotalVentasBs.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreTotalVentasBs.setForeground(new java.awt.Color(41, 128, 185));
+        lblCierreTotalVentasBs.setText("Total Ventas BS: Bs. 0.00");
 
-        chkIva.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        chkIva.setForeground(new java.awt.Color(44, 62, 80));
-        chkIva.setText("Aplicar 16% IVA");
-        chkIva.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chkIvaActionPerformed(evt);
-            }
-        });
+        lblCierreIvaEstimado.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCierreIvaEstimado.setForeground(new java.awt.Color(142, 68, 173));
+        lblCierreIvaEstimado.setText("IVA Recaudado (16%): $0.00");
 
-        btnCobrar.setBackground(new java.awt.Color(39, 174, 96));
-        btnCobrar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnCobrar.setForeground(new java.awt.Color(255, 255, 255));
-        btnCobrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cobrar.png"))); // NOI18N
-        btnCobrar.setText("Procesar Pago");
-        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnCobrar.setIconTextGap(8);
+        lblCierreSaldoFinal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreSaldoFinal.setForeground(new java.awt.Color(192, 57, 43));
+        lblCierreSaldoFinal.setText("Saldo Final en Caja: $0.00");
 
-        lblSubtotal.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblSubtotal.setForeground(new java.awt.Color(90, 105, 120));
-        lblSubtotal.setText("Subtotal: $0.00");
-
-        lblIva.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblIva.setForeground(new java.awt.Color(90, 105, 120));
-        lblIva.setText("IVA (16%): $0.00");
-
-        lblTotalUsd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalUsd.setForeground(new java.awt.Color(34, 139, 34));
-        lblTotalUsd.setText("TOTAL USD: $0.00");
-
-        lblTotalBs.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTotalBs.setForeground(new java.awt.Color(30, 132, 230));
-        lblTotalBs.setText("TOTAL VES: 0.00");
-
-        javax.swing.GroupLayout pnlEmitirFacturaLayout = new javax.swing.GroupLayout(pnlEmitirFactura);
-        pnlEmitirFactura.setLayout(pnlEmitirFacturaLayout);
-        pnlEmitirFacturaLayout.setHorizontalGroup(
-            pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblInfoCliente)
-                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                        .addComponent(jLabel3)
-                                        .addGap(26, 26, 26)
-                                        .addComponent(cmbComandas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                        .addGap(18, 18, 18)
-                                        .addComponent(tituloemitirfactura))
-                                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                        .addGap(8, 8, 8)
-                                        .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                .addGap(42, 42, 42)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                                .addComponent(metodopag)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(chkIva))))
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(161, 161, 161)
-                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblSubtotal, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblIva, javax.swing.GroupLayout.Alignment.LEADING)))
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(126, 126, 126)
-                        .addComponent(lblTotalUsd)
+        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
+        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
+        pnlCierreCajaLayout.setHorizontalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTituloCierre)
+                    .addComponent(lblSubtituloCierre)
+                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                        .addComponent(lblFondoInicial)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(lblTotalBs)))
-                .addContainerGap(19, Short.MAX_VALUE))
+                        .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPaneCierre, javax.swing.GroupLayout.DEFAULT_SIZE, 685, Short.MAX_VALUE)
+                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                        .addComponent(lblCierreTotalVentasUsd, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblCierreTotalVentasBs, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE))
+                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                        .addComponent(lblCierreIvaEstimado, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblCierreSaldoFinal, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE)))
+                .addGap(30, 30, 30))
         );
-        pnlEmitirFacturaLayout.setVerticalGroup(
-            pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEmitirFacturaLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(tituloemitirfactura)
-                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(cmbComandas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnRefrescarComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
-                        .addComponent(lblInfoCliente)
-                        .addGap(18, 18, 18)
-                        .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(metodopag)
-                            .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(chkIva))
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlEmitirFacturaLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnCobrar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addComponent(lblSubtotal)
+        pnlCierreCajaLayout.setVerticalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblTituloCierre)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblIva)
-                .addGap(40, 40, 40)
-                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTotalBs)
-                    .addComponent(lblTotalUsd))
-                .addGap(69, 69, 69))
+                .addComponent(lblSubtituloCierre)
+                .addGap(18, 18, 18)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFondoInicial)
+                    .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPaneCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCierreTotalVentasUsd)
+                    .addComponent(lblCierreTotalVentasBs))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCierreIvaEstimado)
+                    .addComponent(lblCierreSaldoFinal))
+                .addContainerGap(112, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Emitir Factura", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_factura.png")), pnlEmitirFactura); // NOI18N
+        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
+
+        pnlHistorialFacturas.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblTituloHistorial.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTituloHistorial.setForeground(new java.awt.Color(33, 47, 61));
+        lblTituloHistorial.setText("HISTORIAL DE FACTURAS Y COBROS");
+
+        lblBuscarHistorial.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblBuscarHistorial.setForeground(new java.awt.Color(44, 62, 80));
+        lblBuscarHistorial.setText("Buscar:");
+
+        txtBuscarHistorial.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+
+        btnBuscarHistorial.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnBuscarHistorial.setText("Buscar");
+        btnBuscarHistorial.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarHistorialActionPerformed(evt);
+            }
+        });
+
+        btnRefrescarHistorial.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnRefrescarHistorial.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
+        btnRefrescarHistorial.setText("Refrescar");
+        btnRefrescarHistorial.setIconTextGap(6);
+        btnRefrescarHistorial.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRefrescarHistorialActionPerformed(evt);
+            }
+        });
+
+        btnAnularFactura.setBackground(new java.awt.Color(231, 76, 60));
+        btnAnularFactura.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnAnularFactura.setForeground(new java.awt.Color(255, 255, 255));
+        btnAnularFactura.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_anular.png"))); // NOI18N
+        btnAnularFactura.setText("Anular Factura");
+        btnAnularFactura.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnAnularFactura.setIconTextGap(6);
+        btnAnularFactura.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAnularFacturaActionPerformed(evt);
+            }
+        });
+
+        tblHistorialFacturas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "N° Fac", "N° Ped", "Mesa", "Cliente", "Cédula", "Tasa (Bs)", "Total ($)", "Total (Bs)", "Método", "Estado"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblHistorialFacturas.getTableHeader().setReorderingAllowed(false);
+        jScrollPaneHistorial.setViewportView(tblHistorialFacturas);
+
+        lblNotaHistorial.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
+        lblNotaHistorial.setForeground(new java.awt.Color(127, 140, 141));
+        lblNotaHistorial.setText("* Para anular una factura se requiere contraseña y autorización de Administrador (Req. 2.2.4.4)");
+
+        javax.swing.GroupLayout pnlHistorialFacturasLayout = new javax.swing.GroupLayout(pnlHistorialFacturas);
+        pnlHistorialFacturas.setLayout(pnlHistorialFacturasLayout);
+        pnlHistorialFacturasLayout.setHorizontalGroup(
+            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialFacturasLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTituloHistorial)
+                    .addGroup(pnlHistorialFacturasLayout.createSequentialGroup()
+                        .addComponent(lblBuscarHistorial)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtBuscarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBuscarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRefrescarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
+                        .addComponent(btnAnularFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPaneHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 685, Short.MAX_VALUE)
+                    .addComponent(lblNotaHistorial))
+                .addGap(30, 30, 30))
+        );
+        pnlHistorialFacturasLayout.setVerticalGroup(
+            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialFacturasLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblTituloHistorial)
+                .addGap(14, 14, 14)
+                .addGroup(pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblBuscarHistorial)
+                    .addComponent(txtBuscarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBuscarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRefrescarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAnularFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14)
+                .addComponent(jScrollPaneHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNotaHistorial)
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
 
         jPanel1.add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 740, 540));
 
@@ -377,7 +653,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtNuevaTasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNuevaTasaActionPerformed
-        // TODO add your handling code here:
+        actualizarTasa();
     }//GEN-LAST:event_txtNuevaTasaActionPerformed
 
     private void btnActualizarTasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarTasaActionPerformed
@@ -385,75 +661,189 @@ public class FacturacionFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnActualizarTasaActionPerformed
 
     private void cmbMetodoPagoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMetodoPagoActionPerformed
-        // TODO add your handling code here:
+        // Evento cambio de método
     }//GEN-LAST:event_cmbMetodoPagoActionPerformed
 
     private void chkIvaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIvaActionPerformed
-        // TODO add your handling code here:
+        recalcularTotales();
     }//GEN-LAST:event_chkIvaActionPerformed
 
-    // Cargar tasa vigente
-    private void cargarTasaVigente() {
-        try {
-            TasaCambio tasa = tasaService.obtenerTasaVigente();
-            if (tasa != null) {
-                lblTasaActual.setText("Tasa Vigente: 1 USD = " + tasa.getValorBsPorUsd() + " Bs. (BCV)");
-            } else {
-                lblTasaActual.setText("Tasa Vigente: Sin tasa registrada en el sistema.");
-            }
-        } catch (Exception e) {
-            lblTasaActual.setText("Error al consultar tasa: " + e.getMessage());
-        }
-    }
+    private void btnCalcularCierreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularCierreActionPerformed
+        ejecutarCierreCaja();
+    }//GEN-LAST:event_btnCalcularCierreActionPerformed
 
-    // Actualizar tasa BCV
-    private void actualizarTasa() {
-        String texto = txtNuevaTasa.getText();
-        try {
-            TasaCambio nuevaTasa = tasaService.actualizarTasa(texto, idEmpleadoSesion);
-            JOptionPane.showMessageDialog(this, 
-                "Tasa BCV actualizada exitosamente a: " + nuevaTasa.getValorBsPorUsd() + " Bs.",
-                "Actualización Exitosa", 
-                JOptionPane.INFORMATION_MESSAGE);
-            txtNuevaTasa.setText("");
-            cargarTasaVigente();
-        } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(this, 
-                ex.getMessage(), 
-                "Dato Inválido", 
-                JOptionPane.WARNING_MESSAGE);
-            txtNuevaTasa.requestFocus();
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, 
-                "Error en la base de datos: " + ex.getMessage(), 
-                "Error del Sistema", 
-                JOptionPane.ERROR_MESSAGE);
-        }
-    }
+    private void cmbVistaCierreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbVistaCierreActionPerformed
+        ejecutarCierreCaja();
+    }//GEN-LAST:event_cmbVistaCierreActionPerformed
 
-    private void configurarTablaConsumo() {
+    private void btnBuscarHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarHistorialActionPerformed
+        filtrarHistorial();
+    }//GEN-LAST:event_btnBuscarHistorialActionPerformed
+
+    private void btnRefrescarHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefrescarHistorialActionPerformed
+        txtBuscarHistorial.setText("");
+        cargarHistorialFacturas();
+    }//GEN-LAST:event_btnRefrescarHistorialActionPerformed
+
+    private void btnAnularFacturaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularFacturaActionPerformed
+        anularFacturaSeleccionada();
+    }//GEN-LAST:event_btnAnularFacturaActionPerformed
+
+    private void btnRefrescarComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefrescarComandasActionPerformed
+        cargarComandasPendientes();
+    }//GEN-LAST:event_btnRefrescarComandasActionPerformed
+
+    private void btnCobrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCobrarActionPerformed
+        procesarCobro();
+    }//GEN-LAST:event_btnCobrarActionPerformed
+
+    private void cmbComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbComandasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbComandasActionPerformed
+
+    // Configuración de estilo y visualización de tablas
+    private void configurarTablas() {
+        DefaultTableCellRenderer renderDerecha = new DefaultTableCellRenderer();
+        renderDerecha.setHorizontalAlignment(SwingConstants.RIGHT);
+        DefaultTableCellRenderer renderCentro = new DefaultTableCellRenderer();
+        renderCentro.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Tabla Consumo
         tblConsumo.setRowHeight(24);
         tblConsumo.setShowGrid(true);
-        tblConsumo.setGridColor(new java.awt.Color(230, 235, 240));
-        tblConsumo.setSelectionBackground(new java.awt.Color(214, 234, 248));
-        tblConsumo.setSelectionForeground(new java.awt.Color(33, 47, 61));
+        tblConsumo.setGridColor(new Color(230, 235, 240));
+        tblConsumo.setSelectionBackground(new Color(214, 234, 248));
+        tblConsumo.setSelectionForeground(new Color(33, 47, 61));
         if (tblConsumo.getColumnCount() >= 4) {
-            tblConsumo.getColumnModel().getColumn(0).setPreferredWidth(100);
-            tblConsumo.getColumnModel().getColumn(1).setPreferredWidth(45);
+            tblConsumo.getColumnModel().getColumn(0).setPreferredWidth(180);
+            tblConsumo.getColumnModel().getColumn(1).setPreferredWidth(50);
             tblConsumo.getColumnModel().getColumn(2).setPreferredWidth(75);
             tblConsumo.getColumnModel().getColumn(3).setPreferredWidth(75);
+
+            tblConsumo.getColumnModel().getColumn(1).setCellRenderer(renderCentro);
+            tblConsumo.getColumnModel().getColumn(2).setCellRenderer(renderDerecha);
+            tblConsumo.getColumnModel().getColumn(3).setCellRenderer(renderDerecha);
         }
+
+        // Tabla Historial
+        tblHistorialFacturas.setRowHeight(24);
+        tblHistorialFacturas.setShowGrid(true);
+        tblHistorialFacturas.setGridColor(new Color(230, 235, 240));
+        tblHistorialFacturas.setSelectionBackground(new Color(214, 234, 248));
+        tblHistorialFacturas.setSelectionForeground(new Color(33, 47, 61));
+        if (tblHistorialFacturas.getColumnCount() >= 10) {
+            tblHistorialFacturas.getColumnModel().getColumn(0).setPreferredWidth(60);
+            tblHistorialFacturas.getColumnModel().getColumn(1).setPreferredWidth(60);
+            tblHistorialFacturas.getColumnModel().getColumn(2).setPreferredWidth(50);
+            tblHistorialFacturas.getColumnModel().getColumn(3).setPreferredWidth(120);
+            tblHistorialFacturas.getColumnModel().getColumn(4).setPreferredWidth(80);
+            tblHistorialFacturas.getColumnModel().getColumn(5).setPreferredWidth(70);
+            tblHistorialFacturas.getColumnModel().getColumn(6).setPreferredWidth(85);
+            tblHistorialFacturas.getColumnModel().getColumn(7).setPreferredWidth(95);
+            tblHistorialFacturas.getColumnModel().getColumn(8).setPreferredWidth(100);
+            tblHistorialFacturas.getColumnModel().getColumn(9).setPreferredWidth(70);
+
+            tblHistorialFacturas.getColumnModel().getColumn(0).setCellRenderer(renderCentro);
+            tblHistorialFacturas.getColumnModel().getColumn(1).setCellRenderer(renderCentro);
+            tblHistorialFacturas.getColumnModel().getColumn(2).setCellRenderer(renderCentro);
+            tblHistorialFacturas.getColumnModel().getColumn(5).setCellRenderer(renderDerecha);
+            tblHistorialFacturas.getColumnModel().getColumn(6).setCellRenderer(renderDerecha);
+            tblHistorialFacturas.getColumnModel().getColumn(7).setCellRenderer(renderDerecha);
+            tblHistorialFacturas.getColumnModel().getColumn(9).setCellRenderer(renderCentro);
+        }
+
+        // Tabla Cierre de Caja
+        tblCierreMetodos.setRowHeight(24);
+        tblCierreMetodos.setShowGrid(true);
+        tblCierreMetodos.setGridColor(new Color(230, 235, 240));
+        tblCierreMetodos.setSelectionBackground(new Color(214, 234, 248));
+        tblCierreMetodos.setSelectionForeground(new Color(33, 47, 61));
     }
 
+    // Configurar aspectos visuales y efectos de interacción (hover/clic)
     private void configurarAspectoBotones() {
-        btnCobrar.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-        btnCobrar.setOpaque(true);
-        btnCobrar.setFocusPainted(false);
-        btnActualizarTasa.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-        btnActualizarTasa.setOpaque(true);
-        btnActualizarTasa.setFocusPainted(false);
+        // Botón Cobrar (Verde)
+        aplicarEfectosBoton(btnCobrar, 
+            new Color(39, 174, 96), 
+            new Color(46, 204, 113), 
+            new Color(30, 132, 73), 
+            new Color(255, 255, 255));
+
+        // Botón Actualizar Tasa BCV (Azul)
+        aplicarEfectosBoton(btnActualizarTasa, 
+            new Color(44, 108, 217), 
+            new Color(61, 126, 233), 
+            new Color(28, 84, 178), 
+            new Color(255, 255, 255));
+
+        // Botón Calcular Cierre de Caja (Azul)
+        aplicarEfectosBoton(btnCalcularCierre, 
+            new Color(44, 108, 217), 
+            new Color(61, 126, 233), 
+            new Color(28, 84, 178), 
+            new Color(255, 255, 255));
+
+        // Botón Anular Factura (Rojo)
+        aplicarEfectosBoton(btnAnularFactura, 
+            new Color(231, 76, 60), 
+            new Color(236, 112, 99), 
+            new Color(192, 57, 43), 
+            new Color(255, 255, 255));
+
+        // Botones Auxiliares (Gris)
+        Color grisBase = new Color(234, 237, 237);
+        Color grisHover = new Color(213, 219, 219);
+        Color grisPress = new Color(189, 195, 199);
+        Color textoOscuro = new Color(44, 62, 80);
+
+        aplicarEfectosBoton(btnRefrescarComandas, grisBase, grisHover, grisPress, textoOscuro);
+        aplicarEfectosBoton(btnBuscarHistorial, grisBase, grisHover, grisPress, textoOscuro);
+        aplicarEfectosBoton(btnRefrescarHistorial, grisBase, grisHover, grisPress, textoOscuro);
     }
 
+    // Efectos de hover y pulsación para botones
+    private void aplicarEfectosBoton(JButton boton, Color base, Color hover, Color press, Color texto) {
+        boton.setUI(new BasicButtonUI());
+        boton.setOpaque(true);
+        boton.setContentAreaFilled(true);
+        boton.setBorderPainted(false);
+        boton.setFocusPainted(false);
+        boton.setBackground(base);
+        boton.setForeground(texto);
+        boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        boton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent evt) {
+                if (boton.isEnabled()) {
+                    boton.setBackground(hover);
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent evt) {
+                if (boton.isEnabled()) {
+                    boton.setBackground(base);
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent evt) {
+                if (boton.isEnabled()) {
+                    boton.setBackground(press);
+                }
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent evt) {
+                if (boton.isEnabled()) {
+                    boton.setBackground(hover);
+                }
+            }
+        });
+    }
+
+    // Cargar opciones en el selector de métodos de pago
     private void cargarMetodosPago() {
         cmbMetodoPago.removeAllItems();
         cmbMetodoPago.addItem("Efectivo USD");
@@ -462,9 +852,8 @@ public class FacturacionFrame extends javax.swing.JFrame {
         cmbMetodoPago.addItem("Pago Móvil");
     }
 
-    private void initEventosEmitirFactura() {
-        btnRefrescarComandas.addActionListener(e -> cargarComandasPendientes());
-
+    // Inicializar listeners de eventos
+    private void initEventos() {
         cmbComandas.addActionListener(e -> {
             int idx = cmbComandas.getSelectedIndex();
             if (idx >= 0 && idx < listaComandas.size()) {
@@ -472,171 +861,491 @@ public class FacturacionFrame extends javax.swing.JFrame {
             }
         });
 
-        chkIva.addActionListener(e -> recalcularTotales());
+        txtBuscarHistorial.addActionListener(e -> filtrarHistorial());
+        txtFondoInicial.addActionListener(e -> ejecutarCierreCaja());
 
-        btnCobrar.addActionListener(e -> procesarCobro());
+        // Actualización al cambiar de pestaña según orden estipulado:
+        // 0: Emitir Factura | 1: Tasa BCV | 2: Cierre de Caja | 3: Historial de Facturas
+        jTabbedPane1.addChangeListener(e -> {
+            int idx = jTabbedPane1.getSelectedIndex();
+            if (idx == 0) {
+                cargarComandasPendientes();
+            } else if (idx == 1) {
+                cargarTasaVigente();
+            } else if (idx == 2) {
+                ejecutarCierreCaja();
+            } else if (idx == 3) {
+                cargarHistorialFacturas();
+            }
+        });
     }
 
+    // Consultar y mostrar la tasa de cambio vigente
+    private void cargarTasaVigente() {
+        try {
+            TasaCambio tasa = tasaCambioService.obtenerTasaVigente();
+            if (tasa != null) {
+                lblTasaActual.setText("Tasa Vigente: " + tasa.getValorBsPorUsd().toPlainString() + " Bs/USD");
+            } else {
+                lblTasaActual.setText("Tasa Vigente: No registrada (Registrar una abajo)");
+            }
+        } catch (Exception ex) {
+            lblTasaActual.setText("Tasa Vigente: Error al consultar");
+        }
+    }
+
+    // Actualizar valor de la tasa oficial
+    private void actualizarTasa() {
+        String texto = txtNuevaTasa.getText();
+        try {
+            TasaCambio nuevaTasa = tasaCambioService.actualizarTasa(texto, idEmpleadoSesion);
+            if (nuevaTasa != null) {
+                JOptionPane.showMessageDialog(this, 
+                    "Tasa de cambio actualizada con éxito.", 
+                    "Éxito", 
+                    JOptionPane.INFORMATION_MESSAGE);
+                txtNuevaTasa.setText("");
+                cargarTasaVigente();
+                recalcularTotales();
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, 
+                ex.getMessage(), 
+                "Aviso de Validación", 
+                JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    // Cargar comandas activas pendientes de pago
     private void cargarComandasPendientes() {
-        cmbComandas.removeAllItems();
-        listaComandas.clear();
         try {
             listaComandas = facturacionService.listarComandasPendientes();
+            cmbComandas.removeAllItems();
+
             if (listaComandas.isEmpty()) {
                 cmbComandas.addItem("No hay comandas pendientes");
-                lblInfoCliente.setText("Cliente: - | Mesa: -");
+                lblInfoCliente.setText("Cliente: No hay pedidos pendientes de cobro");
                 limpiarDetalleFactura();
             } else {
                 for (ComandaPendiente cp : listaComandas) {
-                    cmbComandas.addItem(cp.toString());
+                    String desc = "Comanda #" + cp.getIdPedido() + 
+                                  " (Mesa " + (cp.getNumeroMesa() != null ? cp.getNumeroMesa() : "N/A") + 
+                                  " - " + cp.getNombreCliente() + ")";
+                    cmbComandas.addItem(desc);
                 }
                 seleccionarComanda(0);
             }
+            btnCobrar.setEnabled(true);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, 
-                "Error al consultar comandas: " + e.getMessage(), 
-                "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void seleccionarComanda(int index) {
-        if (index < 0 || index >= listaComandas.size()) {
-            return;
-        }
-        ComandaPendiente cp = listaComandas.get(index);
-        String mesaStr = (cp.getNumeroMesa() != null && cp.getNumeroMesa() > 0) ? "Mesa " + cp.getNumeroMesa() : cp.getTipoPedido();
-        lblInfoCliente.setText("Cliente: " + cp.getNombreCliente() + " (CI: " + cp.getCedulaCliente() + ") | " + mesaStr);
-
-        DefaultTableModel model = (DefaultTableModel) tblConsumo.getModel();
-        model.setRowCount(0);
-        subtotalActualUsd = BigDecimal.ZERO;
-
-        try {
-            List<Object[]> items = facturacionService.obtenerItemsComanda(cp.getIdPedido());
-            for (Object[] item : items) {
-                String plato = (String) item[0];
-                int cant = (Integer) item[1];
-                BigDecimal pUnit = (BigDecimal) item[2];
-                BigDecimal subtotal = (BigDecimal) item[3];
-
-                subtotalActualUsd = subtotalActualUsd.add(subtotal);
-                model.addRow(new Object[]{
-                    plato, cant, "$" + pUnit.toPlainString(), "$" + subtotal.toPlainString()
-                });
-            }
-            recalcularTotales();
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, 
-                "Error al cargar detalle de consumo: " + e.getMessage(), 
-                "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void recalcularTotales() {
-        lblSubtotal.setText("Subtotal: $" + subtotalActualUsd.setScale(2, RoundingMode.HALF_UP).toPlainString());
-
-        BigDecimal totalUsd = subtotalActualUsd;
-        BigDecimal montoIva = BigDecimal.ZERO;
-        if (chkIva.isSelected()) {
-            montoIva = subtotalActualUsd.multiply(FacturacionService.PORCENTAJE_IVA)
-                                        .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
-            totalUsd = subtotalActualUsd.add(montoIva);
-        }
-        lblIva.setText("IVA (16%): $" + montoIva.setScale(2, RoundingMode.HALF_UP).toPlainString());
-        lblTotalUsd.setText("TOTAL USD: $" + totalUsd.setScale(2, RoundingMode.HALF_UP).toPlainString());
-
-        try {
-            TasaCambio tasa = tasaService.obtenerTasaVigente();
-            if (tasa != null) {
-                BigDecimal totalBs = totalUsd.multiply(tasa.getValorBsPorUsd())
-                                             .setScale(2, RoundingMode.HALF_UP);
-                lblTotalBs.setText("Total Bs: " + totalBs.toPlainString());
-            } else {
-                lblTotalBs.setText("Total Bs: Sin tasa");
-            }
-        } catch (Exception e) {
-            lblTotalBs.setText("Total Bs: Error");
-        }
-    }
-
-    private void procesarCobro() {
-        int index = cmbComandas.getSelectedIndex();
-        if (index < 0 || listaComandas.isEmpty() || index >= listaComandas.size()) {
-            JOptionPane.showMessageDialog(this, 
-                "Debe seleccionar una comanda activa para cobrar.", 
-                "Sin Comanda", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        if (subtotalActualUsd.compareTo(BigDecimal.ZERO) <= 0) {
-            JOptionPane.showMessageDialog(this, 
-                "La comanda seleccionada no tiene consumo registrado.", 
-                "Sin Consumo", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        String metodoPago = (String) cmbMetodoPago.getSelectedItem();
-        if (metodoPago == null || metodoPago.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, 
-                "Debe seleccionar un método de pago válido.", 
-                "Método Inválido", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        ComandaPendiente comanda = listaComandas.get(index);
-        boolean incluirIva = chkIva.isSelected();
-
-        int confirm = JOptionPane.showConfirmDialog(this, 
-            "¿Confirmar cobro de la Comanda #" + comanda.getIdPedido() + "?\n" +
-            lblTotalUsd.getText() + " (" + lblTotalBs.getText() + ")\n" +
-            "Método de Pago: " + metodoPago,
-            "Confirmación de Cobro", 
-            JOptionPane.YES_NO_OPTION, 
-            JOptionPane.QUESTION_MESSAGE);
-
-        if (confirm != JOptionPane.YES_OPTION) {
-            return;
-        }
-
-        try {
-            Factura facturaEmitida = facturacionService.emitirFactura(
-                comanda.getIdPedido(), 
-                subtotalActualUsd, 
-                incluirIva, 
-                metodoPago, 
-                idEmpleadoSesion
-            );
-
-            JOptionPane.showMessageDialog(this, 
-                "Factura N° " + facturaEmitida.getIdFactura() + " emitida con éxito.\n\n" +
-                "Monto Total: $" + facturaEmitida.getTotalUsd() + " (" + facturaEmitida.getTotalBs() + " Bs.)\n" +
-                "Método: " + facturaEmitida.getMetodoPago() + "\n" +
-                "Comanda cancelada y mesa liberada.",
-                "Pago Procesado", 
-                JOptionPane.INFORMATION_MESSAGE);
-
-            cargarComandasPendientes();
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, 
-                "Error al emitir factura: " + e.getMessage(), 
-                "Error de Facturación", 
+                "Error al cargar comandas pendientes: " + e.getMessage(), 
+                "Error", 
                 JOptionPane.ERROR_MESSAGE);
         }
     }
 
+    // Seleccionar comanda y cargar productos consumidos
+    private void seleccionarComanda(int index) {
+        if (index < 0 || index >= listaComandas.size()) return;
+
+        ComandaPendiente cp = listaComandas.get(index);
+        lblInfoCliente.setText("Cliente: " + cp.getNombreCliente() + 
+                               " | Cédula: " + cp.getCedulaCliente() + 
+                               " | Mesa: " + (cp.getNumeroMesa() != null ? cp.getNumeroMesa() : "N/A") + 
+                               " | Tipo: " + cp.getTipoPedido());
+
+        try {
+            List<Object[]> items = facturacionService.obtenerItemsComanda(cp.getIdPedido());
+            DefaultTableModel model = (DefaultTableModel) tblConsumo.getModel();
+            model.setRowCount(0);
+
+            subtotalActualUsd = BigDecimal.ZERO;
+            for (Object[] row : items) {
+                String nombre = (String) row[0];
+                int cant = (int) row[1];
+                BigDecimal precioUnit = (BigDecimal) row[2];
+                BigDecimal subtotal = (BigDecimal) row[3];
+
+                subtotalActualUsd = subtotalActualUsd.add(subtotal);
+
+                model.addRow(new Object[]{
+                    nombre,
+                    cant,
+                    formatearUsd(precioUnit),
+                    formatearUsd(subtotal)
+                });
+            }
+
+            recalcularTotales();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "Error al cargar consumos de la comanda: " + e.getMessage(), 
+                "Error", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Recalcular subtotales e impuestos
+    private void recalcularTotales() {
+        boolean conIva = chkIva.isSelected();
+        BigDecimal totalUsd = subtotalActualUsd;
+
+        if (conIva && subtotalActualUsd.compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal iva = subtotalActualUsd.multiply(FacturacionService.PORCENTAJE_IVA)
+                                              .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
+            totalUsd = subtotalActualUsd.add(iva);
+            lblIva.setText("IVA (16%): " + formatearUsd(iva));
+        } else {
+            lblIva.setText("IVA (16%): " + formatearUsd(BigDecimal.ZERO));
+        }
+
+        lblSubtotal.setText("Subtotal: " + formatearUsd(subtotalActualUsd));
+        lblTotalUsd.setText("TOTAL USD: " + formatearUsd(totalUsd));
+
+        try {
+            TasaCambio tasa = tasaCambioService.obtenerTasaVigente();
+            if (tasa != null && tasa.getValorBsPorUsd() != null) {
+                BigDecimal totalBs = totalUsd.multiply(tasa.getValorBsPorUsd()).setScale(2, RoundingMode.HALF_UP);
+                lblTotalBs.setText("TOTAL BS: " + formatearBs(totalBs));
+            } else {
+                lblTotalBs.setText("TOTAL BS: Sin tasa vigente");
+            }
+        } catch (Exception e) {
+            lblTotalBs.setText("TOTAL BS: Error");
+        }
+    }
+
+    // Procesar cobro y emisión de factura
+    private void procesarCobro() {
+        if (listaComandas == null || listaComandas.isEmpty()) {
+            JOptionPane.showMessageDialog(this, 
+                "No hay comandas pendientes para facturar en este momento.", 
+                "Aviso de Cobro", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idx = cmbComandas.getSelectedIndex();
+        if (idx < 0 || idx >= listaComandas.size()) {
+            JOptionPane.showMessageDialog(this, 
+                "Debe seleccionar una comanda para facturar.", 
+                "Aviso de Cobro", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        ComandaPendiente cp = listaComandas.get(idx);
+        String metodo = (String) cmbMetodoPago.getSelectedItem();
+        boolean conIva = chkIva.isSelected();
+
+        int confirm = JOptionPane.showConfirmDialog(this, 
+            "¿Desea procesar el pago y emitir la factura para la Comanda #" + cp.getIdPedido() + "?\n" +
+            "Cliente: " + cp.getNombreCliente() + "\nMétodo: " + metodo,
+            "Confirmación de Cobro", 
+            JOptionPane.YES_NO_OPTION, 
+            JOptionPane.QUESTION_MESSAGE);
+
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        try {
+            Factura factura = facturacionService.emitirFactura(
+                cp.getIdPedido(), 
+                subtotalActualUsd, 
+                conIva, 
+                metodo, 
+                idEmpleadoSesion
+            );
+
+            JOptionPane.showMessageDialog(this, 
+                "¡Factura emitida exitosamente!\n\n" +
+                "N° Factura: " + factura.getIdFactura() + "\n" +
+                "Total USD: $" + factura.getTotalUsd().toPlainString() + "\n" +
+                "Total VES: Bs. " + factura.getTotalBs().toPlainString() + "\n" +
+                "Método: " + factura.getMetodoPago() + "\n" +
+                "Comanda #" + cp.getIdPedido() + " Cancelada y Mesa Liberada.", 
+                "Facturación Exitosa", 
+                JOptionPane.INFORMATION_MESSAGE);
+
+            cargarComandasPendientes();
+            cargarHistorialFacturas();
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, 
+                "No se pudo procesar la factura:\n" + ex.getMessage(), 
+                "Error en Facturación", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Limpiar detalle de factura al quedar vacío
     private void limpiarDetalleFactura() {
         DefaultTableModel model = (DefaultTableModel) tblConsumo.getModel();
         model.setRowCount(0);
         subtotalActualUsd = BigDecimal.ZERO;
-        recalcularTotales();
+        lblSubtotal.setText("Subtotal: $ 0.00");
+        lblIva.setText("IVA (16%): $ 0.00");
+        lblTotalUsd.setText("TOTAL USD: $ 0.00");
+        lblTotalBs.setText("TOTAL BS: Bs. 0.00");
     }
 
+    // Cargar historial de facturas emitidas
+    private void cargarHistorialFacturas() {
+        try {
+            listaHistorial = facturacionService.consultarHistorial();
+            mostrarFacturasEnTabla(listaHistorial);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "Error al consultar historial de facturas: " + e.getMessage(), 
+                "Error de Consulta", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
+    // Desplegar lista de facturas en la tabla de historial
+    private void mostrarFacturasEnTabla(List<Factura> facturas) {
+        DefaultTableModel model = (DefaultTableModel) tblHistorialFacturas.getModel();
+        model.setRowCount(0);
+
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+        for (Factura f : facturas) {
+            String fechaStr = f.getFechaPago() != null ? f.getFechaPago().format(dtf) : "N/A";
+            String mesaStr = f.getNumeroMesa() != null ? String.valueOf(f.getNumeroMesa()) : "-";
+
+            model.addRow(new Object[]{
+                f.getIdFactura(),
+                f.getIdPedido(),
+                mesaStr,
+                f.getNombreCliente(),
+                f.getCedulaCliente(),
+                f.getValorTasaBcv() != null ? String.format(Locale.US, "%.2f", f.getValorTasaBcv()) : "0.00",
+                formatearUsd(f.getTotalUsd()),
+                formatearBs(f.getTotalBs()),
+                f.getMetodoPago(),
+                f.getEstadoPago()
+            });
+        }
+    }
+
+    // Filtrar facturas en el historial
+    private void filtrarHistorial() {
+        String criterio = txtBuscarHistorial.getText().trim().toLowerCase();
+        if (criterio.isEmpty()) {
+            mostrarFacturasEnTabla(listaHistorial);
+            return;
+        }
+
+        List<Factura> filtrada = new ArrayList<>();
+        for (Factura f : listaHistorial) {
+            String idFac = String.valueOf(f.getIdFactura());
+            String idPed = String.valueOf(f.getIdPedido());
+            String cliente = f.getNombreCliente() != null ? f.getNombreCliente().toLowerCase() : "";
+            String cedula = f.getCedulaCliente() != null ? f.getCedulaCliente().toLowerCase() : "";
+            String metodo = f.getMetodoPago() != null ? f.getMetodoPago().toLowerCase() : "";
+
+            if (idFac.contains(criterio) || idPed.contains(criterio) || 
+                cliente.contains(criterio) || cedula.contains(criterio) || metodo.contains(criterio)) {
+                filtrada.add(f);
+            }
+        }
+        mostrarFacturasEnTabla(filtrada);
+    }
+
+    // Anular factura seleccionada con validación de administrador
+    private void anularFacturaSeleccionada() {
+        int fila = tblHistorialFacturas.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, 
+                "Seleccione una factura en la tabla para anular.", 
+                "Selección requerida", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idFactura = (int) tblHistorialFacturas.getValueAt(fila, 0);
+        String estadoActual = (String) tblHistorialFacturas.getValueAt(fila, 9);
+
+        if ("Anulada".equalsIgnoreCase(estadoActual)) {
+            JOptionPane.showMessageDialog(this, 
+                "La Factura N° " + idFactura + " ya se encuentra anulada.", 
+                "Aviso", 
+                JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        // Panel de credenciales y justificación
+        JPanel panelAuth = new JPanel(new GridLayout(3, 2, 8, 8));
+        JTextField txtUsuarioAdmin = new JTextField();
+        JPasswordField txtClaveAdmin = new JPasswordField();
+        JTextField txtMotivo = new JTextField();
+
+        panelAuth.add(new JLabel("Usuario Administrador:"));
+        panelAuth.add(txtUsuarioAdmin);
+        panelAuth.add(new JLabel("Contraseña Admin:"));
+        panelAuth.add(txtClaveAdmin);
+        panelAuth.add(new JLabel("Motivo de Anulación:"));
+        panelAuth.add(txtMotivo);
+
+        int opt = JOptionPane.showConfirmDialog(this, panelAuth, 
+            "Autorización Requerida - Anular Factura N° " + idFactura, 
+            JOptionPane.OK_CANCEL_OPTION, 
+            JOptionPane.WARNING_MESSAGE);
+
+        if (opt != JOptionPane.OK_OPTION) return;
+
+        String userAdmin = txtUsuarioAdmin.getText().trim();
+        String passAdmin = String.valueOf(txtClaveAdmin.getPassword());
+        String motivo = txtMotivo.getText().trim();
+
+        if (userAdmin.isEmpty() || passAdmin.isEmpty() || motivo.isEmpty()) {
+            JOptionPane.showMessageDialog(this, 
+                "Debe completar todos los campos requeridos.", 
+                "Validación Fallida", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            boolean exito = facturacionService.anularFactura(idFactura, userAdmin, passAdmin, motivo);
+            if (exito) {
+                JOptionPane.showMessageDialog(this, 
+                    "Factura N° " + idFactura + " anulada con éxito.", 
+                    "Anulación Confirmada", 
+                    JOptionPane.INFORMATION_MESSAGE);
+                cargarHistorialFacturas();
+                ejecutarCierreCaja();
+            }
+        } catch (SecurityException se) {
+            JOptionPane.showMessageDialog(this, 
+                "Acceso denegado: " + se.getMessage(), 
+                "Fallo de Seguridad", 
+                JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, 
+                "Error al anular la factura: " + ex.getMessage(), 
+                "Error", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Ejecutar consolidación del cierre de caja diario
+    private void ejecutarCierreCaja() {
+        try {
+            String fondoStr = txtFondoInicial.getText().trim().replace(',', '.');
+            BigDecimal fondoInicial = BigDecimal.ZERO;
+            if (!fondoStr.isEmpty()) {
+                fondoInicial = new BigDecimal(fondoStr);
+            }
+
+            InformeCierreCaja informe = facturacionService.consolidarCierreCaja(
+                LocalDate.now(), 
+                fondoInicial, 
+                idEmpleadoSesion
+            );
+
+            Map<String, BigDecimal[]> ventasPorMetodo = informe.getVentasPorMetodo();
+            BigDecimal totalVentasUsd = informe.getTotalVentasUsd();
+            BigDecimal totalVentasBs = informe.getTotalVentasBs();
+            BigDecimal ivaRecaudadoUsd = informe.getIvaRecaudadoUsd();
+            BigDecimal saldoFinalCajaUsd = informe.getSaldoFinalCajaUsd();
+            List<Factura> facturasDelDia = informe.getFacturasDelDia();
+
+            DefaultTableCellRenderer renderDerecha = new DefaultTableCellRenderer();
+            renderDerecha.setHorizontalAlignment(SwingConstants.RIGHT);
+            DefaultTableCellRenderer renderCentro = new DefaultTableCellRenderer();
+            renderCentro.setHorizontalAlignment(SwingConstants.CENTER);
+
+            DefaultTableModel model = (DefaultTableModel) tblCierreMetodos.getModel();
+            model.setRowCount(0);
+
+            int modoVista = cmbVistaCierre != null ? cmbVistaCierre.getSelectedIndex() : 0;
+
+            if (modoVista == 0) {
+                // Vista 0: Comandas Cobradas Hoy (Detalle individual por comanda / factura)
+                model.setColumnIdentifiers(new String[]{
+                    "N° Fac", "Comanda", "Mesa", "Cliente", "Método", "Monto ($)", "Monto (Bs)"
+                });
+
+                if (facturasDelDia != null && !facturasDelDia.isEmpty()) {
+                    for (Factura f : facturasDelDia) {
+                        String mesaStr = f.getNumeroMesa() != null ? String.valueOf(f.getNumeroMesa()) : "-";
+                        model.addRow(new Object[]{
+                            f.getIdFactura(),
+                            "#" + f.getIdPedido(),
+                            mesaStr,
+                            f.getNombreCliente(),
+                            f.getMetodoPago(),
+                            formatearUsd(f.getTotalUsd()),
+                            formatearBs(f.getTotalBs())
+                        });
+                    }
+                }
+
+                if (tblCierreMetodos.getColumnCount() >= 7) {
+                    tblCierreMetodos.getColumnModel().getColumn(0).setPreferredWidth(60);
+                    tblCierreMetodos.getColumnModel().getColumn(1).setPreferredWidth(75);
+                    tblCierreMetodos.getColumnModel().getColumn(2).setPreferredWidth(55);
+                    tblCierreMetodos.getColumnModel().getColumn(3).setPreferredWidth(180);
+                    tblCierreMetodos.getColumnModel().getColumn(4).setPreferredWidth(120);
+                    tblCierreMetodos.getColumnModel().getColumn(5).setPreferredWidth(95);
+                    tblCierreMetodos.getColumnModel().getColumn(6).setPreferredWidth(100);
+
+                    tblCierreMetodos.getColumnModel().getColumn(0).setCellRenderer(renderCentro);
+                    tblCierreMetodos.getColumnModel().getColumn(1).setCellRenderer(renderCentro);
+                    tblCierreMetodos.getColumnModel().getColumn(2).setCellRenderer(renderCentro);
+                    tblCierreMetodos.getColumnModel().getColumn(5).setCellRenderer(renderDerecha);
+                    tblCierreMetodos.getColumnModel().getColumn(6).setCellRenderer(renderDerecha);
+                }
+            } else {
+                // Vista 1: Resumen por Métodos de Pago
+                model.setColumnIdentifiers(new String[]{
+                    "Método de Pago", "Total Recaudado ($)", "Total Recaudado (Bs)"
+                });
+
+                if (ventasPorMetodo != null) {
+                    for (Map.Entry<String, BigDecimal[]> entry : ventasPorMetodo.entrySet()) {
+                        String metodo = entry.getKey();
+                        BigDecimal usd = entry.getValue()[0] != null ? entry.getValue()[0] : BigDecimal.ZERO;
+                        BigDecimal bs = entry.getValue()[1] != null ? entry.getValue()[1] : BigDecimal.ZERO;
+
+                        model.addRow(new Object[]{
+                            metodo,
+                            formatearUsd(usd),
+                            formatearBs(bs)
+                        });
+                    }
+                }
+
+                if (tblCierreMetodos.getColumnCount() >= 3) {
+                    tblCierreMetodos.getColumnModel().getColumn(0).setPreferredWidth(250);
+                    tblCierreMetodos.getColumnModel().getColumn(1).setPreferredWidth(200);
+                    tblCierreMetodos.getColumnModel().getColumn(2).setPreferredWidth(235);
+
+                    tblCierreMetodos.getColumnModel().getColumn(1).setCellRenderer(renderDerecha);
+                    tblCierreMetodos.getColumnModel().getColumn(2).setCellRenderer(renderDerecha);
+                }
+            }
+
+            // Totales e indicadores con formato profesional
+            lblCierreTotalVentasUsd.setText("Total Ventas USD: " + formatearUsd(totalVentasUsd));
+            lblCierreTotalVentasBs.setText("Total Ventas BS: " + formatearBs(totalVentasBs));
+            lblCierreIvaEstimado.setText("IVA Recaudado (16%): " + formatearUsd(ivaRecaudadoUsd));
+            lblCierreSaldoFinal.setText("Saldo Final en Caja: " + formatearUsd(saldoFinalCajaUsd));
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, 
+                "Error al calcular el cierre de caja: " + e.getMessage(), 
+                "Error de Cierre", 
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
+        /* Set Nimbus look and feel */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -653,21 +1362,38 @@ public class FacturacionFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActualizarTasa;
+    private javax.swing.JButton btnAnularFactura;
+    private javax.swing.JButton btnBuscarHistorial;
+    private javax.swing.JButton btnCalcularCierre;
     private javax.swing.JButton btnCobrar;
     private javax.swing.JButton btnRefrescarComandas;
+    private javax.swing.JButton btnRefrescarHistorial;
     private javax.swing.JCheckBox chkIva;
     private javax.swing.JComboBox<String> cmbComandas;
     private javax.swing.JComboBox<String> cmbMetodoPago;
+    private javax.swing.JComboBox<String> cmbVistaCierre;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPaneCierre;
+    private javax.swing.JScrollPane jScrollPaneHistorial;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JLabel lblBuscarHistorial;
+    private javax.swing.JLabel lblCierreIvaEstimado;
+    private javax.swing.JLabel lblCierreSaldoFinal;
+    private javax.swing.JLabel lblCierreTotalVentasBs;
+    private javax.swing.JLabel lblCierreTotalVentasUsd;
+    private javax.swing.JLabel lblFondoInicial;
     private javax.swing.JLabel lblInfoCliente;
     private javax.swing.JLabel lblIva;
+    private javax.swing.JLabel lblNotaHistorial;
+    private javax.swing.JLabel lblSubtituloCierre;
     private javax.swing.JLabel lblSubtotal;
     private javax.swing.JLabel lblTasaActual;
+    private javax.swing.JLabel lblTituloCierre;
+    private javax.swing.JLabel lblTituloHistorial;
     private javax.swing.JLabel lblTituloTasa;
     private javax.swing.JLabel lblTotalBs;
     private javax.swing.JLabel lblTotalUsd;
@@ -676,8 +1402,12 @@ public class FacturacionFrame extends javax.swing.JFrame {
     private javax.swing.JPanel pnlEmitirFactura;
     private javax.swing.JPanel pnlHistorialFacturas;
     private javax.swing.JPanel pnlTasaBCV;
+    private javax.swing.JTable tblCierreMetodos;
     private javax.swing.JTable tblConsumo;
+    private javax.swing.JTable tblHistorialFacturas;
     private javax.swing.JLabel tituloemitirfactura;
+    private javax.swing.JTextField txtBuscarHistorial;
+    private javax.swing.JTextField txtFondoInicial;
     private javax.swing.JTextField txtNuevaTasa;
     // End of variables declaration//GEN-END:variables
 }
