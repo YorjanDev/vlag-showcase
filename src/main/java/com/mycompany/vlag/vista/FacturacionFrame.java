@@ -53,6 +53,14 @@ public class FacturacionFrame extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jTabbedPane1 = new javax.swing.JTabbedPane();
+        pnlHistorialFacturas = new javax.swing.JPanel();
+        pnlTasaBCV = new javax.swing.JPanel();
+        lblTituloTasa = new javax.swing.JLabel();
+        lblTasaActual = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtNuevaTasa = new javax.swing.JTextField();
+        btnActualizarTasa = new javax.swing.JButton();
+        pnlCierreCaja = new javax.swing.JPanel();
         pnlEmitirFactura = new javax.swing.JPanel();
         tituloemitirfactura = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -69,14 +77,6 @@ public class FacturacionFrame extends javax.swing.JFrame {
         lblIva = new javax.swing.JLabel();
         lblTotalUsd = new javax.swing.JLabel();
         lblTotalBs = new javax.swing.JLabel();
-        pnlHistorialFacturas = new javax.swing.JPanel();
-        pnlTasaBCV = new javax.swing.JPanel();
-        lblTituloTasa = new javax.swing.JLabel();
-        lblTasaActual = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtNuevaTasa = new javax.swing.JTextField();
-        btnActualizarTasa = new javax.swing.JButton();
-        pnlCierreCaja = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -85,6 +85,107 @@ public class FacturacionFrame extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(245, 247, 250));
         jPanel1.setPreferredSize(new java.awt.Dimension(1200, 750));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        pnlHistorialFacturas.setBackground(new java.awt.Color(255, 255, 255));
+
+        javax.swing.GroupLayout pnlHistorialFacturasLayout = new javax.swing.GroupLayout(pnlHistorialFacturas);
+        pnlHistorialFacturas.setLayout(pnlHistorialFacturasLayout);
+        pnlHistorialFacturasLayout.setHorizontalGroup(
+            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 740, Short.MAX_VALUE)
+        );
+        pnlHistorialFacturasLayout.setVerticalGroup(
+            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 505, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
+
+        pnlTasaBCV.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblTituloTasa.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTituloTasa.setForeground(new java.awt.Color(33, 47, 61));
+        lblTituloTasa.setText("GESTIÓN DE TASA DE CAMBIO OFICIAL (BCV)");
+
+        lblTasaActual.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTasaActual.setForeground(new java.awt.Color(41, 128, 185));
+        lblTasaActual.setText("Tasa Vigente: Consultando...");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(44, 62, 80));
+        jLabel2.setText("Nuevo Valor en Bolívares (VES):");
+
+        txtNuevaTasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNuevaTasaActionPerformed(evt);
+            }
+        });
+
+        btnActualizarTasa.setBackground(new java.awt.Color(44, 108, 217));
+        btnActualizarTasa.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnActualizarTasa.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizarTasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_guardar.png"))); // NOI18N
+        btnActualizarTasa.setText("Actualizar Tasa BCV");
+        btnActualizarTasa.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnActualizarTasa.setIconTextGap(8);
+        btnActualizarTasa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarTasaActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlTasaBCVLayout = new javax.swing.GroupLayout(pnlTasaBCV);
+        pnlTasaBCV.setLayout(pnlTasaBCVLayout);
+        pnlTasaBCVLayout.setHorizontalGroup(
+            pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
+                .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlTasaBCVLayout.createSequentialGroup()
+                        .addGap(175, 175, 175)
+                        .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblTasaActual)
+                            .addComponent(lblTituloTasa)))
+                    .addGroup(pnlTasaBCVLayout.createSequentialGroup()
+                        .addGap(228, 228, 228)
+                        .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(174, Short.MAX_VALUE))
+        );
+        pnlTasaBCVLayout.setVerticalGroup(
+            pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTituloTasa)
+                .addGap(31, 31, 31)
+                .addComponent(lblTasaActual)
+                .addGap(26, 26, 26)
+                .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(53, 53, 53)
+                .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(289, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Tasa BCV", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_tasa.png")), pnlTasaBCV); // NOI18N
+
+        pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
+
+        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
+        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
+        pnlCierreCajaLayout.setHorizontalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 740, Short.MAX_VALUE)
+        );
+        pnlCierreCajaLayout.setVerticalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 505, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
 
         pnlEmitirFactura.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -251,107 +352,6 @@ public class FacturacionFrame extends javax.swing.JFrame {
         );
 
         jTabbedPane1.addTab("Emitir Factura", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_factura.png")), pnlEmitirFactura); // NOI18N
-
-        pnlHistorialFacturas.setBackground(new java.awt.Color(255, 255, 255));
-
-        javax.swing.GroupLayout pnlHistorialFacturasLayout = new javax.swing.GroupLayout(pnlHistorialFacturas);
-        pnlHistorialFacturas.setLayout(pnlHistorialFacturasLayout);
-        pnlHistorialFacturasLayout.setHorizontalGroup(
-            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 740, Short.MAX_VALUE)
-        );
-        pnlHistorialFacturasLayout.setVerticalGroup(
-            pnlHistorialFacturasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 505, Short.MAX_VALUE)
-        );
-
-        jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
-
-        pnlTasaBCV.setBackground(new java.awt.Color(255, 255, 255));
-
-        lblTituloTasa.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTituloTasa.setForeground(new java.awt.Color(33, 47, 61));
-        lblTituloTasa.setText("GESTIÓN DE TASA DE CAMBIO OFICIAL (BCV)");
-
-        lblTasaActual.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTasaActual.setForeground(new java.awt.Color(41, 128, 185));
-        lblTasaActual.setText("Tasa Vigente: Consultando...");
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(44, 62, 80));
-        jLabel2.setText("Nuevo Valor en Bolívares (VES):");
-
-        txtNuevaTasa.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtNuevaTasaActionPerformed(evt);
-            }
-        });
-
-        btnActualizarTasa.setBackground(new java.awt.Color(44, 108, 217));
-        btnActualizarTasa.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnActualizarTasa.setForeground(new java.awt.Color(255, 255, 255));
-        btnActualizarTasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_guardar.png"))); // NOI18N
-        btnActualizarTasa.setText("Actualizar Tasa BCV");
-        btnActualizarTasa.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnActualizarTasa.setIconTextGap(8);
-        btnActualizarTasa.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnActualizarTasaActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout pnlTasaBCVLayout = new javax.swing.GroupLayout(pnlTasaBCV);
-        pnlTasaBCV.setLayout(pnlTasaBCVLayout);
-        pnlTasaBCVLayout.setHorizontalGroup(
-            pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
-                .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlTasaBCVLayout.createSequentialGroup()
-                        .addGap(175, 175, 175)
-                        .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(lblTasaActual)
-                            .addComponent(lblTituloTasa)))
-                    .addGroup(pnlTasaBCVLayout.createSequentialGroup()
-                        .addGap(228, 228, 228)
-                        .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(174, Short.MAX_VALUE))
-        );
-        pnlTasaBCVLayout.setVerticalGroup(
-            pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTasaBCVLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblTituloTasa)
-                .addGap(31, 31, 31)
-                .addComponent(lblTasaActual)
-                .addGap(26, 26, 26)
-                .addGroup(pnlTasaBCVLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(53, 53, 53)
-                .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(289, Short.MAX_VALUE))
-        );
-
-        jTabbedPane1.addTab("Tasa BCV", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_tasa.png")), pnlTasaBCV); // NOI18N
-
-        pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
-
-        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
-        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
-        pnlCierreCajaLayout.setHorizontalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 740, Short.MAX_VALUE)
-        );
-        pnlCierreCajaLayout.setVerticalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 505, Short.MAX_VALUE)
-        );
-
-        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
 
         jPanel1.add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 740, 540));
 
