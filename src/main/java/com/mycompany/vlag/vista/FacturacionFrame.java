@@ -1210,8 +1210,8 @@ public class FacturacionFrame extends javax.swing.JFrame {
             boolean exito = facturacionService.anularFactura(idFactura, userAdmin, passAdmin, motivo);
             if (exito) {
                 JOptionPane.showMessageDialog(this, 
-                    "Factura N° " + idFactura + " anulada con éxito.", 
-                    "Anulación Confirmada", 
+                    "Factura anulada con éxito.", 
+                    "Éxito", 
                     JOptionPane.INFORMATION_MESSAGE);
                 cargarHistorialFacturas();
                 ejecutarCierreCaja();
