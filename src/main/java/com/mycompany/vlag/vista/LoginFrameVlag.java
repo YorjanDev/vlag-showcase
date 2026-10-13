@@ -43,9 +43,12 @@ public class LoginFrameVlag extends javax.swing.JFrame {
         Usuario usuarioLogueado = servicio.autenticar(usuario, clave);
 
         if (usuarioLogueado != null) {
+            System.out.println(">>> Login exitoso. Creando Dashboard para: " + usuarioLogueado.getNombre());
             DashboardFrame dashboard = new DashboardFrame(usuarioLogueado);
             dashboard.setVisible(true);
-
+            
+            System.out.println(">>> Dashboard hecho visible.");
+            
             this.dispose(); // Cierra la ventana de Login
         } else {
             JOptionPane.showMessageDialog(this, 
@@ -290,7 +293,7 @@ public class LoginFrameVlag extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCerrarMouseExited
 
     private void IngresarBotonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IngresarBotonMouseEntered
-        IngresarBoton.setBackground(new Color(87, 140, 219));
+        IngresarBoton.setBackground(new Color(152, 179, 220)); 
     }//GEN-LAST:event_IngresarBotonMouseEntered
 
     private void IngresarBotonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IngresarBotonMouseExited
