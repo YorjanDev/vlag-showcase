@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  *
- * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
+ * @author Yorjan Varela
  */
 public class UsuarioDAO {
     /**
