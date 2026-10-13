@@ -30,6 +30,9 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
     private static final java.awt.Color COLOR_BORDE_ACTIVO = new java.awt.Color(44, 108, 217);
     private static final java.awt.Color COLOR_FONDO_ACTIVO = new java.awt.Color(0xE7, 0xEF, 0xFC);
+    private static final java.awt.Color COLOR_NAVY = new java.awt.Color(24, 53, 121);
+    private static final java.awt.Color COLOR_TARJETA = new java.awt.Color(0xF7, 0xFA, 0xFA);
+    private static final java.awt.Color COLOR_BORDE_TARJETA = new java.awt.Color(0xC8, 0xD4, 0xE8);
 
     private final Usuario adminSesion;
     private final EmpleadoService servicio = new EmpleadoService();
@@ -100,6 +103,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         btnDesactivar = new javax.swing.JButton();
         btnCrear = new javax.swing.JButton();
         txtContrasena = new javax.swing.JPasswordField();
+        LogoVlagEmpleados = new javax.swing.JLabel();
         panelLista = new javax.swing.JPanel();
         lblListaEmpleados = new javax.swing.JLabel();
         txtBuscar = new javax.swing.JTextField();
@@ -111,7 +115,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         lblTituloFormulario.setBackground(new java.awt.Color(255, 255, 255));
         lblTituloFormulario.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        lblTituloFormulario.setForeground(new java.awt.Color(0, 0, 0));
+        lblTituloFormulario.setForeground(new java.awt.Color(24, 53, 121));
         lblTituloFormulario.setText("Registrar Nuevo Empleado");
 
         lblNombre.setBackground(new java.awt.Color(255, 255, 255));
@@ -121,7 +125,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         txtNombre.setBackground(new java.awt.Color(255, 255, 255));
         txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtNombre.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        txtNombre.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         lblCedula.setBackground(new java.awt.Color(255, 255, 255));
@@ -131,7 +135,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         txtCedula.setBackground(new java.awt.Color(255, 255, 255));
         txtCedula.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtCedula.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        txtCedula.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtCedula.addActionListener(this::txtCedulaActionPerformed);
 
         lblTelefono.setBackground(new java.awt.Color(255, 255, 255));
@@ -141,12 +145,12 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
         txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtTelefono.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        txtTelefono.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtTelefono.addActionListener(this::txtTelefonoActionPerformed);
 
         txtUsuario.setBackground(new java.awt.Color(255, 255, 255));
         txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
 
         lblUsuario.setBackground(new java.awt.Color(255, 255, 255));
@@ -156,7 +160,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         lblAsignarRol.setBackground(new java.awt.Color(255, 255, 255));
         lblAsignarRol.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblAsignarRol.setForeground(new java.awt.Color(0, 0, 0));
+        lblAsignarRol.setForeground(new java.awt.Color(24, 53, 121));
         lblAsignarRol.setText("Asignar Rol:");
 
         lblContrasena.setBackground(new java.awt.Color(255, 255, 255));
@@ -201,13 +205,13 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         lblPermisosPorRol.setBackground(new java.awt.Color(255, 255, 255));
         lblPermisosPorRol.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblPermisosPorRol.setForeground(new java.awt.Color(0, 0, 0));
+        lblPermisosPorRol.setForeground(new java.awt.Color(24, 53, 121));
         lblPermisosPorRol.setText("Permisos por Rol:");
 
-        panelPedidos.setBackground(new java.awt.Color(255, 255, 255));
-        panelPedidos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pedidos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelPedidos.setBackground(new java.awt.Color(247, 250, 250));
+        panelPedidos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pedidos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(24, 53, 121))); // NOI18N
 
-        chkPedidosCrear.setBackground(new java.awt.Color(255, 255, 255));
+        chkPedidosCrear.setBackground(new java.awt.Color(247, 250, 250));
         chkPedidosCrear.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkPedidosCrear.setForeground(new java.awt.Color(0, 0, 0));
         chkPedidosCrear.setText("Crear");
@@ -247,10 +251,10 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        panelCaja.setBackground(new java.awt.Color(255, 255, 255));
-        panelCaja.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Caja", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelCaja.setBackground(new java.awt.Color(247, 250, 250));
+        panelCaja.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Caja", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(24, 53, 121))); // NOI18N
 
-        chkCajaAbrir.setBackground(new java.awt.Color(255, 255, 255));
+        chkCajaAbrir.setBackground(new java.awt.Color(247, 250, 250));
         chkCajaAbrir.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkCajaAbrir.setForeground(new java.awt.Color(0, 0, 0));
         chkCajaAbrir.setText("Abrir");
@@ -290,10 +294,10 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        panelInventario.setBackground(new java.awt.Color(255, 255, 255));
-        panelInventario.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventario", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelInventario.setBackground(new java.awt.Color(247, 250, 250));
+        panelInventario.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventario", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(24, 53, 121))); // NOI18N
 
-        chkInventarioVerStock.setBackground(new java.awt.Color(255, 255, 255));
+        chkInventarioVerStock.setBackground(new java.awt.Color(247, 250, 250));
         chkInventarioVerStock.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkInventarioVerStock.setForeground(new java.awt.Color(0, 0, 0));
         chkInventarioVerStock.setText("Ver Stock");
@@ -337,7 +341,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         btnDesactivar.setText("Desactivar");
         btnDesactivar.addActionListener(this::btnDesactivarActionPerformed);
 
-        btnCrear.setBackground(new java.awt.Color(46, 160, 67));
+        btnCrear.setBackground(new java.awt.Color(24, 53, 121));
         btnCrear.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setText("Crear Empleado");
@@ -345,7 +349,10 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         txtContrasena.setBackground(new java.awt.Color(255, 255, 255));
         txtContrasena.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtContrasena.setForeground(new java.awt.Color(0, 0, 0));
+        txtContrasena.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtContrasena.addActionListener(this::txtContrasenaActionPerformed);
+
+        LogoVlagEmpleados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/LogoHeader.png"))); // NOI18N
 
         javax.swing.GroupLayout panelFormularioLayout = new javax.swing.GroupLayout(panelFormulario);
         panelFormulario.setLayout(panelFormularioLayout);
@@ -368,38 +375,50 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                                 .addComponent(btnCrear))))
                     .addGroup(panelFormularioLayout.createSequentialGroup()
                         .addGap(21, 21, 21)
-                        .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNombre)
+                            .addComponent(txtCedula)
+                            .addComponent(txtTelefono)
+                            .addComponent(txtUsuario)
+                            .addComponent(txtContrasena)
                             .addGroup(panelFormularioLayout.createSequentialGroup()
-                                .addComponent(rbRolAdministrador)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(rbRolMesero)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(rbRolCajero)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(rbRolCocina))
-                            .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
-                            .addComponent(lblTituloFormulario)
-                            .addComponent(lblNombre)
-                            .addComponent(lblCedula)
-                            .addComponent(txtCedula, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
-                            .addComponent(lblTelefono)
-                            .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
-                            .addComponent(txtUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
-                            .addComponent(lblUsuario)
-                            .addComponent(lblAsignarRol)
-                            .addComponent(lblContrasena)
-                            .addComponent(lblPermisosPorRol)
-                            .addComponent(txtContrasena))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(panelFormularioLayout.createSequentialGroup()
+                                        .addComponent(rbRolAdministrador)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(rbRolMesero)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(rbRolCajero)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(rbRolCocina))
+                                    .addComponent(lblCedula)
+                                    .addComponent(lblTelefono)
+                                    .addComponent(lblUsuario)
+                                    .addComponent(lblAsignarRol)
+                                    .addComponent(lblContrasena)
+                                    .addComponent(lblPermisosPorRol)
+                                    .addGroup(panelFormularioLayout.createSequentialGroup()
+                                        .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblNombre)
+                                            .addComponent(lblTituloFormulario))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(LogoVlagEmpleados, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addContainerGap(14, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         panelFormularioLayout.setVerticalGroup(
             panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelFormularioLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(lblTituloFormulario)
-                .addGap(27, 27, 27)
-                .addComponent(lblNombre)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(panelFormularioLayout.createSequentialGroup()
+                        .addComponent(LogoVlagEmpleados, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(22, 22, 22))
+                    .addGroup(panelFormularioLayout.createSequentialGroup()
+                        .addComponent(lblTituloFormulario)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblNombre)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCedula)
@@ -417,7 +436,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                 .addComponent(lblContrasena)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
+                .addGap(24, 24, 24)
                 .addComponent(lblAsignarRol)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -432,7 +451,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                     .addComponent(panelPedidos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(panelInventario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(panelCaja, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDesactivar)
                     .addComponent(btnCancelar)
@@ -440,15 +459,15 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                 .addGap(31, 31, 31))
         );
 
-        panelLista.setBackground(new java.awt.Color(255, 255, 255));
+        panelLista.setBackground(new java.awt.Color(24, 53, 121));
 
         lblListaEmpleados.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblListaEmpleados.setForeground(new java.awt.Color(0, 0, 0));
+        lblListaEmpleados.setForeground(new java.awt.Color(255, 255, 255));
         lblListaEmpleados.setText("Empleados");
 
         txtBuscar.setBackground(new java.awt.Color(255, 255, 255));
         txtBuscar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtBuscar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        txtBuscar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(44, 108, 217), 1, true));
         txtBuscar.addActionListener(this::txtBuscarActionPerformed);
 
         scrollEmpleados.setBackground(new java.awt.Color(255, 255, 255));
@@ -465,7 +484,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         lstEmpleados.setSelectionBackground(new java.awt.Color(14, 158, 255));
         scrollEmpleados.setViewportView(lstEmpleados);
 
-        lblIconoBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/lupaIcon32x32.png"))); // NOI18N
+        lblIconoBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/lupaIconBlanco32x32.png"))); // NOI18N
         lblIconoBuscar.setMaximumSize(new java.awt.Dimension(512, 512));
         lblIconoBuscar.setMinimumSize(new java.awt.Dimension(512, 512));
 
@@ -478,26 +497,26 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                     .addGroup(panelListaLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(panelListaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblListaEmpleados)
                             .addGroup(panelListaLayout.createSequentialGroup()
                                 .addComponent(lblIconoBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblListaEmpleados)))
                     .addComponent(scrollEmpleados))
                 .addContainerGap())
         );
         panelListaLayout.setVerticalGroup(
             panelListaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelListaLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(lblListaEmpleados)
                 .addGroup(panelListaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelListaLayout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelListaLayout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(lblListaEmpleados)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(lblIconoBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblIconoBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panelListaLayout.createSequentialGroup()
+                        .addGap(58, 58, 58)
+                        .addComponent(txtBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(scrollEmpleados))
         );
@@ -509,7 +528,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(panelLista, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(panelFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -564,6 +583,8 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
 
     private void configurarPanel() {
+        setBackground(COLOR_NAVY);
+
         rbRolAdministrador.setIcon(new ImageIcon(getClass()
                 .getResource("/com/mycompany/vlag/recursos/adminIcon32x32.png")));
         rbRolMesero.setIcon(new ImageIcon(getClass()
@@ -772,9 +793,10 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
             card.setBackground(COLOR_FONDO_ACTIVO);
         } else {
             card.setBorder(BorderFactory.createTitledBorder(
-                    null, titulo, TitledBorder.CENTER, TitledBorder.TOP,
-                    fuenteTitulo, java.awt.Color.BLACK));
-            card.setBackground(java.awt.Color.WHITE);
+                    BorderFactory.createLineBorder(COLOR_BORDE_TARJETA, 1),
+                    titulo, TitledBorder.CENTER, TitledBorder.TOP,
+                    fuenteTitulo, COLOR_NAVY));
+            card.setBackground(COLOR_TARJETA);
         }
     }
 
@@ -874,6 +896,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel LogoVlagEmpleados;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnDesactivar;
