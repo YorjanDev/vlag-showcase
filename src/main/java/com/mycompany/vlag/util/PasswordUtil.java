@@ -6,7 +6,7 @@ package com.mycompany.vlag.util;
 import org.mindrot.jbcrypt.BCrypt;
 /**
  *
- * @author Yorjan Varela
+ * @author Neyris Añez, José González, Robinson León, Yorjan Varela
  */
 public class PasswordUtil {
     

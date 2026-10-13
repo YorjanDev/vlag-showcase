@@ -6,7 +6,7 @@ package com.mycompany.vlag.modelo;
 
 /**
  *
- * @author Yorjan Varela
+ * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
  */
 public class Usuario {
     private int idEmpleado;

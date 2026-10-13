@@ -14,7 +14,7 @@ import java.util.List;
  * Reglas de negocio del módulo de Gestión de Empleados:
  * registrar, modificar y desactivar (borrado lógico) personal.
  *
- * @author Yorjan Varela
+ * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
  */
 public class EmpleadoService {
 
