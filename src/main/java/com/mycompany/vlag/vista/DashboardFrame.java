@@ -18,6 +18,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private String rolUsuario;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardFrame.class.getName());
     private Usuario usuarioActual;
+    private GestionEmpleadosPanel panelEmpleados;
     
     public DashboardFrame(Usuario usuario) {
     this.usuarioActual = usuario;
@@ -39,7 +40,13 @@ public class DashboardFrame extends javax.swing.JFrame {
 
     configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {});
 
-    configurarEventoBoton(PanelBtnEmpleados, TextEmpleados, () -> {});
+    configurarEventoBoton(PanelBtnEmpleados, TextEmpleados, () -> {
+    panelEmpleados.recargar();
+    java.awt.CardLayout cl = (java.awt.CardLayout) PanelVista.getLayout();
+    cl.show(PanelVista, "CARD_EMPLEADOS");
+    this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+    this.setLocationRelativeTo(null);
+    });
     
     configurarEventoBoton(PanelBtnFacturacion, TextFacturacion, () -> {});
    
@@ -47,6 +54,8 @@ public class DashboardFrame extends javax.swing.JFrame {
     confirmarCierreSesion();});
     
     PanelVista.add(PanelCardInicio, "CARD_INICIO");
+    panelEmpleados = new GestionEmpleadosPanel(usuarioActual);
+    PanelVista.add(panelEmpleados, "CARD_EMPLEADOS");
 
     // Mostrar la tarjeta de inicio por defecto al abrir el dashboard
     java.awt.CardLayout cl = (java.awt.CardLayout) PanelVista.getLayout();
