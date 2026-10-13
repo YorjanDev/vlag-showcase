@@ -66,6 +66,14 @@ public class RendererEmpleados extends JPanel implements ListCellRenderer<Usuari
             lblRol.setText("");
         }
 
+        if (seleccionado) {
+            lblNombre.setForeground(Color.WHITE);
+            lblRol.setForeground(new Color(225, 235, 255));
+        } else {
+            lblNombre.setForeground(Color.BLACK);
+            lblRol.setForeground(COLOR_TEXTO_SECUNDARIO);
+        }
+
         setOpaque(true);
         setBackground(seleccionado ? lista.getSelectionBackground() : lista.getBackground());
         return this;

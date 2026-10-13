@@ -4,17 +4,58 @@
  */
 package com.mycompany.vlag.vista;
 
+import com.mycompany.vlag.modelo.Usuario;
+import com.mycompany.vlag.servicio.EmpleadoService;
+import com.mycompany.vlag.servicio.PermisosRol;
+import com.mycompany.vlag.servicio.ReglaNegocioException;
+import com.mycompany.vlag.vista.modelos.RendererEmpleados;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.border.TitledBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.ListSelectionEvent;
+
 /**
  *
  * @author yorkodev
  */
 public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
+    private static final java.awt.Color COLOR_BORDE_ACTIVO = new java.awt.Color(44, 108, 217);
+    private static final java.awt.Color COLOR_FONDO_ACTIVO = new java.awt.Color(0xE7, 0xEF, 0xFC);
+
+    private final Usuario adminSesion;
+    private final EmpleadoService servicio = new EmpleadoService();
+    private final javax.swing.DefaultListModel<Usuario> modeloLista =
+            new javax.swing.DefaultListModel<>();
+    private List<Usuario> todosLosEmpleados = new ArrayList<>();
+    private Usuario empleadoSeleccionado;
+    private boolean modoEdicion = false;
+    private ButtonGroup grupoRoles;
+
     /**
-     * Creates new form GestionEmpleadosPanel
+     * Creates new form GestionEmpleadosPanel (lo usa el diseñador de NetBeans)
      */
     public GestionEmpleadosPanel() {
         initComponents();
+        this.adminSesion = null;
+    }
+
+    /**
+     * Constructor de uso real: recibe al Administrador en sesión.
+     */
+    public GestionEmpleadosPanel(Usuario adminSesion) {
+        initComponents();
+        this.adminSesion = adminSesion;
+        configurarPanel();
+        recargar();
     }
 
     /**
@@ -26,6 +67,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
         panelFormulario = new javax.swing.JPanel();
         lblTituloFormulario = new javax.swing.JLabel();
         lblNombre = new javax.swing.JLabel();
@@ -68,57 +110,62 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         panelFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         lblTituloFormulario.setBackground(new java.awt.Color(255, 255, 255));
-        lblTituloFormulario.setFont(new java.awt.Font("sansserif", 1, 20)); // NOI18N
+        lblTituloFormulario.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblTituloFormulario.setForeground(new java.awt.Color(0, 0, 0));
         lblTituloFormulario.setText("Registrar Nuevo Empleado");
 
         lblNombre.setBackground(new java.awt.Color(255, 255, 255));
-        lblNombre.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        lblNombre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblNombre.setForeground(new java.awt.Color(0, 0, 0));
         lblNombre.setText("Nombre y apellido:");
 
         txtNombre.setBackground(new java.awt.Color(255, 255, 255));
+        txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtNombre.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         txtNombre.addActionListener(this::txtNombreActionPerformed);
 
         lblCedula.setBackground(new java.awt.Color(255, 255, 255));
-        lblCedula.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        lblCedula.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblCedula.setForeground(new java.awt.Color(0, 0, 0));
         lblCedula.setText("Cédula:");
 
         txtCedula.setBackground(new java.awt.Color(255, 255, 255));
+        txtCedula.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtCedula.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         txtCedula.addActionListener(this::txtCedulaActionPerformed);
 
         lblTelefono.setBackground(new java.awt.Color(255, 255, 255));
-        lblTelefono.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        lblTelefono.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblTelefono.setForeground(new java.awt.Color(0, 0, 0));
         lblTelefono.setText("Teléfono:");
 
         txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
+        txtTelefono.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtTelefono.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         txtTelefono.addActionListener(this::txtTelefonoActionPerformed);
 
         txtUsuario.setBackground(new java.awt.Color(255, 255, 255));
+        txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
 
         lblUsuario.setBackground(new java.awt.Color(255, 255, 255));
-        lblUsuario.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        lblUsuario.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblUsuario.setForeground(new java.awt.Color(0, 0, 0));
         lblUsuario.setText("Usuario:");
 
         lblAsignarRol.setBackground(new java.awt.Color(255, 255, 255));
-        lblAsignarRol.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
+        lblAsignarRol.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblAsignarRol.setForeground(new java.awt.Color(0, 0, 0));
         lblAsignarRol.setText("Asignar Rol:");
 
         lblContrasena.setBackground(new java.awt.Color(255, 255, 255));
-        lblContrasena.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        lblContrasena.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblContrasena.setForeground(new java.awt.Color(0, 0, 0));
         lblContrasena.setText("Contraseña:");
 
         rbRolAdministrador.setBackground(new java.awt.Color(255, 255, 255));
+        rbRolAdministrador.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         rbRolAdministrador.setForeground(new java.awt.Color(0, 0, 0));
         rbRolAdministrador.setText("Administrador");
         rbRolAdministrador.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -126,6 +173,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         rbRolAdministrador.setFocusPainted(false);
 
         rbRolMesero.setBackground(new java.awt.Color(255, 255, 255));
+        rbRolMesero.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         rbRolMesero.setForeground(new java.awt.Color(0, 0, 0));
         rbRolMesero.setText("Mesero");
         rbRolMesero.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -134,6 +182,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         rbRolMesero.addActionListener(this::rbRolMeseroActionPerformed);
 
         rbRolCocina.setBackground(new java.awt.Color(255, 255, 255));
+        rbRolCocina.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         rbRolCocina.setForeground(new java.awt.Color(0, 0, 0));
         rbRolCocina.setText("Cocina");
         rbRolCocina.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -142,6 +191,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         rbRolCocina.addActionListener(this::rbRolCocinaActionPerformed);
 
         rbRolCajero.setBackground(new java.awt.Color(255, 255, 255));
+        rbRolCajero.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         rbRolCajero.setForeground(new java.awt.Color(0, 0, 0));
         rbRolCajero.setText("Cajero");
         rbRolCajero.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -150,22 +200,25 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         rbRolCajero.addActionListener(this::rbRolCajeroActionPerformed);
 
         lblPermisosPorRol.setBackground(new java.awt.Color(255, 255, 255));
-        lblPermisosPorRol.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
+        lblPermisosPorRol.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblPermisosPorRol.setForeground(new java.awt.Color(0, 0, 0));
         lblPermisosPorRol.setText("Permisos por Rol:");
 
         panelPedidos.setBackground(new java.awt.Color(255, 255, 255));
-        panelPedidos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pedidos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("sansserif", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelPedidos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pedidos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
 
         chkPedidosCrear.setBackground(new java.awt.Color(255, 255, 255));
+        chkPedidosCrear.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkPedidosCrear.setForeground(new java.awt.Color(0, 0, 0));
         chkPedidosCrear.setText("Crear");
         chkPedidosCrear.setEnabled(false);
 
+        chkPedidosModificar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkPedidosModificar.setForeground(new java.awt.Color(0, 0, 0));
         chkPedidosModificar.setText("Modificar");
         chkPedidosModificar.setEnabled(false);
 
+        chkPedidosAnular.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkPedidosAnular.setForeground(new java.awt.Color(0, 0, 0));
         chkPedidosAnular.setText("Anular");
         chkPedidosAnular.setEnabled(false);
@@ -195,17 +248,20 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         );
 
         panelCaja.setBackground(new java.awt.Color(255, 255, 255));
-        panelCaja.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Caja", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("sansserif", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelCaja.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Caja", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
 
         chkCajaAbrir.setBackground(new java.awt.Color(255, 255, 255));
+        chkCajaAbrir.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkCajaAbrir.setForeground(new java.awt.Color(0, 0, 0));
         chkCajaAbrir.setText("Abrir");
         chkCajaAbrir.setEnabled(false);
 
+        chkCajaCobrar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkCajaCobrar.setForeground(new java.awt.Color(0, 0, 0));
         chkCajaCobrar.setText("Cobrar");
         chkCajaCobrar.setEnabled(false);
 
+        chkCajaReportes.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkCajaReportes.setForeground(new java.awt.Color(0, 0, 0));
         chkCajaReportes.setText("Ver Reportes");
         chkCajaReportes.setEnabled(false);
@@ -235,13 +291,15 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         );
 
         panelInventario.setBackground(new java.awt.Color(255, 255, 255));
-        panelInventario.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventario", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("sansserif", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
+        panelInventario.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventario", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 0, 13), new java.awt.Color(0, 0, 0))); // NOI18N
 
         chkInventarioVerStock.setBackground(new java.awt.Color(255, 255, 255));
+        chkInventarioVerStock.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkInventarioVerStock.setForeground(new java.awt.Color(0, 0, 0));
         chkInventarioVerStock.setText("Ver Stock");
         chkInventarioVerStock.setEnabled(false);
 
+        chkInventarioEditar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         chkInventarioEditar.setForeground(new java.awt.Color(0, 0, 0));
         chkInventarioEditar.setText("Editar");
         chkInventarioEditar.setEnabled(false);
@@ -269,19 +327,23 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
         );
 
         btnCancelar.setBackground(new java.awt.Color(255, 255, 255));
+        btnCancelar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(214, 69, 65));
         btnCancelar.setText("Cancelar");
 
         btnDesactivar.setBackground(new java.awt.Color(255, 255, 255));
+        btnDesactivar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnDesactivar.setForeground(new java.awt.Color(214, 69, 65));
         btnDesactivar.setText("Desactivar");
         btnDesactivar.addActionListener(this::btnDesactivarActionPerformed);
 
         btnCrear.setBackground(new java.awt.Color(46, 160, 67));
+        btnCrear.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setText("Crear Empleado");
 
         txtContrasena.setBackground(new java.awt.Color(255, 255, 255));
+        txtContrasena.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtContrasena.setForeground(new java.awt.Color(0, 0, 0));
         txtContrasena.addActionListener(this::txtContrasenaActionPerformed);
 
@@ -370,7 +432,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
                     .addComponent(panelPedidos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(panelInventario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(panelCaja, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
                 .addGroup(panelFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDesactivar)
                     .addComponent(btnCancelar)
@@ -380,17 +442,19 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
 
         panelLista.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblListaEmpleados.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
+        lblListaEmpleados.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblListaEmpleados.setForeground(new java.awt.Color(0, 0, 0));
         lblListaEmpleados.setText("Empleados");
 
         txtBuscar.setBackground(new java.awt.Color(255, 255, 255));
+        txtBuscar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtBuscar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         txtBuscar.addActionListener(this::txtBuscarActionPerformed);
 
         scrollEmpleados.setBackground(new java.awt.Color(255, 255, 255));
 
         lstEmpleados.setBackground(new java.awt.Color(255, 255, 255));
+        lstEmpleados.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lstEmpleados.setForeground(new java.awt.Color(0, 0, 0));
         lstEmpleados.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
@@ -499,6 +563,316 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_txtContrasenaActionPerformed
 
 
+    private void configurarPanel() {
+        rbRolAdministrador.setIcon(new ImageIcon(getClass()
+                .getResource("/com/mycompany/vlag/recursos/adminIcon32x32.png")));
+        rbRolMesero.setIcon(new ImageIcon(getClass()
+                .getResource("/com/mycompany/vlag/recursos/meseroIcon32x32.png")));
+        rbRolCajero.setIcon(new ImageIcon(getClass()
+                .getResource("/com/mycompany/vlag/recursos/cajeroIcon32x32.png")));
+        rbRolCocina.setIcon(new ImageIcon(getClass()
+                .getResource("/com/mycompany/vlag/recursos/cocineroIcon32x32.png")));
+
+        grupoRoles = new ButtonGroup();
+        grupoRoles.add(rbRolAdministrador);
+        grupoRoles.add(rbRolMesero);
+        grupoRoles.add(rbRolCajero);
+        grupoRoles.add(rbRolCocina);
+
+        rbRolAdministrador.addActionListener(e -> aplicarRolSeleccionado());
+        rbRolMesero.addActionListener(e -> aplicarRolSeleccionado());
+        rbRolCajero.addActionListener(e -> aplicarRolSeleccionado());
+        rbRolCocina.addActionListener(e -> aplicarRolSeleccionado());
+
+        configurarListaEmpleados();
+
+        txtBuscar.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                aplicarFiltro();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                aplicarFiltro();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                aplicarFiltro();
+            }
+        });
+
+        btnCrear.addActionListener(e -> crearOActualizar());
+        btnCancelar.addActionListener(e -> limpiarFormulario());
+        btnDesactivar.addActionListener(e -> desactivarSeleccionado());
+
+        limpiarFormulario();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void configurarListaEmpleados() {
+        lstEmpleados.setModel((javax.swing.ListModel) modeloLista);
+        lstEmpleados.setCellRenderer((javax.swing.ListCellRenderer) new RendererEmpleados());
+        lstEmpleados.addListSelectionListener((ListSelectionEvent e) -> {
+            if (e.getValueIsAdjusting()) {
+                return;
+            }
+            int indice = lstEmpleados.getSelectedIndex();
+            if (indice >= 0 && indice < modeloLista.size()) {
+                cargarEmpleadoEnFormulario(modeloLista.get(indice));
+            }
+        });
+    }
+
+    /**
+     * Recarga el listado completo desde la base de datos y aplica el filtro
+     * de búsqueda actual. Método público: el Dashboard lo invoca cada vez
+     * que se entra al módulo.
+     */
+    public void recargar() {
+        try {
+            todosLosEmpleados = servicio.listarEmpleados();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo consultar la lista de empleados:\n" + ex.getMessage(),
+                    "Gestión de Empleados", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        aplicarFiltro();
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText().trim().toLowerCase();
+        modeloLista.clear();
+        for (Usuario empleado : todosLosEmpleados) {
+            boolean coincide = texto.isEmpty()
+                    || (empleado.getNombre() != null
+                        && empleado.getNombre().toLowerCase().contains(texto))
+                    || (empleado.getCedulaEmpleado() != null
+                        && empleado.getCedulaEmpleado().contains(texto))
+                    || (empleado.getUsuario() != null
+                        && empleado.getUsuario().toLowerCase().contains(texto));
+            if (coincide) {
+                modeloLista.addElement(empleado);
+            }
+        }
+    }
+
+    private void cargarEmpleadoEnFormulario(Usuario empleado) {
+        empleadoSeleccionado = empleado;
+        modoEdicion = true;
+        lblTituloFormulario.setText("Modificar Empleado");
+        btnCrear.setText("Guardar Cambios");
+        btnDesactivar.setVisible(true);
+        txtCedula.setEnabled(false);
+
+        txtNombre.setText(empleado.getNombre());
+        txtCedula.setText(empleado.getCedulaEmpleado());
+        txtTelefono.setText(empleado.getTelefono());
+        txtUsuario.setText(empleado.getUsuario());
+        txtContrasena.setText("");
+
+        grupoRoles.clearSelection();
+        String rol = empleado.getRol() == null ? "" : empleado.getRol().trim();
+        if ("Administrador".equalsIgnoreCase(rol)) {
+            rbRolAdministrador.setSelected(true);
+        } else if ("Mesero".equalsIgnoreCase(rol)) {
+            rbRolMesero.setSelected(true);
+        } else if ("Cajero".equalsIgnoreCase(rol)) {
+            rbRolCajero.setSelected(true);
+        } else if ("Cocina".equalsIgnoreCase(rol)) {
+            rbRolCocina.setSelected(true);
+        }
+        aplicarRolSeleccionado();
+    }
+
+    private void limpiarFormulario() {
+        empleadoSeleccionado = null;
+        modoEdicion = false;
+        lblTituloFormulario.setText("Registrar Nuevo Empleado");
+        btnCrear.setText("Crear Empleado");
+        btnDesactivar.setVisible(false);
+        txtCedula.setEnabled(true);
+        txtNombre.setText("");
+        txtCedula.setText("");
+        txtTelefono.setText("");
+        txtUsuario.setText("");
+        txtContrasena.setText("");
+        if (grupoRoles != null) {
+            grupoRoles.clearSelection();
+        }
+        aplicarRolSeleccionado();
+        lstEmpleados.clearSelection();
+    }
+
+    private String rolSeleccionado() {
+        if (rbRolAdministrador.isSelected()) {
+            return "Administrador";
+        }
+        if (rbRolMesero.isSelected()) {
+            return "Mesero";
+        }
+        if (rbRolCajero.isSelected()) {
+            return "Cajero";
+        }
+        if (rbRolCocina.isSelected()) {
+            return "Cocina";
+        }
+        return null;
+    }
+
+    private void aplicarRolSeleccionado() {
+        String rol = rolSeleccionado();
+        Map<PermisosRol.Permiso, Boolean> permisos = PermisosRol.permisosPorRol(rol);
+
+        chkPedidosCrear.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.PEDIDOS_CREAR)));
+        chkPedidosModificar.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.PEDIDOS_MODIFICAR)));
+        chkPedidosAnular.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.PEDIDOS_ANULAR)));
+        chkCajaAbrir.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.CAJA_ABRIR)));
+        chkCajaCobrar.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.CAJA_COBRAR)));
+        chkCajaReportes.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.CAJA_REPORTES)));
+        chkInventarioVerStock.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.INVENTARIO_VER_STOCK)));
+        chkInventarioEditar.setSelected(Boolean.TRUE.equals(
+                permisos.get(PermisosRol.Permiso.INVENTARIO_EDITAR)));
+
+        resaltarCard(panelPedidos, "Pedidos",
+                grupoConPermiso(permisos, "Pedidos"));
+        resaltarCard(panelCaja, "Caja",
+                grupoConPermiso(permisos, "Caja"));
+        resaltarCard(panelInventario, "Inventario",
+                grupoConPermiso(permisos, "Inventario"));
+    }
+
+    private boolean grupoConPermiso(Map<PermisosRol.Permiso, Boolean> permisos,
+            String grupo) {
+        for (Map.Entry<PermisosRol.Permiso, Boolean> entrada : permisos.entrySet()) {
+            if (grupo.equals(entrada.getKey().getGrupo())
+                    && Boolean.TRUE.equals(entrada.getValue())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void resaltarCard(javax.swing.JPanel card, String titulo, boolean activo) {
+        java.awt.Font fuenteTitulo = new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13);
+        if (activo) {
+            card.setBorder(BorderFactory.createTitledBorder(
+                    BorderFactory.createLineBorder(COLOR_BORDE_ACTIVO, 2),
+                    titulo, TitledBorder.CENTER, TitledBorder.TOP,
+                    fuenteTitulo, COLOR_BORDE_ACTIVO));
+            card.setBackground(COLOR_FONDO_ACTIVO);
+        } else {
+            card.setBorder(BorderFactory.createTitledBorder(
+                    null, titulo, TitledBorder.CENTER, TitledBorder.TOP,
+                    fuenteTitulo, java.awt.Color.BLACK));
+            card.setBackground(java.awt.Color.WHITE);
+        }
+    }
+
+    private void validarFormulario(boolean enRegistro) throws ReglaNegocioException {
+        if (esVacio(txtNombre.getText())) {
+            throw new ReglaNegocioException("Debe completar el campo: Nombre y apellido.");
+        }
+        if (esVacio(txtCedula.getText())) {
+            throw new ReglaNegocioException("Debe completar el campo: Cédula.");
+        }
+        if (esVacio(txtTelefono.getText())) {
+            throw new ReglaNegocioException("Debe completar el campo: Teléfono.");
+        }
+        if (esVacio(txtUsuario.getText())) {
+            throw new ReglaNegocioException("Debe completar el campo: Usuario.");
+        }
+        if (enRegistro && esVacio(new String(txtContrasena.getPassword()))) {
+            throw new ReglaNegocioException("Debe completar el campo: Contraseña.");
+        }
+        if (rolSeleccionado() == null) {
+            throw new ReglaNegocioException("Debe completar el campo: Rol.");
+        }
+    }
+
+    private boolean esVacio(String valor) {
+        return valor == null || valor.trim().isEmpty();
+    }
+
+    private void crearOActualizar() {
+        try {
+            validarFormulario(!modoEdicion);
+
+            Usuario datos = new Usuario();
+            datos.setNombre(txtNombre.getText().trim());
+            datos.setCedulaEmpleado(txtCedula.getText().trim());
+            datos.setTelefono(txtTelefono.getText().trim());
+            datos.setUsuario(txtUsuario.getText().trim());
+            datos.setRol(rolSeleccionado());
+            String clave = new String(txtContrasena.getPassword());
+
+            if (modoEdicion) {
+                datos.setIdEmpleado(empleadoSeleccionado.getIdEmpleado());
+                servicio.modificarEmpleado(datos,
+                        clave.isEmpty() ? null : clave, adminSesion);
+                JOptionPane.showMessageDialog(this,
+                        "Empleado actualizado correctamente.",
+                        "Modificar Empleado", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                servicio.registrarEmpleado(datos, clave);
+                JOptionPane.showMessageDialog(this,
+                        "Empleado registrado correctamente.",
+                        "Registrar Empleado", JOptionPane.INFORMATION_MESSAGE);
+            }
+            limpiarFormulario();
+            recargar();
+        } catch (ReglaNegocioException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Gestión de Empleados", JOptionPane.ERROR_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al acceder a la base de datos:\n" + ex.getMessage(),
+                    "Gestión de Empleados", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void desactivarSeleccionado() {
+        if (empleadoSeleccionado == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Debe seleccionar un empleado de la lista.",
+                    "Gestión de Empleados", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int confirmar = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que desea desactivar al empleado "
+                        + empleadoSeleccionado.getNombre() + "?",
+                "Confirmar desactivación",
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (confirmar != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            servicio.desactivarEmpleado(empleadoSeleccionado.getIdEmpleado(),
+                    adminSesion != null ? adminSesion.getIdEmpleado() : 0);
+            JOptionPane.showMessageDialog(this,
+                    "Empleado desactivado correctamente.",
+                    "Gestión de Empleados", JOptionPane.INFORMATION_MESSAGE);
+            limpiarFormulario();
+            recargar();
+        } catch (ReglaNegocioException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Gestión de Empleados", JOptionPane.ERROR_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al acceder a la base de datos:\n" + ex.getMessage(),
+                    "Gestión de Empleados", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrear;
@@ -511,6 +885,7 @@ public class GestionEmpleadosPanel extends javax.swing.JPanel {
     private javax.swing.JCheckBox chkPedidosAnular;
     private javax.swing.JCheckBox chkPedidosCrear;
     private javax.swing.JCheckBox chkPedidosModificar;
+    private javax.swing.Box.Filler filler1;
     private javax.swing.JLabel lblAsignarRol;
     private javax.swing.JLabel lblCedula;
     private javax.swing.JLabel lblContrasena;
