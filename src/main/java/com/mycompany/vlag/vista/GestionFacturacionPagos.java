@@ -133,7 +133,6 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
         tblHistorialFacturas = new javax.swing.JTable();
         lblNotaHistorial = new javax.swing.JLabel();
         LogoEncabezado = new javax.swing.JLabel();
-        PanelInferior = new javax.swing.JPanel();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setLayout(new java.awt.BorderLayout());
@@ -282,10 +281,11 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(metodopag)
+                .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(chkIva)
-                    .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(metodopag)
+                        .addComponent(cmbMetodoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(39, 39, 39)
                 .addComponent(lblSubtotal)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -294,7 +294,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                 .addGroup(pnlEmitirFacturaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotalBs)
                     .addComponent(lblTotalUsd))
-                .addContainerGap(307, Short.MAX_VALUE))
+                .addContainerGap(405, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Emitir Factura", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_factura.png")), pnlEmitirFactura); // NOI18N
@@ -359,7 +359,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                     .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(43, 43, 43)
                 .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(475, Short.MAX_VALUE))
+                .addContainerGap(573, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Tasa BCV", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_tasa.png")), pnlTasaBCV); // NOI18N
@@ -476,7 +476,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                 .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCierreIvaEstimado)
                     .addComponent(lblCierreSaldoFinal))
-                .addContainerGap(393, Short.MAX_VALUE))
+                .addContainerGap(491, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
@@ -573,7 +573,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                 .addComponent(jScrollPaneHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblNotaHistorial)
-                .addContainerGap(305, Short.MAX_VALUE))
+                .addContainerGap(403, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
@@ -585,21 +585,6 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
         LogoEncabezado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/LogoHeader.png"))); // NOI18N
         LogoEncabezado.setText("FACTURACIÓN Y PAGOS");
         add(LogoEncabezado, java.awt.BorderLayout.PAGE_START);
-
-        PanelInferior.setBackground(new java.awt.Color(24, 53, 121));
-
-        javax.swing.GroupLayout PanelInferiorLayout = new javax.swing.GroupLayout(PanelInferior);
-        PanelInferior.setLayout(PanelInferiorLayout);
-        PanelInferiorLayout.setHorizontalGroup(
-            PanelInferiorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1189, Short.MAX_VALUE)
-        );
-        PanelInferiorLayout.setVerticalGroup(
-            PanelInferiorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 98, Short.MAX_VALUE)
-        );
-
-        add(PanelInferior, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
     private void cmbComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbComandasActionPerformed
@@ -1311,7 +1296,6 @@ private void configurarTablas() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel LogoEncabezado;
-    private javax.swing.JPanel PanelInferior;
     private javax.swing.JButton btnActualizarTasa;
     private javax.swing.JButton btnAnularFactura;
     private javax.swing.JButton btnBuscarHistorial;
