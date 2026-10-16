@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 09-10-2026 a las 04:40:12
+-- Tiempo de generación: 16-10-2026 a las 05:09:12
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -20,13 +20,14 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `restaurantecomandas`
 --
-CREATE DATABASE IF NOT EXISTS restaurantecomandas;
-USE restaurantecomandas;
+
 -- --------------------------------------------------------
 
 --
 -- Estructura de tabla para la tabla `categoria`
 --
+CREATE DATABASE IF NOT EXISTS restaurantecomandas;
+USE restaurantecomandas;
 
 CREATE TABLE `categoria` (
   `id_categoria` int(11) NOT NULL,
@@ -55,7 +56,6 @@ CREATE TABLE `detalle_pedido` (
 -- Estructura de tabla para la tabla `empleado`
 --
 
-DROP TABLE IF EXISTS `empleado`;
 CREATE TABLE `empleado` (
   `id_empleado` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
@@ -74,8 +74,9 @@ CREATE TABLE `empleado` (
 
 INSERT INTO `empleado` (`id_empleado`, `nombre`, `telefono`, `cedula_empleado`, `direccion`, `usuario`, `contrasena`, `rol`, `estado`) VALUES
 (1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'Administrador', 'Activo'),
-(2, 'Jose gonzales', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'empleado', 'Activo'),
-(3, 'neyris', '04146825843', '32384268', 'sur america', 'neyris', '$2a$12$w3NRq1rGEraHMALiMhn2MuEHSYh2PEsjMvqvTtelEnuC7pfYyJRmW', 'empleado', 'Activo');
+(2, 'Jose Gonzalez', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'Cocina', 'Activo'),
+(3, 'Neyris Añez', '04146825843', '32384268', 'sur america', 'neyris', '$2a$12$w3NRq1rGEraHMALiMhn2MuEHSYh2PEsjMvqvTtelEnuC7pfYyJRmW', 'Mesero', 'Activo'),
+(4, 'Yorjan Varela', '04146878160', '32063136', NULL, 'yorko', '$2a$12$53RYMlrQjnwULUPTS1j4dOlVOqi/G98b.P.lDKrg31qkJqTnpx9l6', 'Cajero', 'Activo');
 
 -- --------------------------------------------------------
 
@@ -180,7 +181,8 @@ CREATE TABLE `tasa_cambio` (
 
 INSERT INTO `tasa_cambio` (`id_tasa`, `valor_bs_por_usd`, `fecha_actualizacion`) VALUES
 (1, 75.50, '2026-10-04 14:43:51'),
-(2, 845.45, '2026-10-04 14:52:01');
+(2, 845.45, '2026-10-04 14:52:01'),
+(3, 860.18, '2026-10-15 22:57:35');
 
 --
 -- Índices para tablas volcadas
@@ -270,7 +272,7 @@ ALTER TABLE `detalle_pedido`
 -- AUTO_INCREMENT de la tabla `empleado`
 --
 ALTER TABLE `empleado`
-  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `factura`
@@ -306,7 +308,7 @@ ALTER TABLE `producto`
 -- AUTO_INCREMENT de la tabla `tasa_cambio`
 --
 ALTER TABLE `tasa_cambio`
-  MODIFY `id_tasa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_tasa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Restricciones para tablas volcadas
