@@ -112,7 +112,7 @@ public class DashboardFrame extends javax.swing.JFrame {
             cl.show(PanelVista, "CARD_FACTURACION");
         });
    
-        configurarEventoBoton(PanelBtnCerrar, jLabel1, () -> {
+        configurarEventoBoton(PanelBtnCerrar, TextCerrarSesion, () -> {
             confirmarCierreSesion();
         });
 }
@@ -254,7 +254,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         PanelBtnFacturacion = new javax.swing.JPanel();
         TextFacturacion = new javax.swing.JLabel();
         PanelBtnCerrar = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        TextCerrarSesion = new javax.swing.JLabel();
         HeaderLogos = new javax.swing.JPanel();
         LogoHeader = new javax.swing.JLabel();
         TituloEmpresa = new javax.swing.JLabel();
@@ -300,9 +300,9 @@ public class DashboardFrame extends javax.swing.JFrame {
                 TextInicioMouseEntered(evt);
             }
         });
-        PanelBtnInicio.add(TextInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 154, -1));
+        PanelBtnInicio.add(TextInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 154, -1));
 
-        BarraModulos.add(PanelBtnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 180, 70));
+        BarraModulos.add(PanelBtnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 240, 90));
 
         PanelBtnComandas.setBackground(new java.awt.Color(24, 53, 121));
         PanelBtnComandas.setForeground(new java.awt.Color(255, 255, 255));
@@ -320,8 +320,8 @@ public class DashboardFrame extends javax.swing.JFrame {
         PanelBtnComandasLayout.setHorizontalGroup(
             PanelBtnComandasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelBtnComandasLayout.createSequentialGroup()
-                .addComponent(TextComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addComponent(TextComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 2, Short.MAX_VALUE))
         );
         PanelBtnComandasLayout.setVerticalGroup(
             PanelBtnComandasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -331,7 +331,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        BarraModulos.add(PanelBtnComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 200, 70));
+        BarraModulos.add(PanelBtnComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 240, 90));
 
         PanelBtnMenu.setBackground(new java.awt.Color(24, 53, 121));
         PanelBtnMenu.setMaximumSize(new java.awt.Dimension(186, 32));
@@ -350,16 +350,16 @@ public class DashboardFrame extends javax.swing.JFrame {
             PanelBtnMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelBtnMenuLayout.createSequentialGroup()
                 .addGap(0, 32, Short.MAX_VALUE)
-                .addComponent(Textmenu, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(Textmenu, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         PanelBtnMenuLayout.setVerticalGroup(
             PanelBtnMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelBtnMenuLayout.createSequentialGroup()
                 .addComponent(Textmenu, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 14, Short.MAX_VALUE))
+                .addGap(0, 24, Short.MAX_VALUE))
         );
 
-        BarraModulos.add(PanelBtnMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 200, 80));
+        BarraModulos.add(PanelBtnMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 240, 90));
         PanelBtnMenu.getAccessibleContext().setAccessibleName("");
 
         PanelBtnEmpleados.setBackground(new java.awt.Color(24, 53, 121));
@@ -374,9 +374,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         PanelBtnEmpleados.setLayout(PanelBtnEmpleadosLayout);
         PanelBtnEmpleadosLayout.setHorizontalGroup(
             PanelBtnEmpleadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBtnEmpleadosLayout.createSequentialGroup()
-                .addComponent(TextEmpleados, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(TextEmpleados, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
         );
         PanelBtnEmpleadosLayout.setVerticalGroup(
             PanelBtnEmpleadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -386,7 +384,7 @@ public class DashboardFrame extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        BarraModulos.add(PanelBtnEmpleados, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 200, 70));
+        BarraModulos.add(PanelBtnEmpleados, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 240, 90));
 
         PanelBtnFacturacion.setBackground(new java.awt.Color(24, 53, 121));
 
@@ -400,43 +398,44 @@ public class DashboardFrame extends javax.swing.JFrame {
         PanelBtnFacturacion.setLayout(PanelBtnFacturacionLayout);
         PanelBtnFacturacionLayout.setHorizontalGroup(
             PanelBtnFacturacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBtnFacturacionLayout.createSequentialGroup()
-                .addComponent(TextFacturacion, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 13, Short.MAX_VALUE))
+            .addComponent(TextFacturacion, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
         );
         PanelBtnFacturacionLayout.setVerticalGroup(
             PanelBtnFacturacionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelBtnFacturacionLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
                 .addComponent(TextFacturacion)
-                .addGap(0, 18, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
-        BarraModulos.add(PanelBtnFacturacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 420, 240, 70));
+        BarraModulos.add(PanelBtnFacturacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 420, 240, 90));
 
         PanelBtnCerrar.setBackground(new java.awt.Color(24, 53, 121));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/CerrarSesion.png"))); // NOI18N
-        jLabel1.setText("Cerrar Sesión");
+        TextCerrarSesion.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        TextCerrarSesion.setForeground(new java.awt.Color(255, 255, 255));
+        TextCerrarSesion.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        TextCerrarSesion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/CerrarSesion.png"))); // NOI18N
+        TextCerrarSesion.setText("Cerrar Sesión");
 
         javax.swing.GroupLayout PanelBtnCerrarLayout = new javax.swing.GroupLayout(PanelBtnCerrar);
         PanelBtnCerrar.setLayout(PanelBtnCerrarLayout);
         PanelBtnCerrarLayout.setHorizontalGroup(
             PanelBtnCerrarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBtnCerrarLayout.createSequentialGroup()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelBtnCerrarLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(TextCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         PanelBtnCerrarLayout.setVerticalGroup(
             PanelBtnCerrarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelBtnCerrarLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(PanelBtnCerrarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(TextCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
-        BarraModulos.add(PanelBtnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 540, 200, 70));
+        BarraModulos.add(PanelBtnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 540, 240, 90));
 
         FondoDashboard.add(BarraModulos, java.awt.BorderLayout.LINE_START);
         BarraModulos.getAccessibleContext().setAccessibleName("");
@@ -514,17 +513,17 @@ public class DashboardFrame extends javax.swing.JFrame {
         PanelCardInicio.setLayout(PanelCardInicioLayout);
         PanelCardInicioLayout.setHorizontalGroup(
             PanelCardInicioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCardInicioLayout.createSequentialGroup()
-                .addContainerGap(589, Short.MAX_VALUE)
-                .addComponent(MarcadeAgua)
-                .addGap(569, 569, 569))
+            .addGroup(PanelCardInicioLayout.createSequentialGroup()
+                .addGap(425, 425, 425)
+                .addComponent(MarcadeAgua, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(638, Short.MAX_VALUE))
         );
         PanelCardInicioLayout.setVerticalGroup(
             PanelCardInicioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelCardInicioLayout.createSequentialGroup()
-                .addContainerGap(164, Short.MAX_VALUE)
-                .addComponent(MarcadeAgua)
-                .addGap(14, 14, 14))
+            .addGroup(PanelCardInicioLayout.createSequentialGroup()
+                .addGap(67, 67, 67)
+                .addComponent(MarcadeAgua, javax.swing.GroupLayout.PREFERRED_SIZE, 495, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(66, Short.MAX_VALUE))
         );
 
         PanelVista.add(PanelCardInicio, "card2");
@@ -592,6 +591,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JPanel PanelBtnMenu;
     private javax.swing.JPanel PanelCardInicio;
     private javax.swing.JPanel PanelVista;
+    private javax.swing.JLabel TextCerrarSesion;
     private javax.swing.JLabel TextComandas;
     private javax.swing.JLabel TextEmpleados;
     private javax.swing.JLabel TextFacturacion;
@@ -600,7 +600,6 @@ public class DashboardFrame extends javax.swing.JFrame {
     private javax.swing.JLabel TituloEmpresa;
     private javax.swing.JLabel UsuarioHeader;
     private javax.swing.JEditorPane jEditorPane1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
