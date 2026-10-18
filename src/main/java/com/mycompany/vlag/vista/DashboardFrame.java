@@ -20,6 +20,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private Usuario usuarioActual;
     private GestionEmpleadosPanel panelEmpleados;
     private GestionFacturacionPagos panelFacturacion;
+    private GestionMenuPanel panelMenu;
     
     public DashboardFrame(Usuario usuario) {
     this.usuarioActual = usuario;
@@ -58,16 +59,17 @@ public class DashboardFrame extends javax.swing.JFrame {
     // Registrar Inicio
         PanelVista.add(PanelCardInicio, "CARD_INICIO");
     
-    // Registrar Empleados (como el de tu compañero)
+    // Registrar Empleados
         panelEmpleados = new GestionEmpleadosPanel(usuarioActual);
         PanelVista.add(panelEmpleados, "CARD_EMPLEADOS");
 
-        panelEmpleados = new GestionEmpleadosPanel(usuarioActual);
-        PanelVista.add(panelEmpleados, "CARD_EMPLEADOS");
 
     // Registro nuevo panel de Facturación y Pagos
         panelFacturacion = new GestionFacturacionPagos();
         PanelVista.add(panelFacturacion, "CARD_FACTURACION");
+        
+        panelMenu = new GestionMenuPanel();
+        PanelVista.add(panelMenu, "CARD_MENU");
 
     
     
@@ -98,7 +100,8 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {
-        // Lógica para menú
+           
+            cl.show(PanelVista, "CARD_MENU");
         });
 
         configurarEventoBoton(PanelBtnEmpleados, TextEmpleados, () -> {

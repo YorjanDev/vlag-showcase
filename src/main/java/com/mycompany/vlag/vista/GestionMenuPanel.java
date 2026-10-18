@@ -15,8 +15,10 @@ public class GestionMenuPanel extends javax.swing.JPanel {
      */
     public GestionMenuPanel() {
         initComponents();
+        
     }
 
+  
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,22 +28,379 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        PanelFormularioRegistro = new javax.swing.JPanel();
+        TextFormulario = new javax.swing.JLabel();
+        LbNombre = new javax.swing.JLabel();
+        TextNombre = new javax.swing.JTextField();
+        LbDescripcion = new javax.swing.JLabel();
+        TextDescripcion = new javax.swing.JTextField();
+        LbCategoria = new javax.swing.JLabel();
+        CaPlatillo = new javax.swing.JRadioButton();
+        CaEntradas = new javax.swing.JRadioButton();
+        CaBebidas = new javax.swing.JRadioButton();
+        CaPostres = new javax.swing.JRadioButton();
+        LbPrecioUSD = new javax.swing.JLabel();
+        TextPrecioUSD = new javax.swing.JTextField();
+        LbPrecioVES = new javax.swing.JLabel();
+        TextPrecioVES = new javax.swing.JTextField();
+        LbEstado = new javax.swing.JLabel();
+        EsActivo = new javax.swing.JRadioButton();
+        EsInactivo = new javax.swing.JRadioButton();
+        PanelBtnCrear = new javax.swing.JPanel();
+        LbCrear = new javax.swing.JLabel();
+        PanelBtnCancelar = new javax.swing.JPanel();
+        LbCancelar = new javax.swing.JLabel();
+        LbIDProducto = new javax.swing.JLabel();
+        TextIDProducto = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        PanelListaProductos = new javax.swing.JPanel();
+        ScrollProductos = new javax.swing.JScrollPane();
+        ListProductos = new javax.swing.JList<>();
+        PanelEncabezado = new javax.swing.JPanel();
+        TextCatalogo = new javax.swing.JLabel();
+
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(845, 671));
+
+        PanelFormularioRegistro.setBackground(new java.awt.Color(255, 255, 255));
+        PanelFormularioRegistro.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(89, 114, 121)));
+
+        TextFormulario.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        TextFormulario.setText("   Registro de Producto");
+
+        LbNombre.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbNombre.setText("Nombre Producto");
+
+        TextNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        TextNombre.addActionListener(this::TextNombreActionPerformed);
+
+        LbDescripcion.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbDescripcion.setText("Descripción");
+
+        LbCategoria.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbCategoria.setText("Categoría");
+
+        CaPlatillo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        CaPlatillo.setText("Platillos Principales");
+        CaPlatillo.addActionListener(this::CaPlatilloActionPerformed);
+
+        CaEntradas.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        CaEntradas.setText("Entradas");
+        CaEntradas.addActionListener(this::CaEntradasActionPerformed);
+
+        CaBebidas.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        CaBebidas.setText("Bebidas");
+
+        CaPostres.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        CaPostres.setText("Postres");
+
+        LbPrecioUSD.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbPrecioUSD.setText("Precio USD");
+
+        TextPrecioUSD.addActionListener(this::TextPrecioUSDActionPerformed);
+
+        LbPrecioVES.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbPrecioVES.setText("Precio VES");
+
+        LbEstado.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbEstado.setText("Estado");
+
+        EsActivo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        EsActivo.setText("Activo");
+        EsActivo.addActionListener(this::EsActivoActionPerformed);
+
+        EsInactivo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        EsInactivo.setText("Inactivo");
+
+        PanelBtnCrear.setBackground(new java.awt.Color(72, 163, 94));
+
+        LbCrear.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LbCrear.setForeground(new java.awt.Color(255, 255, 255));
+        LbCrear.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LbCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_guardar.png"))); // NOI18N
+        LbCrear.setText("Crear Producto");
+
+        javax.swing.GroupLayout PanelBtnCrearLayout = new javax.swing.GroupLayout(PanelBtnCrear);
+        PanelBtnCrear.setLayout(PanelBtnCrearLayout);
+        PanelBtnCrearLayout.setHorizontalGroup(
+            PanelBtnCrearLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBtnCrearLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LbCrear, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        PanelBtnCrearLayout.setVerticalGroup(
+            PanelBtnCrearLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelBtnCrearLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LbCrear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        PanelBtnCancelar.setBackground(new java.awt.Color(241, 182, 26));
+
+        LbCancelar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LbCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_anular.png"))); // NOI18N
+        LbCancelar.setText("Cancelar Proceso");
+
+        javax.swing.GroupLayout PanelBtnCancelarLayout = new javax.swing.GroupLayout(PanelBtnCancelar);
+        PanelBtnCancelar.setLayout(PanelBtnCancelarLayout);
+        PanelBtnCancelarLayout.setHorizontalGroup(
+            PanelBtnCancelarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBtnCancelarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LbCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        PanelBtnCancelarLayout.setVerticalGroup(
+            PanelBtnCancelarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelBtnCancelarLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LbCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        LbIDProducto.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LbIDProducto.setText("ID Producto");
+
+        TextIDProducto.addActionListener(this::TextIDProductoActionPerformed);
+
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/LogoHeader.png"))); // NOI18N
+        jLabel2.setText("jLabel2");
+
+        javax.swing.GroupLayout PanelFormularioRegistroLayout = new javax.swing.GroupLayout(PanelFormularioRegistro);
+        PanelFormularioRegistro.setLayout(PanelFormularioRegistroLayout);
+        PanelFormularioRegistroLayout.setHorizontalGroup(
+            PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(LbIDProducto)
+                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(LbDescripcion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(LbNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                        .addComponent(EsActivo)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(EsInactivo))
+                                    .addComponent(PanelBtnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(26, 26, 26)
+                                .addComponent(PanelBtnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(TextIDProducto, javax.swing.GroupLayout.DEFAULT_SIZE, 423, Short.MAX_VALUE)
+                        .addComponent(TextNombre)
+                        .addComponent(TextDescripcion))
+                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                .addComponent(CaBebidas)
+                                .addGap(64, 64, 64))
+                            .addComponent(CaPlatillo, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(CaEntradas))
+                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addComponent(CaPostres))))
+                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LbPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TextPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(TextPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LbPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(TextFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(118, 118, 118))
+        );
+        PanelFormularioRegistroLayout.setVerticalGroup(
+            PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TextFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(LbIDProducto)
+                .addGap(18, 18, 18)
+                .addComponent(TextIDProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(LbNombre)
+                .addGap(18, 18, 18)
+                .addComponent(TextNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
+                .addComponent(LbDescripcion)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(TextDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33)
+                .addComponent(LbCategoria)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(CaPlatillo)
+                    .addComponent(CaEntradas))
+                .addGap(18, 18, 18)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(CaBebidas)
+                    .addComponent(CaPostres))
+                .addGap(33, 33, 33)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LbPrecioUSD)
+                    .addComponent(LbPrecioVES))
+                .addGap(18, 18, 18)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TextPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TextPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
+                .addComponent(LbEstado)
+                .addGap(18, 18, 18)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EsActivo)
+                    .addComponent(EsInactivo))
+                .addGap(40, 40, 40)
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(PanelBtnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(PanelBtnCrear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(84, 84, 84))
+        );
+
+        PanelListaProductos.setBackground(new java.awt.Color(235, 245, 247));
+        PanelListaProductos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(89, 114, 121)));
+
+        ListProductos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        ListProductos.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        ScrollProductos.setViewportView(ListProductos);
+
+        PanelEncabezado.setBackground(new java.awt.Color(24, 53, 121));
+
+        TextCatalogo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        TextCatalogo.setForeground(new java.awt.Color(255, 255, 255));
+        TextCatalogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        TextCatalogo.setText("Catálogo de Productos");
+
+        javax.swing.GroupLayout PanelEncabezadoLayout = new javax.swing.GroupLayout(PanelEncabezado);
+        PanelEncabezado.setLayout(PanelEncabezadoLayout);
+        PanelEncabezadoLayout.setHorizontalGroup(
+            PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(TextCatalogo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 405, Short.MAX_VALUE)
+        );
+        PanelEncabezadoLayout.setVerticalGroup(
+            PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelEncabezadoLayout.createSequentialGroup()
+                .addComponent(TextCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 13, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout PanelListaProductosLayout = new javax.swing.GroupLayout(PanelListaProductos);
+        PanelListaProductos.setLayout(PanelListaProductosLayout);
+        PanelListaProductosLayout.setHorizontalGroup(
+            PanelListaProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(PanelEncabezado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(PanelListaProductosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(ScrollProductos)
+                .addContainerGap())
+        );
+        PanelListaProductosLayout.setVerticalGroup(
+            PanelListaProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelListaProductosLayout.createSequentialGroup()
+                .addComponent(PanelEncabezado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ScrollProductos)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 732, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(PanelListaProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(PanelFormularioRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 513, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 545, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(PanelFormularioRegistro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(PanelListaProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void CaPlatilloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CaPlatilloActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CaPlatilloActionPerformed
+
+    private void CaEntradasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CaEntradasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CaEntradasActionPerformed
+
+    private void EsActivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EsActivoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_EsActivoActionPerformed
+
+    private void TextPrecioUSDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TextPrecioUSDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TextPrecioUSDActionPerformed
+
+    private void TextNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TextNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TextNombreActionPerformed
+
+    private void TextIDProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TextIDProductoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TextIDProductoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JRadioButton CaBebidas;
+    private javax.swing.JRadioButton CaEntradas;
+    private javax.swing.JRadioButton CaPlatillo;
+    private javax.swing.JRadioButton CaPostres;
+    private javax.swing.JRadioButton EsActivo;
+    private javax.swing.JRadioButton EsInactivo;
+    private javax.swing.JLabel LbCancelar;
+    private javax.swing.JLabel LbCategoria;
+    private javax.swing.JLabel LbCrear;
+    private javax.swing.JLabel LbDescripcion;
+    private javax.swing.JLabel LbEstado;
+    private javax.swing.JLabel LbIDProducto;
+    private javax.swing.JLabel LbNombre;
+    private javax.swing.JLabel LbPrecioUSD;
+    private javax.swing.JLabel LbPrecioVES;
+    private javax.swing.JList<String> ListProductos;
+    private javax.swing.JPanel PanelBtnCancelar;
+    private javax.swing.JPanel PanelBtnCrear;
+    private javax.swing.JPanel PanelEncabezado;
+    private javax.swing.JPanel PanelFormularioRegistro;
+    private javax.swing.JPanel PanelListaProductos;
+    private javax.swing.JScrollPane ScrollProductos;
+    private javax.swing.JLabel TextCatalogo;
+    private javax.swing.JTextField TextDescripcion;
+    private javax.swing.JLabel TextFormulario;
+    private javax.swing.JTextField TextIDProducto;
+    private javax.swing.JTextField TextNombre;
+    private javax.swing.JTextField TextPrecioUSD;
+    private javax.swing.JTextField TextPrecioVES;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }
