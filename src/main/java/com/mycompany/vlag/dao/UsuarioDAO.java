@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  *
- * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
+ * @author Yorko
  */
 public class UsuarioDAO {
     /**
@@ -28,8 +28,8 @@ public class UsuarioDAO {
      * @throws SQLException Si ocurre un error durante la consulta.
      */
 public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException {
-        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, usuario, rol, estado " +
-                     "FROM empleado WHERE usuario = ? AND estado = 'activo'";
+        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, direccion, usuario, rol, estado " +
+                     "FROM empleado WHERE usuario = ? AND estado = 'Activo'";
         
         Usuario usuario = null;
 
@@ -45,6 +45,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
                     usuario.setNombre(resultado.getString("nombre"));
                     usuario.setCedulaEmpleado(resultado.getString("cedula_empleado"));
                     usuario.setTelefono(resultado.getString("telefono"));
+                    usuario.setDireccion(resultado.getString("direccion"));
                     usuario.setUsuario(resultado.getString("usuario"));
                     usuario.setRol(resultado.getString("rol"));
                     usuario.setEstado(resultado.getString("estado"));
@@ -55,7 +56,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
     }
 
     public String obtenerHashContrasena(String nombreUsuario) throws SQLException {
-        String sql = "SELECT contrasena FROM empleado WHERE usuario = ? AND estado = 'activo'";
+        String sql = "SELECT contrasena FROM empleado WHERE usuario = ? AND estado = 'Activo'";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -72,8 +73,8 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
     }
 
     public boolean crearUsuario(Usuario usuario, String claveHash) throws SQLException {
-        String sql = "INSERT INTO empleado (nombre, cedula_empleado, telefono, usuario, contrasena, rol, estado) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO empleado (nombre, cedula_empleado, telefono, direccion, usuario, contrasena, rol, estado) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -81,17 +82,18 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCedulaEmpleado());
             sentencia.setString(3, usuario.getTelefono());
-            sentencia.setString(4, usuario.getUsuario());
-            sentencia.setString(5, claveHash);
-            sentencia.setString(6, usuario.getRol());
-            sentencia.setString(7, usuario.getEstado() != null ? usuario.getEstado() : "Activo");
+            sentencia.setString(4, usuario.getDireccion());
+            sentencia.setString(5, usuario.getUsuario());
+            sentencia.setString(6, claveHash);
+            sentencia.setString(7, usuario.getRol());
+            sentencia.setString(8, usuario.getEstado() != null ? usuario.getEstado() : "Activo");
 
             return sentencia.executeUpdate() > 0;
         }
     }
 
     public boolean actualizarUsuario(Usuario usuario) throws SQLException {
-        String sql = "UPDATE empleado SET nombre = ?, cedula_empleado = ?, telefono = ?, usuario = ?, rol = ?, estado = ? " +
+        String sql = "UPDATE empleado SET nombre = ?, cedula_empleado = ?, telefono = ?, direccion = ?, usuario = ?, rol = ?, estado = ? " +
                      "WHERE id_empleado = ?";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
@@ -100,10 +102,11 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
             sentencia.setString(1, usuario.getNombre());
             sentencia.setString(2, usuario.getCedulaEmpleado());
             sentencia.setString(3, usuario.getTelefono());
-            sentencia.setString(4, usuario.getUsuario());
-            sentencia.setString(5, usuario.getRol());
-            sentencia.setString(6, usuario.getEstado());
-            sentencia.setInt(7, usuario.getIdEmpleado());
+            sentencia.setString(4, usuario.getDireccion());
+            sentencia.setString(5, usuario.getUsuario());
+            sentencia.setString(6, usuario.getRol());
+            sentencia.setString(7, usuario.getEstado());
+            sentencia.setInt(8, usuario.getIdEmpleado());
 
             return sentencia.executeUpdate() > 0;
         }
@@ -122,8 +125,17 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
         }
     }
 
-    public boolean desactivarUsuario(int idEmpleado) throws SQLException {
-        String sql = "UPDATE empleado SET estado = 'Inactivo' WHERE id_empleado = ?";
+    /**
+     * Elimina físicamente al empleado indicado (borrado directo según el ERS).
+     * La FK pedido.id_empleado es ON DELETE SET NULL, por lo que los pedidos
+     * históricos quedan con id_empleado nulo sin romper la integridad.
+     *
+     * @param idEmpleado identificador del empleado a eliminar.
+     * @return true si se eliminó al menos una fila.
+     * @throws SQLException si ocurre un error durante el borrado.
+     */
+    public boolean eliminarUsuario(int idEmpleado) throws SQLException {
+        String sql = "DELETE FROM empleado WHERE id_empleado = ?";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -134,7 +146,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
     }
 
     public Usuario obtenerPorId(int idEmpleado) throws SQLException {
-        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, usuario, rol, estado " +
+        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, direccion, usuario, rol, estado " +
                      "FROM empleado WHERE id_empleado = ?";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
@@ -149,6 +161,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
                     usuario.setNombre(resultado.getString("nombre"));
                     usuario.setCedulaEmpleado(resultado.getString("cedula_empleado"));
                     usuario.setTelefono(resultado.getString("telefono"));
+                    usuario.setDireccion(resultado.getString("direccion"));
                     usuario.setUsuario(resultado.getString("usuario"));
                     usuario.setRol(resultado.getString("rol"));
                     usuario.setEstado(resultado.getString("estado"));
@@ -161,7 +174,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
 
     public List<Usuario> obtenerTodosLosUsuarios() throws SQLException {
         List<Usuario> lista = new ArrayList<>();
-        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, usuario, rol, estado " +
+        String sql = "SELECT id_empleado, nombre, cedula_empleado, telefono, direccion, usuario, rol, estado " +
                      "FROM empleado ORDER BY nombre ASC";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
@@ -174,6 +187,7 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
                 usuario.setNombre(resultado.getString("nombre"));
                 usuario.setCedulaEmpleado(resultado.getString("cedula_empleado"));
                 usuario.setTelefono(resultado.getString("telefono"));
+                usuario.setDireccion(resultado.getString("direccion"));
                 usuario.setUsuario(resultado.getString("usuario"));
                 usuario.setRol(resultado.getString("rol"));
                 usuario.setEstado(resultado.getString("estado"));

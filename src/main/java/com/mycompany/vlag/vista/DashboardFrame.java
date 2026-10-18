@@ -9,7 +9,7 @@ import java.awt.Color;
 
 /**
  *
- * @author yorkodev
+ * @author Yorko
  */
 
 
@@ -203,7 +203,20 @@ public class DashboardFrame extends javax.swing.JFrame {
         java.awt.CardLayout cl = (java.awt.CardLayout) PanelVista.getLayout();
         cl.show(PanelVista, "CARD_FACTURACION");
         
-    } else if (rolLimpio.equals("administrador")|| rolLimpio.equals("Administrador")) {
+    } else if (rolLimpio.equals("cocina")) {
+        // Cocina: monitor de producción; sin acceso a Empleados ni Facturación
+        PanelBtnInicio.setVisible(true);
+        PanelBtnComandas.setVisible(true);
+        PanelBtnMenu.setVisible(true);
+        PanelBtnEmpleados.setVisible(false);
+        PanelBtnFacturacion.setVisible(false);
+        PanelBtnCerrar.setVisible(true);
+
+        PanelBtnInicio.setBounds(0, 50, 200, 70);
+        PanelBtnComandas.setBounds(0, 140, 200, 70);
+        PanelBtnMenu.setBounds(0, 230, 200, 80);
+        PanelBtnCerrar.setBounds(0, 330, 200, 70);
+    } else if (rolLimpio.equals("administrador")) {
         // El Administrador tiene acceso a todo
         PanelBtnInicio.setVisible(true);
         PanelBtnComandas.setVisible(true);

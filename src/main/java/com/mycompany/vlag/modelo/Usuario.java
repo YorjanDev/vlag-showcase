@@ -6,13 +6,14 @@ package com.mycompany.vlag.modelo;
 
 /**
  *
- * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
+ * @author Yorko
  */
 public class Usuario {
     private int idEmpleado;
     private String nombre;
     private String cedulaEmpleado;
     private String telefono;
+    private String direccion;
     private String usuario;
     private String rol;    // ej. "admin", "mesero", "cajero"
     private String estado; // ej. "activo", "inactivo"
@@ -22,11 +23,13 @@ public class Usuario {
     }
 
     
-    public Usuario(int idEmpleado, String nombre, String cedulaEmpleado, String telefono, String usuario, String rol, String estado) {
+    public Usuario(int idEmpleado, String nombre, String cedulaEmpleado, String telefono,
+            String direccion, String usuario, String rol, String estado) {
         this.idEmpleado = idEmpleado;
         this.nombre = nombre;
         this.cedulaEmpleado = cedulaEmpleado;
         this.telefono = telefono;
+        this.direccion = direccion;
         this.usuario = usuario;
         this.rol = rol;
         this.estado = estado;
@@ -65,6 +68,14 @@ public class Usuario {
         this.telefono = telefono;
     }
 
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
+
     public String getUsuario() {
         return usuario;
     }
@@ -94,6 +105,8 @@ public class Usuario {
         return "Usuario{" +
                 "idEmpleado=" + idEmpleado +
                 ", nombre='" + nombre + '\'' +
+                ", telefono='" + telefono + '\'' +
+                ", direccion='" + direccion + '\'' +
                 ", usuario='" + usuario + '\'' +
                 ", rol='" + rol + '\'' +
                 ", estado='" + estado + '\'' +

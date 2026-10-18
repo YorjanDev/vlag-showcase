@@ -36,7 +36,7 @@ Directrices del proyecto **Vlag** (sistema de comandas de restaurante). Léelas 
 ## Reglas de negocio inmutables
 
 - **Dinero**: conversión USD→VES e IVA **siempre** con `BigDecimal`. Nunca `double`/`float`.
-- **Borrado lógico**: prohibido `DELETE` en BD para productos facturados, comandas y empleados; se actualiza un campo `estado` a inactivo.
+- **Borrado**: prohibido `DELETE` en BD para productos facturados y comandas (se actualiza el campo `estado` a inactivo). Los **empleados se eliminan físicamente** (`DELETE`) según el ERS.
 - **Máquina de estados de comanda**: un platillo cuyo estado pasó a "En Preparación" no puede ser eliminado ni modificado por un mesero; se requiere una ventana modal con PIN/contraseña de Administrador.
 - **Concurrencia de mesas**: bloquear a nivel transaccional o de aplicación para evitar que dos terminales modifiquen la comanda de la misma mesa a la vez.
 - **Stock**: regla pausada; modelos de producto genéricos según el ERS inicial.
@@ -46,12 +46,12 @@ Directrices del proyecto **Vlag** (sistema de comandas de restaurante). Léelas 
 
 - Log **local en archivo de texto** (`auditoria.log`/`.txt` en raíz o directorio predefinido), **NO** en la BD.
 - Formato exacto: `[Timestamp Exacto] | [ID_Empleado] | [Nivel: INFO/WARNING] | [Acción Realizada]`.
-- Registrar acciones críticas: anulaciones, cambio de tasa, desactivación de personal, intentos de acceso fallidos.
+- Registrar acciones críticas: anulaciones, cambio de tasa, eliminación de personal (nivel WARNING), intentos de acceso fallidos.
 
 ## Gotchas verificados (revisar antes de codificar)
 
-- **Mayúsculas de `estado`**: la BD guarda `'Activo'`, `'Administrador'`, pero `UsuarioDAO` filtra por `estado = 'activo'` (minúscula) → el login puede fallar silenciosamente. Unificar convención.
-- `UsuarioDAO.eliminarUsuario()` usa `DELETE`, contradiciendo la regla de borrado lógico.
+- **Mayúsculas de `estado`** (resuelto): la BD y `UsuarioDAO` usan `'Activo'`/`'Inactivo'` de forma consistente.
+- `UsuarioDAO.eliminarUsuario()` ejecuta borrado físico: es el comportamiento **correcto y esperado** para empleados según el ERS.
 - `pom.xml` aún **no** incluye ZXing (códigos QR) ni Apache PDFBox (facturas/reportes) exigidos por el ERS.
 - Variables privadas con nombres de negocio en PascalCase (`txtUser`, `FondoLogin`); mantener la convención de nombres en español (clases, métodos, variables, labels y tablas).
 

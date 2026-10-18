@@ -6,15 +6,16 @@ package com.mycompany.vlag.servicio;
 
 import com.mycompany.vlag.dao.UsuarioDAO;
 import com.mycompany.vlag.modelo.Usuario;
+import com.mycompany.vlag.util.AuditoriaUtil;
 import com.mycompany.vlag.util.PasswordUtil;
 import java.sql.SQLException;
 import java.util.List;
 
 /**
  * Reglas de negocio del módulo de Gestión de Empleados:
- * registrar, modificar y desactivar (borrado lógico) personal.
+ * registrar, modificar y eliminar (borrado físico) personal.
  *
- * @author Neyris Añez, José González, Robinson Leon, Yorjan Varela
+ * @author Yorko
  */
 public class EmpleadoService {
 
@@ -39,7 +40,7 @@ public class EmpleadoService {
      * Registra un nuevo empleado con credenciales hasheadas (BCrypt) y
      * estado inicial 'Activo'.
      */
-    public void registrarEmpleado(Usuario usuario, String clavePlana)
+    public void registrarEmpleado(Usuario usuario, String clavePlana, Usuario adminSesion)
             throws ReglaNegocioException, SQLException {
 
         validarCamposObligatorios(usuario, clavePlana, true);
@@ -57,6 +58,13 @@ public class EmpleadoService {
         if (!usuarioDAO.crearUsuario(usuario, claveHash)) {
             throw new ReglaNegocioException("No se pudo registrar el empleado. Intente nuevamente.");
         }
+
+        AuditoriaUtil.registrar(
+                adminSesion != null ? adminSesion.getIdEmpleado() : 0,
+                "INFO",
+                "Registro de empleado: " + usuario.getNombre()
+                        + " (usuario: " + usuario.getUsuario()
+                        + ", rol: " + usuario.getRol() + ")");
     }
 
     /**
@@ -100,17 +108,24 @@ public class EmpleadoService {
             String claveHash = PasswordUtil.hashContrasena(nuevaClave);
             usuarioDAO.actualizarContrasena(usuario.getIdEmpleado(), claveHash);
         }
+
+        AuditoriaUtil.registrar(
+                adminSesion != null ? adminSesion.getIdEmpleado() : 0,
+                "INFO",
+                "Modificación de empleado: " + usuario.getNombre()
+                        + " (usuario: " + usuario.getUsuario()
+                        + ", rol: " + usuario.getRol() + ")");
     }
 
     /**
-     * Desactiva (borrado lógico) al empleado indicado, impidiendo que el
-     * Administrador en sesión desactive su propia cuenta.
+     * Elimina físicamente al empleado indicado (borrado directo según el ERS),
+     * impidiendo que el Administrador en sesión elimine su propia cuenta.
      */
-    public void desactivarEmpleado(int idObjetivo, int idAdminSesion)
+    public void eliminarEmpleado(int idObjetivo, Usuario adminSesion)
             throws ReglaNegocioException, SQLException {
 
-        if (idObjetivo == idAdminSesion) {
-            throw new ReglaNegocioException("No puede desactivar su propia cuenta en sesión.");
+        if (adminSesion != null && idObjetivo == adminSesion.getIdEmpleado()) {
+            throw new ReglaNegocioException("No puede eliminar su propia cuenta en sesión.");
         }
 
         Usuario objetivo = usuarioDAO.obtenerPorId(idObjetivo);
@@ -118,9 +133,16 @@ public class EmpleadoService {
             throw new ReglaNegocioException("El empleado seleccionado ya no existe.");
         }
 
-        if (!usuarioDAO.desactivarUsuario(idObjetivo)) {
-            throw new ReglaNegocioException("No se pudo desactivar el empleado. Intente nuevamente.");
+        if (!usuarioDAO.eliminarUsuario(idObjetivo)) {
+            throw new ReglaNegocioException("No se pudo eliminar el empleado. Intente nuevamente.");
         }
+
+        AuditoriaUtil.registrar(
+                adminSesion != null ? adminSesion.getIdEmpleado() : 0,
+                "WARNING",
+                "Eliminación física de empleado: " + objetivo.getNombre()
+                        + " (usuario: " + objetivo.getUsuario()
+                        + ", rol: " + objetivo.getRol() + ")");
     }
 
     private void validarCamposObligatorios(Usuario usuario, String clavePlana, boolean exigirClave)
@@ -137,6 +159,9 @@ public class EmpleadoService {
         }
         if (esVacio(usuario.getTelefono())) {
             throw new ReglaNegocioException("Debe completar el campo: Teléfono.");
+        }
+        if (esVacio(usuario.getDireccion())) {
+            throw new ReglaNegocioException("Debe completar el campo: Dirección.");
         }
         if (esVacio(usuario.getUsuario())) {
             throw new ReglaNegocioException("Debe completar el campo: Nombre de usuario.");
