@@ -160,7 +160,7 @@ CREATE TABLE `producto` (
   `nombre` varchar(100) NOT NULL,
   `descripcion` text DEFAULT NULL,
   `precio_usd` decimal(10,2) NOT NULL,
-  `estado` varchar(20) DEFAULT 'Disponible'
+  `estado` varchar(20) DEFAULT 'Activo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -183,6 +183,16 @@ INSERT INTO `tasa_cambio` (`id_tasa`, `valor_bs_por_usd`, `fecha_actualizacion`)
 (1, 75.50, '2026-10-04 14:43:51'),
 (2, 845.45, '2026-10-04 14:52:01'),
 (3, 860.18, '2026-10-15 22:57:35');
+
+--
+-- Volcado de datos para la tabla `categoria`
+--
+
+INSERT INTO `categoria` (`id_categoria`, `nombre`, `descripcion`) VALUES
+(1, 'Platillos Principales', 'Platos fuertes del menú'),
+(2, 'Entradas', 'Aperitivos y entradas'),
+(3, 'Bebidas', 'Bebidas frías y calientes'),
+(4, 'Postres', 'Postres y dulces');
 
 --
 -- Índices para tablas volcadas

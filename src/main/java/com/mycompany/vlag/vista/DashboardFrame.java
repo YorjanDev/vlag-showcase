@@ -68,7 +68,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         panelFacturacion = new GestionFacturacionPagos();
         PanelVista.add(panelFacturacion, "CARD_FACTURACION");
         
-        panelMenu = new GestionMenuPanel();
+        panelMenu = new GestionMenuPanel(usuarioActual);
         PanelVista.add(panelMenu, "CARD_MENU");
 
     
@@ -100,7 +100,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {
-           
+            panelMenu.recargar();
             cl.show(PanelVista, "CARD_MENU");
         });
 

@@ -4,22 +4,33 @@
  */
 package com.mycompany.vlag.modelo;
 
+import java.math.BigDecimal;
+
 /**
+ * Producto del catálogo (menú) del restaurante. El precio se maneja siempre
+ * con {@link BigDecimal} según las reglas de dinero del proyecto.
  *
- * @author Neyris Añez, Jose González, Robinson León, Yorjan Varela
+ * @author Yorko
  */
 public class Producto {
+
+    public static final String ESTADO_ACTIVO = "Activo";
+    public static final String ESTADO_INACTIVO = "Inactivo";
+
     private int idProducto;
     private int idCategoria;
+    private String nombreCategoria; // campo de apoyo para mostrar el JOIN
     private String nombre;
     private String descripcion;
-    private double precioUsd;
+    private BigDecimal precioUsd;
     private String estado;
-    
-    //constructor vacio
-    public Producto (){}
-    
-    public Producto(int idProducto, int idCategoria, String nombre, String descripcion, double precioUsd, String estado) {
+
+    // Constructor vacío
+    public Producto() {
+    }
+
+    public Producto(int idProducto, int idCategoria, String nombre, String descripcion,
+            BigDecimal precioUsd, String estado) {
         this.idProducto = idProducto;
         this.idCategoria = idCategoria;
         this.nombre = nombre;
@@ -27,57 +38,65 @@ public class Producto {
         this.precioUsd = precioUsd;
         this.estado = estado;
     }
-    
-    public int getIdProducto() { 
-        return idProducto; 
-    }
-    
-    public void setIdProducto(int idProducto) { 
-        this.idProducto = idProducto; 
+
+    public int getIdProducto() {
+        return idProducto;
     }
 
-    public int getIdCategoria() { 
-        return idCategoria; 
-    }
-    
-    public void setIdCategoria(int idCategoria) { 
-        this.idCategoria = idCategoria; 
+    public void setIdProducto(int idProducto) {
+        this.idProducto = idProducto;
     }
 
-    public String getNombre() { 
-        return nombre; 
-    }
-    
-    public void setNombre(String nombre) { 
-        this.nombre = nombre; 
+    public int getIdCategoria() {
+        return idCategoria;
     }
 
-    public String getDescripcion() { 
-        return descripcion; 
-    }
-    
-    public void setDescripcion(String descripcion) { 
-        this.descripcion = descripcion; 
+    public void setIdCategoria(int idCategoria) {
+        this.idCategoria = idCategoria;
     }
 
-    public double getPrecioUsd() { 
-        return precioUsd; 
-    }
-    public void setPrecioUsd(double precioUsd) { 
-        this.precioUsd = precioUsd; 
+    public String getNombreCategoria() {
+        return nombreCategoria;
     }
 
-    public String getEstado() { 
-        return estado; 
+    public void setNombreCategoria(String nombreCategoria) {
+        this.nombreCategoria = nombreCategoria;
     }
-    
-    public void setEstado(String estado) { 
-        this.estado = estado; 
+
+    public String getNombre() {
+        return nombre;
     }
-    
-    public double getPrecioEnBolivares(double tasaBcv) {
-        return this.precioUsd * tasaBcv; // Retorna el precio calculado en VES
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
-    
-    
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public BigDecimal getPrecioUsd() {
+        return precioUsd;
+    }
+
+    public void setPrecioUsd(BigDecimal precioUsd) {
+        this.precioUsd = precioUsd;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }

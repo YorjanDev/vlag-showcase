@@ -29,6 +29,7 @@ Directrices del proyecto **Vlag** (sistema de comandas de restaurante). Léelas 
 ## Base de datos
 
 - MariaDB 10.4 con motor **InnoDB**. Esquema fuente de verdad: `restaurantecomandas.sql` (tablas en español: `empleado`, `pedido`, `detalle_pedido`, `producto`, `categoria`, `mesa`, `factura`, `tasa_cambio`, `gestion_cliente`).
+- Catálogo de productos (módulo Menú): `categoria` se siembra con IDs fijos 1=Platillos Principales, 2=Entradas, 3=Bebidas, 4=Postres; `producto.estado` usa `'Activo'`/`'Inactivo'` (default `'Activo'`). `producto.id_categoria` es FK `RESTRICT` a `categoria`.
 - Conexión centralizada en `util/DatabaseManager.java`: JDBC puro `jdbc:mysql://localhost:3306/restaurantecomandas`, usuario `root` sin contraseña. Ajustar host/credenciales para LAN; no duplicar conexiones.
 - Driver actual: MySQL Connector/J 9.2.0 (compatible con MariaDB). `lib/` conserva jars legacy (mysql-connector-j-26.7.0, jbcrypt) además de las dependencias Maven.
 - Hashing de contraseñas con **BCrypt** (`util/PasswordUtil`, strength 12). Nunca guardar contraseñas en texto plano.
@@ -40,6 +41,7 @@ Directrices del proyecto **Vlag** (sistema de comandas de restaurante). Léelas 
 - **Máquina de estados de comanda**: un platillo cuyo estado pasó a "En Preparación" no puede ser eliminado ni modificado por un mesero; se requiere una ventana modal con PIN/contraseña de Administrador.
 - **Concurrencia de mesas**: bloquear a nivel transaccional o de aplicación para evitar que dos terminales modifiquen la comanda de la misma mesa a la vez.
 - **Stock**: regla pausada; modelos de producto genéricos según el ERS inicial.
+- **Productos (Menú)**: el botón Eliminar borra físicamente el producto del catálogo. Si el producto ya fue vendido (existe en `detalle_pedido`; FK `RESTRICT`), el servicio aplica baja lógica `estado='Inactivo'` en lugar del `DELETE` para no romper la integridad.
 - **RBAC** dinámico en el DashboardFrame, ocultando/deshabilitando componentes según rol: Administrador (todo), Mesero (mapa de mesas/pedidos), Cocina (monitor de producción FIFO con alerta de color a los >15 min), Cajero (cobros, facturación, cierre de caja, tasa BCV).
 
 ## Auditoría y trazabilidad
@@ -54,6 +56,7 @@ Directrices del proyecto **Vlag** (sistema de comandas de restaurante). Léelas 
 - `UsuarioDAO.eliminarUsuario()` usa `DELETE`, contradiciendo la regla de borrado lógico.
 - `pom.xml` aún **no** incluye ZXing (códigos QR) ni Apache PDFBox (facturas/reportes) exigidos por el ERS.
 - Variables privadas con nombres de negocio en PascalCase (`txtUser`, `FondoLogin`); mantener la convención de nombres en español (clases, métodos, variables, labels y tablas).
+- `GestionMenuPanel.ListProductos` está declarado como `JList<String>` (generado por NetBeans): para usar `DefaultListModel<Producto>` y `RendererProductos` hay que hacer casteos raw (`(javax.swing.ListModel)`, `(javax.swing.ListCellRenderer)`) y leer el producto seleccionado desde el `DefaultListModel` por índice, no desde `ListProductos.getSelectedValue()`.
 
 ## Flujo de trabajo
 
