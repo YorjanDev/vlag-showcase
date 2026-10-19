@@ -29,6 +29,16 @@ SET time_zone = "+00:00";
 CREATE DATABASE IF NOT EXISTS restaurantecomandas;
 USE restaurantecomandas;
 
+DROP TABLE IF EXISTS `factura`;
+DROP TABLE IF EXISTS `detalle_pedido`;
+DROP TABLE IF EXISTS `pedido`;
+DROP TABLE IF EXISTS `producto`;
+DROP TABLE IF EXISTS `mesa`;
+DROP TABLE IF EXISTS `gestion_cliente`;
+DROP TABLE IF EXISTS `empleado`;
+DROP TABLE IF EXISTS `tasa_cambio`;
+DROP TABLE IF EXISTS `categoria`;
+
 CREATE TABLE `categoria` (
   `id_categoria` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,

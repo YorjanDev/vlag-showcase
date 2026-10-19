@@ -158,25 +158,41 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         jLabel2.setText("jLabel2");
 
         btnCrear.setBackground(new java.awt.Color(72, 163, 94));
+        btnCrear.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_guardar.png"))); // NOI18N
         btnCrear.setText("Crear Producto");
+        btnCrear.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnCrear.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnCrear.setPreferredSize(new java.awt.Dimension(186, 39));
         btnCrear.addActionListener(this::btnCrearActionPerformed);
 
-        btnEliminar.setBackground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(214, 69, 65));
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_eliminar.png"))); // NOI18N
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarIcon.png"))); // NOI18N
         btnEliminar.setText("Eliminar Producto");
+        btnEliminar.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnEliminar.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(186, 39));
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         btnEditar.setBackground(new java.awt.Color(24, 53, 121));
-        btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_edit.png"))); // NOI18N
+        btnEditar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnEditar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EditIcon.png"))); // NOI18N
         btnEditar.setText("Editar Producto");
+        btnEditar.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnEditar.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnEditar.setPreferredSize(new java.awt.Dimension(186, 39));
         btnEditar.addActionListener(this::btnEditarActionPerformed);
 
         btnCancelar.setBackground(new java.awt.Color(241, 182, 26));
-        btnCancelar.setForeground(new java.awt.Color(0, 0, 0));
+        btnCancelar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_anular.png"))); // NOI18N
         btnCancelar.setText("Cancelar Proceso");
+        btnCancelar.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnCancelar.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnCancelar.setPreferredSize(new java.awt.Dimension(186, 39));
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout PanelFormularioRegistroLayout = new javax.swing.GroupLayout(PanelFormularioRegistro);
@@ -187,48 +203,49 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(LbDescripcion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(TextIDProducto)
-                    .addComponent(TextNombre)
-                    .addComponent(TextDescripcion)
                     .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
                         .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(LbIDProducto)
-                            .addComponent(LbNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(LbEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(LbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                        .addComponent(CaBebidas)
-                                        .addGap(64, 64, 64))
-                                    .addComponent(CaPlatillo, javax.swing.GroupLayout.Alignment.TRAILING))
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(CaEntradas))
-                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                        .addGap(14, 14, 14)
-                                        .addComponent(CaPostres))))
-                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(LbPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(TextPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(TextPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(LbPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(btnCrear)
-                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                        .addComponent(EsActivo)
-                                        .addGap(23, 23, 23)
-                                        .addComponent(EsInactivo))
-                                    .addComponent(btnEditar))
-                                .addGap(57, 57, 57)
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btnEliminar)
-                                    .addComponent(btnCancelar))))
+                            .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(TextNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                                .addComponent(LbIDProducto, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(LbNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(LbEstado, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(LbCategoria, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, PanelFormularioRegistroLayout.createSequentialGroup()
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                            .addComponent(CaBebidas)
+                                            .addGap(64, 64, 64))
+                                        .addComponent(CaPlatillo, javax.swing.GroupLayout.Alignment.TRAILING))
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                            .addComponent(CaEntradas))
+                                        .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                            .addGap(14, 14, 14)
+                                            .addComponent(CaPostres))))
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, PanelFormularioRegistroLayout.createSequentialGroup()
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(LbPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(TextPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(TextPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(LbPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, PanelFormularioRegistroLayout.createSequentialGroup()
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                                            .addComponent(EsActivo)
+                                            .addGap(23, 23, 23)
+                                            .addComponent(EsInactivo))
+                                        .addComponent(btnEditar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnCrear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGap(57, 57, 57)
+                                    .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(TextIDProducto, javax.swing.GroupLayout.Alignment.LEADING))
+                            .addComponent(TextDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 480, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
@@ -283,12 +300,12 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                     .addComponent(EsInactivo))
                 .addGap(69, 69, 69)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCrear)
-                    .addComponent(btnEliminar))
+                    .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEditar)
-                    .addComponent(btnCancelar))
+                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(135, 135, 135))
         );
 
