@@ -94,11 +94,9 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnComandas, TextComandas, () -> {
-            JOptionPane.showMessageDialog(DashboardFrame.this, "Funcionalidad 'Comandas' aún no implementada.", "En Desarrollo", JOptionPane.INFORMATION_MESSAGE);
         });
 
         configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {
-            JOptionPane.showMessageDialog(DashboardFrame.this, "Funcionalidad 'Menú' aún no implementada.", "En Desarrollo", JOptionPane.INFORMATION_MESSAGE);
         });
 
         configurarEventoBoton(PanelBtnEmpleados, TextEmpleados, () -> {
