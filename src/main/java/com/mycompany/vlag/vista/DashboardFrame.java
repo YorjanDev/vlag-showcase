@@ -4,7 +4,7 @@
  */
 package com.mycompany.vlag.vista;
 import com.mycompany.vlag.modelo.Usuario;
-
+import javax.swing.JOptionPane;
 import java.awt.Color;
 
 /**
@@ -94,11 +94,11 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnComandas, TextComandas, () -> {
-        // Lógica para comandas
+            JOptionPane.showMessageDialog(DashboardFrame.this, "Funcionalidad 'Comandas' aún no implementada.", "En Desarrollo", JOptionPane.INFORMATION_MESSAGE);
         });
 
         configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {
-        // Lógica para menú
+            JOptionPane.showMessageDialog(DashboardFrame.this, "Funcionalidad 'Menú' aún no implementada.", "En Desarrollo", JOptionPane.INFORMATION_MESSAGE);
         });
 
         configurarEventoBoton(PanelBtnEmpleados, TextEmpleados, () -> {

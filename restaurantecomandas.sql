@@ -27,6 +27,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `categoria`
 --
 
+
 CREATE TABLE `categoria` (
   `id_categoria` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
