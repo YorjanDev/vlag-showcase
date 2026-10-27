@@ -72,6 +72,16 @@ public class FacturacionFrame extends javax.swing.JFrame {
         cargarTasaVigente();
         cargarHistorialFacturas();
         ejecutarCierreCaja();
+
+        // Fuerza el refresco del panel de cierre de caja por si el layout generado dejo el boton oculto
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            if (btnReporteVentas != null) {
+                btnReporteVentas.setVisible(true);
+                btnReporteVentas.setEnabled(true);
+            }
+            pnlCierreCaja.revalidate();
+            pnlCierreCaja.repaint();
+        });
     }
 
     /**
@@ -107,7 +117,18 @@ public class FacturacionFrame extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         txtNuevaTasa = new javax.swing.JTextField();
         btnActualizarTasa = new javax.swing.JButton();
+        pnlHistorialFacturas = new javax.swing.JPanel();
+        lblTituloHistorial = new javax.swing.JLabel();
+        lblBuscarHistorial = new javax.swing.JLabel();
+        txtBuscarHistorial = new javax.swing.JTextField();
+        btnBuscarHistorial = new javax.swing.JButton();
+        btnRefrescarHistorial = new javax.swing.JButton();
+        btnAnularFactura = new javax.swing.JButton();
+        jScrollPaneHistorial = new javax.swing.JScrollPane();
+        tblHistorialFacturas = new javax.swing.JTable();
+        lblNotaHistorial = new javax.swing.JLabel();
         pnlCierreCaja = new javax.swing.JPanel();
+        btnReporteVentas = new javax.swing.JButton();
         lblTituloCierre = new javax.swing.JLabel();
         lblSubtituloCierre = new javax.swing.JLabel();
         lblFondoInicial = new javax.swing.JLabel();
@@ -120,16 +141,6 @@ public class FacturacionFrame extends javax.swing.JFrame {
         lblCierreTotalVentasBs = new javax.swing.JLabel();
         lblCierreIvaEstimado = new javax.swing.JLabel();
         lblCierreSaldoFinal = new javax.swing.JLabel();
-        pnlHistorialFacturas = new javax.swing.JPanel();
-        lblTituloHistorial = new javax.swing.JLabel();
-        lblBuscarHistorial = new javax.swing.JLabel();
-        txtBuscarHistorial = new javax.swing.JTextField();
-        btnBuscarHistorial = new javax.swing.JButton();
-        btnRefrescarHistorial = new javax.swing.JButton();
-        btnAnularFactura = new javax.swing.JButton();
-        jScrollPaneHistorial = new javax.swing.JScrollPane();
-        tblHistorialFacturas = new javax.swing.JTable();
-        lblNotaHistorial = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -158,7 +169,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
         btnRefrescarComandas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnRefrescarComandas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
         btnRefrescarComandas.setText("Refrescar");
-        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRefrescarComandas.setIconTextGap(6);
         btnRefrescarComandas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -194,7 +205,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
         btnCobrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCobrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cobrar.png"))); // NOI18N
         btnCobrar.setText("PROCESAR COBRO");
-        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnCobrar.setIconTextGap(10);
         btnCobrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -383,137 +394,10 @@ public class FacturacionFrame extends javax.swing.JFrame {
                     .addComponent(txtNuevaTasa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(53, 53, 53)
                 .addComponent(btnActualizarTasa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(289, Short.MAX_VALUE))
+                .addContainerGap(268, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Tasa BCV", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_tasa.png")), pnlTasaBCV); // NOI18N
-
-        pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
-
-        lblTituloCierre.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTituloCierre.setForeground(new java.awt.Color(33, 47, 61));
-        lblTituloCierre.setText("CIERRE DE CAJA E INFORME DIARIO");
-
-        lblSubtituloCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        lblSubtituloCierre.setForeground(new java.awt.Color(127, 140, 141));
-
-        lblFondoInicial.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblFondoInicial.setForeground(new java.awt.Color(44, 62, 80));
-        lblFondoInicial.setText("Fondo Inicial (USD):");
-
-        txtFondoInicial.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtFondoInicial.setText("0.00");
-
-        btnCalcularCierre.setBackground(new java.awt.Color(44, 108, 217));
-        btnCalcularCierre.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnCalcularCierre.setForeground(new java.awt.Color(255, 255, 255));
-        btnCalcularCierre.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png"))); // NOI18N
-        btnCalcularCierre.setText("Calcular Cierre");
-        btnCalcularCierre.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnCalcularCierre.setIconTextGap(8);
-        btnCalcularCierre.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCalcularCierreActionPerformed(evt);
-            }
-        });
-
-        cmbVistaCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        cmbVistaCierre.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbVistaCierreActionPerformed(evt);
-            }
-        });
-
-        tblCierreMetodos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "N° Fac", "Comanda", "Mesa", "Cliente", "Método", "Monto ($)", "Monto (Bs)"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tblCierreMetodos.getTableHeader().setReorderingAllowed(false);
-        jScrollPaneCierre.setViewportView(tblCierreMetodos);
-
-        lblCierreTotalVentasUsd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblCierreTotalVentasUsd.setForeground(new java.awt.Color(39, 174, 96));
-        lblCierreTotalVentasUsd.setText("Total Ventas USD: $0.00");
-
-        lblCierreTotalVentasBs.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblCierreTotalVentasBs.setForeground(new java.awt.Color(41, 128, 185));
-        lblCierreTotalVentasBs.setText("Total Ventas BS: Bs. 0.00");
-
-        lblCierreIvaEstimado.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblCierreIvaEstimado.setForeground(new java.awt.Color(142, 68, 173));
-        lblCierreIvaEstimado.setText("IVA Recaudado (16%): $0.00");
-
-        lblCierreSaldoFinal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblCierreSaldoFinal.setForeground(new java.awt.Color(192, 57, 43));
-        lblCierreSaldoFinal.setText("Saldo Final en Caja: $0.00");
-
-        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
-        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
-        pnlCierreCajaLayout.setHorizontalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTituloCierre)
-                    .addComponent(lblSubtituloCierre)
-                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
-                        .addComponent(lblFondoInicial)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPaneCierre, javax.swing.GroupLayout.DEFAULT_SIZE, 685, Short.MAX_VALUE)
-                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
-                        .addComponent(lblCierreTotalVentasUsd, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblCierreTotalVentasBs, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE))
-                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
-                        .addComponent(lblCierreIvaEstimado, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblCierreSaldoFinal, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE)))
-                .addGap(30, 30, 30))
-        );
-        pnlCierreCajaLayout.setVerticalGroup(
-            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblTituloCierre)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblSubtituloCierre)
-                .addGap(18, 18, 18)
-                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblFondoInicial)
-                    .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(16, 16, 16)
-                .addComponent(jScrollPaneCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(16, 16, 16)
-                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblCierreTotalVentasUsd)
-                    .addComponent(lblCierreTotalVentasBs))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblCierreIvaEstimado)
-                    .addComponent(lblCierreSaldoFinal))
-                .addContainerGap(112, Short.MAX_VALUE))
-        );
-
-        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
 
         pnlHistorialFacturas.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -597,7 +481,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
                         .addComponent(btnBuscarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRefrescarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 90, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 88, Short.MAX_VALUE)
                         .addComponent(btnAnularFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPaneHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 685, Short.MAX_VALUE)
                     .addComponent(lblNotaHistorial))
@@ -623,6 +507,152 @@ public class FacturacionFrame extends javax.swing.JFrame {
         );
 
         jTabbedPane1.addTab("Historial de Facturas", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_historial.png")), pnlHistorialFacturas); // NOI18N
+
+        pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
+
+        btnReporteVentas.setForeground(new java.awt.Color(0, 0, 0));
+        btnReporteVentas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_reporte.png"))); // NOI18N
+        btnReporteVentas.setText("Reporte de Ventas");
+        btnReporteVentas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReporteVentasActionPerformed(evt);
+            }
+        });
+
+        lblTituloCierre.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTituloCierre.setForeground(new java.awt.Color(33, 47, 61));
+        lblTituloCierre.setText("CIERRE DE CAJA E INFORME DIARIO");
+
+        lblSubtituloCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        lblSubtituloCierre.setForeground(new java.awt.Color(127, 140, 141));
+
+        lblFondoInicial.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblFondoInicial.setForeground(new java.awt.Color(44, 62, 80));
+        lblFondoInicial.setText("Fondo Inicial (USD):");
+
+        txtFondoInicial.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtFondoInicial.setText("0.00");
+
+        btnCalcularCierre.setBackground(new java.awt.Color(44, 108, 217));
+        btnCalcularCierre.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnCalcularCierre.setForeground(new java.awt.Color(255, 255, 255));
+        btnCalcularCierre.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png"))); // NOI18N
+        btnCalcularCierre.setText("Calcular Cierre");
+        btnCalcularCierre.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCalcularCierre.setIconTextGap(8);
+        btnCalcularCierre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCalcularCierreActionPerformed(evt);
+            }
+        });
+
+        cmbVistaCierre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
+        cmbVistaCierre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbVistaCierreActionPerformed(evt);
+            }
+        });
+
+        tblCierreMetodos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "N° Fac", "Comanda", "Mesa", "Cliente", "Método", "Monto ($)", "Monto (Bs)"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblCierreMetodos.getTableHeader().setReorderingAllowed(false);
+        jScrollPaneCierre.setViewportView(tblCierreMetodos);
+
+        lblCierreTotalVentasUsd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreTotalVentasUsd.setForeground(new java.awt.Color(39, 174, 96));
+        lblCierreTotalVentasUsd.setText("Total Ventas USD: $0.00");
+
+        lblCierreTotalVentasBs.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreTotalVentasBs.setForeground(new java.awt.Color(41, 128, 185));
+        lblCierreTotalVentasBs.setText("Total Ventas BS: Bs. 0.00");
+
+        lblCierreIvaEstimado.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCierreIvaEstimado.setForeground(new java.awt.Color(142, 68, 173));
+        lblCierreIvaEstimado.setText("IVA Recaudado (16%): $0.00");
+
+        lblCierreSaldoFinal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCierreSaldoFinal.setForeground(new java.awt.Color(192, 57, 43));
+        lblCierreSaldoFinal.setText("Saldo Final en Caja: $0.00");
+
+        javax.swing.GroupLayout pnlCierreCajaLayout = new javax.swing.GroupLayout(pnlCierreCaja);
+        pnlCierreCaja.setLayout(pnlCierreCajaLayout);
+        pnlCierreCajaLayout.setHorizontalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPaneCierre)
+                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                        .addComponent(lblCierreTotalVentasUsd, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblCierreTotalVentasBs, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                        .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTituloCierre)
+                            .addComponent(lblSubtituloCierre)
+                            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                                .addComponent(lblFondoInicial)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCierreCajaLayout.createSequentialGroup()
+                        .addComponent(lblCierreIvaEstimado, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(lblCierreSaldoFinal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(226, 226, 226)))
+                .addGap(30, 30, 30))
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(202, 202, 202)
+                .addComponent(btnReporteVentas)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlCierreCajaLayout.setVerticalGroup(
+            pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblTituloCierre)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubtituloCierre)
+                .addGap(18, 18, 18)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFondoInicial)
+                    .addComponent(txtFondoInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCalcularCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbVistaCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPaneCierre, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCierreTotalVentasUsd)
+                    .addComponent(lblCierreTotalVentasBs))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCierreIvaEstimado)
+                    .addComponent(lblCierreSaldoFinal))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addComponent(btnReporteVentas, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+
+        jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
 
         jPanel1.add(jTabbedPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 740, 540));
 
@@ -695,6 +725,13 @@ public class FacturacionFrame extends javax.swing.JFrame {
     private void cmbComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbComandasActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbComandasActionPerformed
+
+    private void btnReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteVentasActionPerformed
+        com.mycompany.vlag.vista.reportes.FrmFiltroReporteVentas dialogo =
+                new com.mycompany.vlag.vista.reportes.FrmFiltroReporteVentas(this, true);
+        dialogo.setLocationRelativeTo(this);
+        dialogo.setVisible(true);
+    }//GEN-LAST:event_btnReporteVentasActionPerformed
 
     // Configuración de estilo y visualización de tablas
     private void configurarTablas() {
@@ -794,6 +831,14 @@ public class FacturacionFrame extends javax.swing.JFrame {
         aplicarEfectosBoton(btnRefrescarComandas, grisBase, grisHover, grisPress, textoOscuro);
         aplicarEfectosBoton(btnBuscarHistorial, grisBase, grisHover, grisPress, textoOscuro);
         aplicarEfectosBoton(btnRefrescarHistorial, grisBase, grisHover, grisPress, textoOscuro);
+
+        // Reporte de ventas: se asegura que sea visible aunque el form haya quedado con constraints incompletas
+        if (btnReporteVentas != null) {
+            btnReporteVentas.setVisible(true);
+            btnReporteVentas.setOpaque(true);
+            btnReporteVentas.setEnabled(true);
+            btnReporteVentas.revalidate();
+        }
     }
 
     // Efectos de hover y pulsación para botones
@@ -1363,6 +1408,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnCobrar;
     private javax.swing.JButton btnRefrescarComandas;
     private javax.swing.JButton btnRefrescarHistorial;
+    private javax.swing.JButton btnReporteVentas;
     private javax.swing.JCheckBox chkIva;
     private javax.swing.JComboBox<String> cmbComandas;
     private javax.swing.JComboBox<String> cmbMetodoPago;
