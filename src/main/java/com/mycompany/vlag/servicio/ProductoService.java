@@ -40,6 +40,10 @@ public class ProductoService {
 
     /**
      * Registra un nuevo producto del catálogo con estado por defecto 'Activo'.
+     * @param producto
+     * @param adminSesion
+     * @throws com.mycompany.vlag.servicio.ReglaNegocioException
+     * @throws java.sql.SQLException
      */
     public void registrarProducto(Producto producto, Usuario adminSesion)
             throws ReglaNegocioException, SQLException {
@@ -62,11 +66,17 @@ public class ProductoService {
                 "INFO",
                 "Registro de producto: " + producto.getNombre()
                         + " (categoría: " + producto.getIdCategoria()
-                        + ", precio USD: " + producto.getPrecioUsd().toPlainString() + ")");
+                        + ", precio USD: " + producto.getPrecioUsd().toPlainString() 
+                        + ", imagen: " + (esVacio(producto.getImagen()) ? "Sin imagen" : "Con imagen") + ")"); 
+    
     }
 
     /**
      * Actualiza los datos del producto seleccionado.
+     * @param producto
+     * @param adminSesion
+     * @throws com.mycompany.vlag.servicio.ReglaNegocioException
+     * @throws java.sql.SQLException
      */
     public void modificarProducto(Producto producto, Usuario adminSesion)
             throws ReglaNegocioException, SQLException {
@@ -91,7 +101,8 @@ public class ProductoService {
                 "Modificación de producto: " + producto.getNombre()
                         + " (categoría: " + producto.getIdCategoria()
                         + ", precio USD: " + producto.getPrecioUsd().toPlainString()
-                        + ", estado: " + producto.getEstado() + ")");
+                        + ", estado: " + producto.getEstado()
+                        + ", imagen: " + (esVacio(producto.getImagen()) ? "Sin imagen" : "Con imagen") + ")"); 
     }
 
     /**

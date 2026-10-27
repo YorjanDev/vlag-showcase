@@ -50,8 +50,8 @@ public class GestionMenuPanel extends javax.swing.JPanel {
      */
     public GestionMenuPanel(Usuario adminSesion) {
         initComponents();
-        configurarEventoBotonImagen();
         this.adminSesion = adminSesion;
+        configurarEventoBotonImagen();
         configurarPanel();
         recargar();
     }
@@ -248,6 +248,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnSubirImagen.setForeground(new java.awt.Color(255, 255, 255));
         btnSubirImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ImageIcon.png"))); // NOI18N
         btnSubirImagen.setText("Añadir Imagen");
+        btnSubirImagen.addActionListener(this::btnSubirImagenActionPerformed);
 
         LbFotoProducto.setBackground(new java.awt.Color(205, 224, 242));
         LbFotoProducto.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
@@ -362,7 +363,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                     .addComponent(TextPrecioUSD, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(TextPrecioVES, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSubirImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(LbEstado)
                 .addGap(18, 18, 18)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -491,6 +492,10 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEliminarActionPerformed
 
+    private void btnSubirImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubirImagenActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSubirImagenActionPerformed
+
     /**
      * Configura la lógica del panel: grupos de selección única, enlace de
      * botones, cálculo del precio en VES y RBAC.
@@ -548,6 +553,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     private void configurarListaProductos() {
         ListProductos.setModel((javax.swing.ListModel) modeloLista);
         ListProductos.setCellRenderer((javax.swing.ListCellRenderer) new RendererProductos());
+        ListProductos.setFixedCellHeight(90);
         ListProductos.addListSelectionListener((ListSelectionEvent e) -> {
             if (e.getValueIsAdjusting()) {
                 return;
@@ -615,6 +621,32 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         EsActivo.setSelected(activo);
         EsInactivo.setSelected(!activo);
 
+        rutaImagenSeleccionada = producto.getImagen() != null ? producto.getImagen() : "";
+        
+            if (!rutaImagenSeleccionada.isEmpty()) {
+                try {
+                    int ancho = LbFotoProducto.getWidth() > 0 ? LbFotoProducto.getWidth() : 180;
+                    int alto = LbFotoProducto.getHeight() > 0 ? LbFotoProducto.getHeight() : 150;
+            
+                    javax.swing.ImageIcon iconoOriginal = new javax.swing.ImageIcon(rutaImagenSeleccionada);
+                    java.awt.Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(ancho, alto, java.awt.Image.SCALE_SMOOTH);
+            
+                    LbFotoProducto.setIcon(new javax.swing.ImageIcon(imagenEscalada));
+                    LbFotoProducto.setText("");
+                    btnSubirImagen.setText("Cambiar Imagen");
+                } catch (Exception e) {
+                    
+                LbFotoProducto.setIcon(null);
+                LbFotoProducto.setText("Sin imagen");
+                }
+                
+            }else {
+                LbFotoProducto.setIcon(null);
+                LbFotoProducto.setText("Añadir Imagen...");
+                btnSubirImagen.setText("Añadir Imagen");
+            }
+            
+           
         actualizarPrecioVes();
         TextNombre.requestFocus();
     }
@@ -640,7 +672,8 @@ public class GestionMenuPanel extends javax.swing.JPanel {
             datos.setIdCategoria(idCategoriaSeleccionada());
             datos.setPrecioUsd(parsearPrecio(TextPrecioUSD.getText()));
             datos.setEstado(estadoSeleccionado());
-
+            datos.setImagen(rutaImagenSeleccionada);
+               
             if (modoEdicion) {
                 servicio.modificarProducto(datos, adminSesion);
                 JOptionPane.showMessageDialog(this,
@@ -720,7 +753,11 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         grupoCategorias.clearSelection();
         EsActivo.setSelected(true);
         EsInactivo.setSelected(false);
-
+        
+        rutaImagenSeleccionada = "";
+        LbFotoProducto.setIcon(null);
+        LbFotoProducto.setText("Añadir Imagen...");
+        btnSubirImagen.setText("Añadir Imagen");
         ListProductos.clearSelection();
     }
 

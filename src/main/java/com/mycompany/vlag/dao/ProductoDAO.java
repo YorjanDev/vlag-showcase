@@ -25,7 +25,7 @@ public class ProductoDAO {
     public List<Producto> listarProductos() throws SQLException {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT p.id_producto, p.id_categoria, c.nombre AS nombre_categoria, "
-                + "p.nombre, p.descripcion, p.precio_usd, p.estado "
+                + "p.nombre, p.descripcion, p.precio_usd, p.estado, p.imagen "
                 + "FROM producto p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria "
                 + "ORDER BY c.nombre ASC, p.nombre ASC";
@@ -43,7 +43,7 @@ public class ProductoDAO {
 
     public Producto obtenerPorId(int idProducto) throws SQLException {
         String sql = "SELECT p.id_producto, p.id_categoria, c.nombre AS nombre_categoria, "
-                + "p.nombre, p.descripcion, p.precio_usd, p.estado "
+                + "p.nombre, p.descripcion, p.precio_usd, p.estado, p.imagen "
                 + "FROM producto p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria "
                 + "WHERE p.id_producto = ?";
@@ -62,8 +62,8 @@ public class ProductoDAO {
     }
 
     public boolean insertarProducto(Producto producto) throws SQLException {
-        String sql = "INSERT INTO producto (id_categoria, nombre, descripcion, precio_usd, estado) "
-                + "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO producto (id_categoria, nombre, descripcion, precio_usd, estado, imagen) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -73,7 +73,8 @@ public class ProductoDAO {
             sentencia.setString(3, producto.getDescripcion());
             sentencia.setBigDecimal(4, producto.getPrecioUsd());
             sentencia.setString(5, producto.getEstado());
-
+            sentencia.setString(6, producto.getImagen());
+            
             int filas = sentencia.executeUpdate();
             if (filas > 0) {
                 try (ResultSet claves = sentencia.getGeneratedKeys()) {
@@ -89,7 +90,7 @@ public class ProductoDAO {
 
     public boolean actualizarProducto(Producto producto) throws SQLException {
         String sql = "UPDATE producto SET id_categoria = ?, nombre = ?, descripcion = ?, "
-                + "precio_usd = ?, estado = ? WHERE id_producto = ?";
+                + "precio_usd = ?, estado = ?, imagen = ? WHERE id_producto = ?";
 
         try (Connection conexion = DatabaseManager.obtenerConexion();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -99,7 +100,8 @@ public class ProductoDAO {
             sentencia.setString(3, producto.getDescripcion());
             sentencia.setBigDecimal(4, producto.getPrecioUsd());
             sentencia.setString(5, producto.getEstado());
-            sentencia.setInt(6, producto.getIdProducto());
+            sentencia.setString(6, producto.getImagen());
+            sentencia.setInt(7, producto.getIdProducto());
 
             return sentencia.executeUpdate() > 0;
         }
@@ -186,6 +188,8 @@ public class ProductoDAO {
         producto.setDescripcion(resultado.getString("descripcion"));
         producto.setPrecioUsd(resultado.getBigDecimal("precio_usd"));
         producto.setEstado(resultado.getString("estado"));
+        producto.setImagen(resultado.getString("imagen"));
+        
         return producto;
     }
 }

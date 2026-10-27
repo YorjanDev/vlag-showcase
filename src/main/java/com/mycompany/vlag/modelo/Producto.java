@@ -24,19 +24,21 @@ public class Producto {
     private String descripcion;
     private BigDecimal precioUsd;
     private String estado;
+    private String imagen;
 
     // Constructor vacío
     public Producto() {
     }
 
     public Producto(int idProducto, int idCategoria, String nombre, String descripcion,
-            BigDecimal precioUsd, String estado) {
+            BigDecimal precioUsd, String estado, String imagen) {
         this.idProducto = idProducto;
         this.idCategoria = idCategoria;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precioUsd = precioUsd;
         this.estado = estado;
+        this.imagen = imagen;
     }
 
     public int getIdProducto() {
@@ -93,6 +95,17 @@ public class Producto {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+    
+    
+    public String getImagen(){
+      return imagen;
+    }
+
+    
+
+    public void setImagen(String imagen){
+       this.imagen = imagen;
     }
 
     @Override
