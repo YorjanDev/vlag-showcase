@@ -11,6 +11,7 @@ package com.mycompany.vlag.servicio;
 import com.mycompany.vlag.dao.MesaDAO;
 import com.mycompany.vlag.dao.PedidoDAO;
 import com.mycompany.vlag.dao.ProductoDAO;
+import com.mycompany.vlag.modelo.Cliente;
 import com.mycompany.vlag.modelo.DetallePedido;
 import com.mycompany.vlag.modelo.Mesa;
 import com.mycompany.vlag.modelo.Pedido;
@@ -158,4 +159,37 @@ public class GestionComandas {
         }
     }
     
+    
+     public List<Cliente> listarClientes() {
+        return new com.mycompany.vlag.dao.ClienteDAO().listarClientes();
+    }
+    public Cliente buscarClientePorCedula(String cedula) throws SQLException {
+        return new com.mycompany.vlag.dao.ClienteDAO().buscarPorCedula(cedula);
+    }
+    public Cliente registrarClienteRapido(String nombre, String apellido, String cedula, String telefono) 
+            throws ReglaNegocioException, SQLException {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new ReglaNegocioException("El nombre del cliente es obligatorio.");
+        }
+        if (cedula == null || cedula.trim().isEmpty()) {
+            throw new ReglaNegocioException("La cédula del cliente es obligatoria.");
+        }
+        com.mycompany.vlag.dao.ClienteDAO cDao = new com.mycompany.vlag.dao.ClienteDAO();
+        if (cDao.buscarPorCedula(cedula) != null) {
+            throw new ReglaNegocioException("Ya existe un cliente registrado con la cédula " + cedula);
+        }
+        Cliente nuevo = new Cliente();
+        nuevo.setNombre(nombre.trim());
+        nuevo.setApellido(apellido != null ? apellido.trim() : "");
+        nuevo.setCedula(cedula.trim());
+        nuevo.setTelefono(telefono != null ? telefono.trim() : "");
+        nuevo.setDireccion("Restaurante Vegalia");
+        if (cDao.crearCliente(nuevo)) {
+            return nuevo;
+        }
+        throw new ReglaNegocioException("No se pudo registrar el cliente en la base de datos.");
+    }
+    public Cliente obtenerConsumidorFinal() throws SQLException {
+        return new com.mycompany.vlag.dao.ClienteDAO().obtenerOCrearConsumidorFinal();
+    }
 }

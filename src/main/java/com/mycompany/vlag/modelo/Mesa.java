@@ -58,6 +58,19 @@ public class Mesa {
     }
     
     @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Mesa other = (Mesa) obj;
+        return this.idMesa == other.idMesa;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(idMesa);
+    }
+
+    @Override
     public String toString() {
         return "Mesa " + numeroMesa + " (Cap: " + capacidad + ") - " + estado;
     }

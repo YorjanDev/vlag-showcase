@@ -8,7 +8,6 @@ public class Cliente {
     private String direccion;
     private String telefono;
 
-    // Constructor vacio
     public Cliente() {}
 
     // Constructor con parametros
@@ -21,7 +20,6 @@ public class Cliente {
         this.telefono = telefono;
     }
 
-    // Getters y Setters
     public int getIdCliente() { 
         return idCliente; 
     }
@@ -62,5 +60,26 @@ public class Cliente {
     }
     public void setTelefono(String telefono) { 
         this.telefono = telefono; 
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Cliente other = (Cliente) obj;
+        return this.idCliente == other.idCliente;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(idCliente);
+    }
+
+    @Override
+    public String toString() {
+        if (cedula != null && !cedula.trim().isEmpty() && !"0".equals(cedula.trim())) {
+            return nombre + " " + (apellido != null ? apellido : "") + " (C.I. " + cedula + ")";
+        }
+        return nombre + (apellido != null && !apellido.trim().isEmpty() ? " " + apellido : "");
     }
 }
