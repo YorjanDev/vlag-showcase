@@ -11,6 +11,7 @@ import com.mycompany.vlag.servicio.ReglaNegocioException;
 import com.mycompany.vlag.vista.modelos.RendererProductos;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.ButtonGroup;
@@ -18,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
+
 
 /**
  *
@@ -54,15 +56,18 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         configurarEventoBotonImagen();
         configurarPanel();
         recargar();
+        configurarBuscador();
+        configurarTextBuscador();
     }
 
   private void configurarEventoBotonImagen() {
+      
+      
+      
     btnSubirImagen.addActionListener(e -> {
         javax.swing.JFileChooser fileChooser = new javax.swing.JFileChooser();
         
-        // Filtrar solo imágenes (PNG, JPG, JPEG)
-        javax.swing.filechooser.FileNameExtensionFilter filtro = 
-            new javax.swing.filechooser.FileNameExtensionFilter("Archivos de Imagen (*.jpg, *.png, *.jpeg)", "jpg", "png", "jpeg");
+        javax.swing.filechooser.FileNameExtensionFilter filtro = new javax.swing.filechooser.FileNameExtensionFilter("Archivos de Imagen (*.jpg, *.png, *.jpeg)", "jpg", "png", "jpeg");
         fileChooser.setFileFilter(filtro);
         
         // Abrir la ventana de diálogo
@@ -70,23 +75,45 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         
         // Si el usuario selecciona un archivo
         if (seleccion == javax.swing.JFileChooser.APPROVE_OPTION) {
-            java.io.File archivoSeleccionado = fileChooser.getSelectedFile();
-            rutaImagenSeleccionada = archivoSeleccionado.getAbsolutePath(); // Guardar la ruta física
             
-            // Obtener el ancho y alto actual del JLabel de previsualización
-            int ancho = LbFotoProducto.getWidth() > 0 ? LbFotoProducto.getWidth() : 180;
-            int alto = LbFotoProducto.getHeight() > 0 ? LbFotoProducto.getHeight() : 150;
-            
-            // Cargar la imagen y escalarla
-            javax.swing.ImageIcon iconoOriginal = new javax.swing.ImageIcon(rutaImagenSeleccionada);
-            java.awt.Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(ancho, alto, java.awt.Image.SCALE_SMOOTH);
-            
-            // Poner la imagen en el JLabel y borrar el texto "Añadir Imagen..."
-            LbFotoProducto.setIcon(new javax.swing.ImageIcon(imagenEscalada));
-            LbFotoProducto.setText(""); 
-            
-            // Cambiar el texto del botón para indicar que ya se seleccionó una
-            btnSubirImagen.setText("Cambiar Imagen");
+            java.io.File archivoOrigen = fileChooser.getSelectedFile();
+            try {
+                // 1. Definir la carpeta de destino dentro del proyecto (en la raíz o recursos)
+                String rutaCarpetaDestino = "imagenesproductos/";
+                java.io.File carpetaDestino = new java.io.File(rutaCarpetaDestino);
+                if (!carpetaDestino.exists()) {
+                    carpetaDestino.mkdirs(); // Crea la carpeta automáticamente si no existe
+                }
+                
+                String nombreUnico = System.currentTimeMillis() + "_" + archivoOrigen.getName();
+                java.io.File archivoDestino = new java.io.File(carpetaDestino, nombreUnico);
+                
+                java.nio.file.Files.copy(
+                    archivoOrigen.toPath(), 
+                    archivoDestino.toPath(), 
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                
+                rutaImagenSeleccionada = archivoDestino.getPath();
+                
+                int ancho = LbFotoProducto.getWidth() > 0 ? LbFotoProducto.getWidth() : 180;
+                int alto = LbFotoProducto.getHeight() > 0 ? LbFotoProducto.getHeight() : 150;
+                
+                javax.swing.ImageIcon iconoOriginal = new javax.swing.ImageIcon(rutaImagenSeleccionada);
+                java.awt.Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(ancho, alto, java.awt.Image.SCALE_SMOOTH);
+                
+                LbFotoProducto.setIcon(new javax.swing.ImageIcon(imagenEscalada));
+                LbFotoProducto.setText(""); 
+                
+                LbFotoProducto.revalidate();
+                LbFotoProducto.repaint();
+                
+                btnSubirImagen.setText("Cambiar Imagen");
+                
+            } catch (Exception ex) {
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "Error al copiar la imagen al proyecto: " + ex.getMessage(), 
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
         }
     });
         
@@ -100,6 +127,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jSeparator1 = new javax.swing.JSeparator();
         PanelFormularioRegistro = new javax.swing.JPanel();
         TextFormulario = new javax.swing.JLabel();
         LbNombre = new javax.swing.JLabel();
@@ -132,6 +160,8 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         ListProductos = new javax.swing.JList<>();
         PanelEncabezado = new javax.swing.JPanel();
         TextCatalogo = new javax.swing.JLabel();
+        TxtBuscarProducto = new javax.swing.JTextField();
+        IconoBuscar = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(845, 671));
@@ -199,6 +229,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         TextIDProducto.setEditable(false);
         TextIDProducto.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         TextIDProducto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        TextIDProducto.setVerifyInputWhenFocusTarget(false);
         TextIDProducto.addActionListener(this::TextIDProductoActionPerformed);
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -385,30 +416,54 @@ public class GestionMenuPanel extends javax.swing.JPanel {
 
         ListProductos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         ListProductos.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Item 1", "Item 2" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        ListProductos.addListSelectionListener(this::ListProductosValueChanged);
         ScrollProductos.setViewportView(ListProductos);
 
         PanelEncabezado.setBackground(new java.awt.Color(24, 53, 121));
 
         TextCatalogo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         TextCatalogo.setForeground(new java.awt.Color(255, 255, 255));
-        TextCatalogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        TextCatalogo.setText("Catálogo de Productos");
+        TextCatalogo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        TextCatalogo.setText("   Catálogo de Productos");
+
+        TxtBuscarProducto.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        TxtBuscarProducto.setForeground(new java.awt.Color(153, 153, 153));
+        TxtBuscarProducto.setText("Buscar Producto...");
+
+        IconoBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/lupaIconBlanco32x32.png"))); // NOI18N
+        IconoBuscar.setMaximumSize(new java.awt.Dimension(512, 512));
+        IconoBuscar.setMinimumSize(new java.awt.Dimension(512, 512));
 
         javax.swing.GroupLayout PanelEncabezadoLayout = new javax.swing.GroupLayout(PanelEncabezado);
         PanelEncabezado.setLayout(PanelEncabezadoLayout);
         PanelEncabezadoLayout.setHorizontalGroup(
             PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(TextCatalogo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 312, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelEncabezadoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(TextCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(98, 98, 98)
+                .addComponent(IconoBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(TxtBuscarProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(157, Short.MAX_VALUE))
         );
         PanelEncabezadoLayout.setVerticalGroup(
             PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelEncabezadoLayout.createSequentialGroup()
-                .addComponent(TextCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 13, Short.MAX_VALUE))
+                .addGroup(PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelEncabezadoLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(TextCatalogo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelEncabezadoLayout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(PanelEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(IconoBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TxtBuscarProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(0, 7, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout PanelListaProductosLayout = new javax.swing.GroupLayout(PanelListaProductos);
@@ -425,9 +480,9 @@ public class GestionMenuPanel extends javax.swing.JPanel {
             PanelListaProductosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelListaProductosLayout.createSequentialGroup()
                 .addComponent(PanelEncabezado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(ScrollProductos)
-                .addContainerGap())
+                .addGap(18, 18, 18)
+                .addComponent(ScrollProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 879, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -496,11 +551,16 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSubirImagenActionPerformed
 
+    private void ListProductosValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_ListProductosValueChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ListProductosValueChanged
+
     /**
      * Configura la lógica del panel: grupos de selección única, enlace de
      * botones, cálculo del precio en VES y RBAC.
      */
     private void configurarPanel() {
+        ListProductos.setModel((javax.swing.ListModel) modeloLista);
         grupoCategorias = new ButtonGroup();
         grupoCategorias.add(CaPlatillo);
         grupoCategorias.add(CaEntradas);
@@ -547,6 +607,9 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnEliminar.setEnabled(esAdministrador);
 
         limpiarFormulario();
+        
+        configurarBuscador();
+        configurarTextBuscador();
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -806,7 +869,85 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         }
         return null;
     }
+    
+    private void configurarBuscador() {
+        TxtBuscarProducto.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                ejecutarFiltroMenu();
+            }
 
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                ejecutarFiltroMenu();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                ejecutarFiltroMenu();
+            }
+        });
+    }
+    
+    private void ejecutarFiltroMenu() {
+        String textoBusqueda = TxtBuscarProducto.getText().trim().toLowerCase();
+    
+        if (textoBusqueda.isEmpty() || textoBusqueda.equals("buscar producto...")) {
+            textoBusqueda = "";
+        }
+        
+        try {
+            List<Producto> listaOriginal = servicio.listarProductos(); 
+            List<Producto> listaFiltrada = new ArrayList<>();
+
+            for (Producto p : listaOriginal) {
+                if (textoBusqueda.isEmpty()) {
+                listaFiltrada.add(p);
+                
+                } else {
+                    if (p.getNombre() != null && p.getNombre().toLowerCase().contains(textoBusqueda)) {
+                    listaFiltrada.add(p);
+                    }
+                }
+            }
+
+            modeloLista.clear();
+        
+            for (Producto p : listaFiltrada) {
+                modeloLista.addElement(p);
+            }
+        
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+    }
+   
+    private void configurarTextBuscador() {
+    // Texto por defecto que pusiste en el diseño
+    String barraBusqueda = "Buscar Producto...";
+    
+    // Al hacer clic en el campo (Ganar el foco)
+    TxtBuscarProducto.addFocusListener(new java.awt.event.FocusAdapter() {
+        @Override
+        public void focusGained(java.awt.event.FocusEvent evt) {
+            if (TxtBuscarProducto.getText().equals(barraBusqueda)) {
+                TxtBuscarProducto.setText("");
+                TxtBuscarProducto.setForeground(new java.awt.Color(0, 0, 0)); // Color negro al escribir
+            }
+        }
+
+        // Al salir del campo si se queda vacío (Perder el foco)
+        @Override
+        public void focusLost(java.awt.event.FocusEvent evt) {
+            if (TxtBuscarProducto.getText().trim().isEmpty()) {
+                TxtBuscarProducto.setForeground(new java.awt.Color(153, 153, 153)); // Gris tenue de ayuda
+                TxtBuscarProducto.setText(barraBusqueda);
+            }
+        }
+    });
+}
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton CaBebidas;
     private javax.swing.JRadioButton CaEntradas;
@@ -814,6 +955,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     private javax.swing.JRadioButton CaPostres;
     private javax.swing.JRadioButton EsActivo;
     private javax.swing.JRadioButton EsInactivo;
+    private javax.swing.JLabel IconoBuscar;
     private javax.swing.JLabel LbCategoria;
     private javax.swing.JLabel LbDescripcion;
     private javax.swing.JLabel LbEstado;
@@ -834,11 +976,13 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     private javax.swing.JTextField TextNombre;
     private javax.swing.JTextField TextPrecioUSD;
     private javax.swing.JTextField TextPrecioVES;
+    private javax.swing.JTextField TxtBuscarProducto;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnSubirImagen;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }
