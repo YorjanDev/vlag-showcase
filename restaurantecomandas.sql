@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 16-10-2026 a las 05:09:12
+-- Tiempo de generación: 28-10-2026 a las 02:02:51
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -22,28 +22,37 @@ SET time_zone = "+00:00";
 --
 
 -- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `categoria`
---
 CREATE DATABASE IF NOT EXISTS restaurantecomandas;
 USE restaurantecomandas;
 
-DROP TABLE IF EXISTS `factura`;
-DROP TABLE IF EXISTS `detalle_pedido`;
-DROP TABLE IF EXISTS `pedido`;
-DROP TABLE IF EXISTS `producto`;
-DROP TABLE IF EXISTS `mesa`;
-DROP TABLE IF EXISTS `gestion_cliente`;
-DROP TABLE IF EXISTS `empleado`;
-DROP TABLE IF EXISTS `tasa_cambio`;
-DROP TABLE IF EXISTS `categoria`;
+DROP TABLE IF EXISTS factura;
+DROP TABLE IF EXISTS detalle_pedido;
+DROP TABLE IF EXISTS pedido;
+DROP TABLE IF EXISTS producto;
+DROP TABLE IF EXISTS mesa;
+DROP TABLE IF EXISTS gestion_cliente;
+DROP TABLE IF EXISTS empleado;
+DROP TABLE IF EXISTS tasa_cambio;
+DROP TABLE IF EXISTS categoria;
+--
+-- Estructura de tabla para la tabla `categoria`
+--
 
 CREATE TABLE `categoria` (
   `id_categoria` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `descripcion` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `categoria`
+--
+
+INSERT INTO `categoria` (`id_categoria`, `nombre`, `descripcion`) VALUES
+(1, 'Platillos Principales', NULL),
+(2, 'Entradas', NULL),
+(3, 'Bebidas', NULL),
+(4, 'Postres', NULL);
 
 -- --------------------------------------------------------
 
@@ -84,9 +93,13 @@ CREATE TABLE `empleado` (
 
 INSERT INTO `empleado` (`id_empleado`, `nombre`, `telefono`, `cedula_empleado`, `direccion`, `usuario`, `contrasena`, `rol`, `estado`) VALUES
 (1, 'Administrador Vegalia', '0414-0000000', 'V-00000000', 'Local Vegalia', 'admin', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'Administrador', 'Activo'),
-(2, 'Jose Gonzalez', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'Cocina', 'Activo'),
-(3, 'Neyris Añez', '04146825843', '32384268', 'sur america', 'neyris', '$2a$12$w3NRq1rGEraHMALiMhn2MuEHSYh2PEsjMvqvTtelEnuC7pfYyJRmW', 'Mesero', 'Activo'),
-(4, 'Yorjan Varela', '04146878160', '32063136', NULL, 'yorko', '$2a$12$53RYMlrQjnwULUPTS1j4dOlVOqi/G98b.P.lDKrg31qkJqTnpx9l6', 'Cajero', 'Activo');
+(2, 'Jose gonzales', '04146548714', '3158543/', 'av 6 calle 49 av 40 ', 'jose', '$2a$12$nzDiAUFJql8dxj6z8oa7yeu1/BI7M2jcrFGq8qbg3i9sZGZOo1Ve2', 'empleado', 'Activo'),
+(3, 'neyris', '04146825843', '32384268', 'sur america', 'neyris', '$2a$12$w3NRq1rGEraHMALiMhn2MuEHSYh2PEsjMvqvTtelEnuC7pfYyJRmW', 'empleado', 'Activo'),
+(8, 'abraham', '33333333', '3333333', NULL, 'abraham', '$2a$12$jPTUmP2LfIK.zpaout8SyeBEFkF40E9lLKuZp/DxrkFWZiqva9IsG', 'Mesero', 'Activo'),
+(10, 'Prueba1', '333333', '3242424', 'Barrio la matanzera', 'Prueba1', '$2a$12$9NCPk.VCrQz2enH.vyU0KO0P4ecEqjWfaEBIkeF0ipW3iDEeqg4/m', 'Administrador', 'Activo'),
+(11, 'Prueba2', '44444444', '33333333', 'chamarreta', 'prueba2', '$2a$12$i9c6Y9anhVuiam1dJX/Ox.TrSHQDxnjLHiSrhLri.tj5NMvNugalu', 'Administrador', 'Activo'),
+(12, 'Prueba3', '33333333', '7777777', 'altos del sol amado', 'Prueba3', '$2a$12$6aoVfUAu9tJOTSsAycOMGu0JjGxP.gYbpagnwMyjulHPxSHTI5TAi', 'Cocina', 'Activo'),
+(13, 'prueba4', '66666666', '5555555', 'sierra maestra', 'prueba4', '$2a$12$0f.VXzg6rOMiWnFJLgUM7OpSY9.7apz5yx.q5p/ONxXtwLM2B2Kam', 'Administrador', 'Activo');
 
 -- --------------------------------------------------------
 
@@ -170,8 +183,17 @@ CREATE TABLE `producto` (
   `nombre` varchar(100) NOT NULL,
   `descripcion` text DEFAULT NULL,
   `precio_usd` decimal(10,2) NOT NULL,
-  `estado` varchar(20) DEFAULT 'Activo'
+  `estado` varchar(20) DEFAULT 'Disponible',
+  `imagen` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `producto`
+--
+
+INSERT INTO `producto` (`id_producto`, `id_categoria`, `nombre`, `descripcion`, `precio_usd`, `estado`, `imagen`) VALUES
+(5, 1, 'Pizza', 'Pizza familiar + 1 ingrediente', 15.00, 'Activo', 'imagenesproductos\\1793148126901_PizzaIcon.jpg'),
+(6, 1, 'Hamburguesa Mini', 'Hamburguesa mini con carne y papas fritas', 4.50, 'Activo', 'imagenesproductos\\1793148632914_smash-burger-1024x683.jpg');
 
 -- --------------------------------------------------------
 
@@ -191,18 +213,7 @@ CREATE TABLE `tasa_cambio` (
 
 INSERT INTO `tasa_cambio` (`id_tasa`, `valor_bs_por_usd`, `fecha_actualizacion`) VALUES
 (1, 75.50, '2026-10-04 14:43:51'),
-(2, 845.45, '2026-10-04 14:52:01'),
-(3, 860.18, '2026-10-15 22:57:35');
-
---
--- Volcado de datos para la tabla `categoria`
---
-
-INSERT INTO `categoria` (`id_categoria`, `nombre`, `descripcion`) VALUES
-(1, 'Platillos Principales', 'Platos fuertes del menú'),
-(2, 'Entradas', 'Aperitivos y entradas'),
-(3, 'Bebidas', 'Bebidas frías y calientes'),
-(4, 'Postres', 'Postres y dulces');
+(2, 845.45, '2026-10-04 14:52:01');
 
 --
 -- Índices para tablas volcadas
@@ -280,7 +291,7 @@ ALTER TABLE `tasa_cambio`
 -- AUTO_INCREMENT de la tabla `categoria`
 --
 ALTER TABLE `categoria`
-  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_pedido`
@@ -292,7 +303,7 @@ ALTER TABLE `detalle_pedido`
 -- AUTO_INCREMENT de la tabla `empleado`
 --
 ALTER TABLE `empleado`
-  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_empleado` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `factura`
@@ -322,13 +333,13 @@ ALTER TABLE `pedido`
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `tasa_cambio`
 --
 ALTER TABLE `tasa_cambio`
-  MODIFY `id_tasa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_tasa` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Restricciones para tablas volcadas
