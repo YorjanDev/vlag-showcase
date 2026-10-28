@@ -110,6 +110,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
         txtNuevaTasa = new javax.swing.JTextField();
         btnActualizarTasa = new javax.swing.JButton();
         pnlCierreCaja = new javax.swing.JPanel();
+        btnReporteVentas = new javax.swing.JButton();
         lblTituloCierre = new javax.swing.JLabel();
         lblSubtituloCierre = new javax.swing.JLabel();
         lblFondoInicial = new javax.swing.JLabel();
@@ -155,7 +156,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
         btnRefrescarComandas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnRefrescarComandas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
         btnRefrescarComandas.setText("Refrescar");
-        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRefrescarComandas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRefrescarComandas.setIconTextGap(6);
         btnRefrescarComandas.addActionListener(this::btnRefrescarComandasActionPerformed);
 
@@ -186,7 +187,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
         btnCobrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCobrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cobrar.png"))); // NOI18N
         btnCobrar.setText("PROCESAR COBRO");
-        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnCobrar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnCobrar.setIconTextGap(10);
         btnCobrar.addActionListener(this::btnCobrarActionPerformed);
 
@@ -366,6 +367,11 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
 
         pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
 
+        btnReporteVentas.setForeground(new java.awt.Color(0, 0, 0));
+        btnReporteVentas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_reporte.png"))); // NOI18N
+        btnReporteVentas.setText("Reporte de Ventas");
+        btnReporteVentas.addActionListener(this::btnReporteVentasActionPerformed);
+
         lblTituloCierre.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTituloCierre.setForeground(new java.awt.Color(33, 47, 61));
         lblTituloCierre.setText("CIERRE DE CAJA E INFORME DIARIO");
@@ -452,6 +458,10 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(lblCierreSaldoFinal, javax.swing.GroupLayout.DEFAULT_SIZE, 836, Short.MAX_VALUE)))
                 .addGap(30, 30, 30))
+            .addGroup(pnlCierreCajaLayout.createSequentialGroup()
+                .addGap(167, 167, 167)
+                .addComponent(btnReporteVentas)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlCierreCajaLayout.setVerticalGroup(
             pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -476,7 +486,9 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
                 .addGroup(pnlCierreCajaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCierreIvaEstimado)
                     .addComponent(lblCierreSaldoFinal))
-                .addContainerGap(491, Short.MAX_VALUE))
+                .addGap(32, 32, 32)
+                .addComponent(btnReporteVentas, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(394, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Cierre de Caja", new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_cierre.png")), pnlCierreCaja); // NOI18N
@@ -635,6 +647,14 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
     private void btnAnularFacturaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularFacturaActionPerformed
         anularFacturaSeleccionada();
     }//GEN-LAST:event_btnAnularFacturaActionPerformed
+
+    private void btnReporteVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteVentasActionPerformed
+        java.awt.Frame parent = (java.awt.Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        com.mycompany.vlag.vista.reportes.FrmFiltroReporteVentas dialogo =
+                new com.mycompany.vlag.vista.reportes.FrmFiltroReporteVentas(parent, true);
+        dialogo.setLocationRelativeTo(this);
+        dialogo.setVisible(true);
+    }//GEN-LAST:event_btnReporteVentasActionPerformed
 private void configurarTablas() {
         DefaultTableCellRenderer renderDerecha = new DefaultTableCellRenderer();
         renderDerecha.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -732,6 +752,8 @@ private void configurarTablas() {
         aplicarEfectosBoton(btnRefrescarComandas, grisBase, grisHover, grisPress, textoOscuro);
         aplicarEfectosBoton(btnBuscarHistorial, grisBase, grisHover, grisPress, textoOscuro);
         aplicarEfectosBoton(btnRefrescarHistorial, grisBase, grisHover, grisPress, textoOscuro);
+        // Estilo propio para el botón de reportes
+        aplicarEfectosBoton(btnReporteVentas, grisBase, grisHover, grisPress, textoOscuro);
     }
 
     // Efectos de hover y pulsación para botones
@@ -1303,6 +1325,7 @@ private void configurarTablas() {
     private javax.swing.JButton btnCobrar;
     private javax.swing.JButton btnRefrescarComandas;
     private javax.swing.JButton btnRefrescarHistorial;
+    private javax.swing.JButton btnReporteVentas;
     private javax.swing.JCheckBox chkIva;
     private javax.swing.JComboBox<String> cmbComandas;
     private javax.swing.JComboBox<String> cmbMetodoPago;

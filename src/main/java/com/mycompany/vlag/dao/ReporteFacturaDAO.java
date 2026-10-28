@@ -24,7 +24,7 @@ public class ReporteFacturaDAO {
     public List<FacturaDetalleDTO> obtenerDetallePorFechas(Date desde, Date hasta) throws SQLException {
         String sql = "SELECT f.id_factura, f.fecha_pago, f.metodo_pago, f.estado_pago, "
                 + "f.total_usd, f.total_bs, p.id_pedido, p.id_mesa, m.numero_mesa, "
-                + "e.nombre, e.apellido "
+                + "e.nombre "
                 + "FROM factura f "
                 + "JOIN pedido p ON p.id_pedido = f.id_pedido "
                 + "LEFT JOIN mesa m ON m.id_mesa = p.id_mesa "
@@ -46,15 +46,8 @@ public class ReporteFacturaDAO {
                     int numMesa = rs.getInt("numero_mesa");
                     dto.setNumeroMesa(rs.wasNull() ? null : numMesa);
                     String nombre = rs.getString("nombre");
-                    String apellido = rs.getString("apellido");
-                    String cajero = "";
-                    if (nombre != null) {
-                        cajero = nombre;
-                    }
-                    if (apellido != null) {
-                        cajero = (cajero.isEmpty() ? "" : cajero + " ") + apellido;
-                    }
-                    dto.setNombreCajero(cajero.trim().isEmpty() ? "N/A" : cajero.trim());
+                    String cajero = (nombre == null) ? "" : nombre.trim();
+                    dto.setNombreCajero(cajero.isEmpty() ? "N/A" : cajero);
                     dto.setMetodoPago(rs.getString("metodo_pago"));
                     dto.setEstadoPago(rs.getString("estado_pago"));
                     dto.setTotalUsd(rs.getBigDecimal("total_usd"));
@@ -96,7 +89,7 @@ public class ReporteFacturaDAO {
     }
 
     public List<VentaPorCajeroDTO> obtenerVentasPorCajero(Date desde, Date hasta) throws SQLException {
-        String sql = "SELECT e.id_empleado, e.nombre, e.apellido, "
+        String sql = "SELECT e.id_empleado, e.nombre, "
                 + "COUNT(f.id_factura) AS cantidad, "
                 + "COALESCE(SUM(f.total_usd), 0) AS total_usd, "
                 + "COALESCE(SUM(f.total_bs), 0) AS total_bs "
@@ -104,7 +97,7 @@ public class ReporteFacturaDAO {
                 + "JOIN pedido p ON p.id_pedido = f.id_pedido "
                 + "JOIN empleado e ON e.id_empleado = p.id_empleado "
                 + "WHERE DATE(f.fecha_pago) BETWEEN ? AND ? "
-                + "GROUP BY e.id_empleado, e.nombre, e.apellido "
+                + "GROUP BY e.id_empleado, e.nombre "
                 + "ORDER BY total_usd DESC";
 
         List<VentaPorCajeroDTO> lista = new ArrayList<>();
@@ -116,7 +109,7 @@ public class ReporteFacturaDAO {
                 while (rs.next()) {
                     VentaPorCajeroDTO dto = new VentaPorCajeroDTO();
                     dto.setIdEmpleado(rs.getInt("id_empleado"));
-                    dto.setNombreCajero(rs.getString("nombre") + " " + rs.getString("apellido"));
+                    dto.setNombreCajero(rs.getString("nombre"));
                     dto.setCantidadFacturas(rs.getInt("cantidad"));
                     dto.setTotalUsd(rs.getBigDecimal("total_usd"));
                     dto.setTotalBs(rs.getBigDecimal("total_bs"));
