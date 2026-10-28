@@ -179,6 +179,24 @@ public class ProductoDAO {
         return false;
     }
 
+    public List<Producto> listarProductosDisponibles() throws SQLException {
+        List<Producto> lista = new ArrayList<>();
+        String sql = "SELECT p.id_producto, p.id_categoria, c.nombre AS nombre_categoria, "
+                + "p.nombre, p.descripcion, p.precio_usd, p.estado, p.imagen "
+                + "FROM producto p "
+                + "JOIN categoria c ON p.id_categoria = c.id_categoria "
+                + "WHERE p.estado = 'Activo' "
+                + "ORDER BY p.nombre ASC";
+        try (Connection conexion = DatabaseManager.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet resultado = sentencia.executeQuery()) {
+            while (resultado.next()) {
+                lista.add(mapear(resultado));
+            }
+        }
+        return lista;
+    }
+
     private Producto mapear(ResultSet resultado) throws SQLException {
         Producto producto = new Producto();
         producto.setIdProducto(resultado.getInt("id_producto"));

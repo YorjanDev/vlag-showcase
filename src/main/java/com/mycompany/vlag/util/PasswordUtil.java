@@ -21,8 +21,7 @@ public class PasswordUtil {
         try {
             return BCrypt.checkpw(contrasenaPlana, contrasenaHasheada);
         } catch (IllegalArgumentException e) {
-            // Esto puede ocurrir si el hash no es válido o es null.
-            // En un sistema real, se registraría este evento.
+        
             System.err.println("Error al verificar contraseña: formato de hash inválido. " + e.getMessage());
             return false;
         }

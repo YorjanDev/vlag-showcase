@@ -21,6 +21,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     private GestionEmpleadosPanel panelEmpleados;
     private GestionFacturacionPagos panelFacturacion;
     private GestionMenuPanel panelMenu;
+    private GestionComandasPanel panelComandas;
     
     public DashboardFrame(Usuario usuario) {
     this.usuarioActual = usuario;
@@ -71,6 +72,9 @@ public class DashboardFrame extends javax.swing.JFrame {
         panelMenu = new GestionMenuPanel(usuarioActual);
         PanelVista.add(panelMenu, "CARD_MENU");
 
+        panelComandas = new GestionComandasPanel(usuarioActual);
+        PanelVista.add(panelComandas, "CARD_COMANDAS");
+
     
     
     // Cálculo de dimensiones de pantalla y barras
@@ -96,6 +100,8 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnComandas, TextComandas, () -> {
+            panelComandas.recargarComandas();
+            cl.show(PanelVista, "CARD_COMANDAS");
         });
 
         configurarEventoBoton(PanelBtnMenu, Textmenu, () -> {
