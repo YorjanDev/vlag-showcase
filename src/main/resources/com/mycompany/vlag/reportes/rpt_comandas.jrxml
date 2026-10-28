@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rpt_comandas"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <parameter name="FECHA_DESDE" class="java.lang.String"/>
+    <parameter name="FECHA_HASTA" class="java.lang.String"/>
+    <parameter name="TURNO" class="java.lang.String"/>
+    <parameter name="TITULO" class="java.lang.String"/>
+    <parameter name="TOTAL_COMANDAS" class="java.lang.Integer"/>
+    <parameter name="COMPLETADAS" class="java.lang.Integer"/>
+    <parameter name="CANCELADAS" class="java.lang.Integer"/>
+
+    <field name="idComanda" class="java.lang.Integer"/>
+    <field name="ubicacion" class="java.lang.String"/>
+    <field name="horaRecepcion" class="java.util.Date"/>
+    <field name="horaFinal" class="java.util.Date"/>
+    <field name="estado" class="java.lang.String"/>
+    <field name="items" class="java.lang.String"/>
+
+    <title>
+        <band height="42">
+            <textField>
+                <reportElement x="0" y="0" width="802" height="24"/>
+                <textElement textAlignment="Center">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="24" width="802" height="18"/>
+                <textElement textAlignment="Center">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Desde: " + $P{FECHA_DESDE} + "   Hasta: " + $P{FECHA_HASTA} + "   Turno: " + $P{TURNO}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="20">
+            <staticText><reportElement x="0" y="0" width="90" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[ID Comanda]]></text></staticText>
+            <staticText><reportElement x="90" y="0" width="140" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Ubicacion]]></text></staticText>
+            <staticText><reportElement x="230" y="0" width="90" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Hora recepcion]]></text></staticText>
+            <staticText><reportElement x="320" y="0" width="90" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Hora final]]></text></staticText>
+            <staticText><reportElement x="410" y="0" width="100" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Estado]]></text></staticText>
+            <staticText><reportElement x="510" y="0" width="292" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Items]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField><reportElement x="0" y="0" width="90" height="20"/><textFieldExpression><![CDATA[$F{idComanda}]]></textFieldExpression></textField>
+            <textField><reportElement x="90" y="0" width="140" height="20"/><textFieldExpression><![CDATA[$F{ubicacion}]]></textFieldExpression></textField>
+            <textField pattern="HH:mm">
+                <reportElement x="230" y="0" width="90" height="20"/>
+                <textFieldExpression><![CDATA[$F{horaRecepcion}]]></textFieldExpression>
+            </textField>
+            <textField pattern="HH:mm">
+                <reportElement x="320" y="0" width="90" height="20"/>
+                <textFieldExpression><![CDATA[$F{horaFinal}]]></textFieldExpression>
+            </textField>
+            <textField><reportElement x="410" y="0" width="100" height="20"/><textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression></textField>
+            <textField><reportElement x="510" y="0" width="292" height="20"/><textFieldExpression><![CDATA[$F{items}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="54">
+            <textField><reportElement x="0" y="0" width="260" height="18"/><textFieldExpression><![CDATA["Total de comandas: " + $P{TOTAL_COMANDAS}]]></textFieldExpression></textField>
+            <textField><reportElement x="0" y="18" width="260" height="18"/><textFieldExpression><![CDATA["Completadas: " + $P{COMPLETADAS}]]></textFieldExpression></textField>
+            <textField><reportElement x="0" y="36" width="260" height="18"/><textFieldExpression><![CDATA["Canceladas: " + $P{CANCELADAS}]]></textFieldExpression></textField>
+        </band>
+    </summary>
+</jasperReport>

@@ -70,10 +70,10 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         String nombre = (usuarioActual != null && usuarioActual.getNombre() != null) ? usuarioActual.getNombre() : "Personal";
         lblMeseroEnTurno.setText("👤 " + rol + ": " + nombre);
 
-        boolean abreCocina = "Administrador".equalsIgnoreCase(rol)
-                || "Cocina".equalsIgnoreCase(rol)
-                || "Mesero".equalsIgnoreCase(rol);
-        btnMonitorCocina.setVisible(abreCocina);
+        boolean esAdministrador = "Administrador".equalsIgnoreCase(rol);
+        boolean abreCocina = esAdministrador || "Cocina".equalsIgnoreCase(rol) || "Mesero".equalsIgnoreCase(rol);
+        btnMonitorCocina1.setVisible(abreCocina);
+        btnReporteComandas.setVisible(esAdministrador);
 
         // 1. Configurar Modelos de las Tablas
         detalleTableModel = new DetallePedidoTableModel();
@@ -671,7 +671,8 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblMesa = new javax.swing.JLabel();
         cmbMesa = new javax.swing.JComboBox<>();
         lblCapacidadMesa = new javax.swing.JLabel();
-        btnMonitorCocina = new javax.swing.JButton();
+        btnReporteComandas = new javax.swing.JButton();
+        btnMonitorCocina1 = new javax.swing.JButton();
         pnlDetalles = new javax.swing.JPanel();
         lblProducto = new javax.swing.JLabel();
         cmbProducto = new javax.swing.JComboBox<>();
@@ -708,17 +709,17 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblSubtitulo.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lblSubtitulo.setForeground(new java.awt.Color(168, 196, 240));
         lblSubtitulo.setText("|  SISTEMA DE GESTIÓN DE COMANDAS & RESTAURANTE");
-        pnlHeader.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 14, 410, 26));
+        pnlHeader.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 14, 380, 26));
 
         lblMeseroEnTurno.setFont(new java.awt.Font("SansSerif", 1, 13)); // NOI18N
         lblMeseroEnTurno.setForeground(new java.awt.Color(255, 255, 255));
         lblMeseroEnTurno.setText("👤 Usuario: Sistema");
-        pnlHeader.add(lblMeseroEnTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 12, 290, 28));
+        pnlHeader.add(lblMeseroEnTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, 150, 28));
 
         lblTimerInfo.setFont(new java.awt.Font("SansSerif", 2, 11)); // NOI18N
         lblTimerInfo.setForeground(new java.awt.Color(208, 226, 255));
         lblTimerInfo.setText("🔔 Cocina en línea (10s) | 🟢 Activo");
-        pnlHeader.add(lblTimerInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 10, 230, 28));
+        pnlHeader.add(lblTimerInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 20, 230, 28));
 
         pnlClienteMesa.setBackground(new java.awt.Color(255, 255, 255));
         pnlClienteMesa.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "1. Información del Servicio (Cliente y Mesa)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
@@ -786,9 +787,13 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblCapacidadMesa.setText("Capacidad: -");
         pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 60, 100, 26));
 
-        btnMonitorCocina.setText("Monitor Cocina");
-        btnMonitorCocina.addActionListener(this::btnMonitorCocinaActionPerformed);
-        pnlClienteMesa.add(btnMonitorCocina, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 60, 140, 40));
+        btnReporteComandas.setText("Reporte Comandas");
+        btnReporteComandas.addActionListener(this::btnReporteComandasActionPerformed);
+        pnlClienteMesa.add(btnReporteComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 60, 160, 40));
+
+        btnMonitorCocina1.setText("Monitor Cocina");
+        btnMonitorCocina1.addActionListener(this::btnMonitorCocina1ActionPerformed);
+        pnlClienteMesa.add(btnMonitorCocina1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 60, 140, 40));
 
         pnlDetalles.setBackground(new java.awt.Color(255, 255, 255));
         pnlDetalles.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "2. Platillos de la Comanda (Pedido en Curso)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
@@ -951,7 +956,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addComponent(pnlClienteMesa, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(pnlHeader, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
@@ -1033,7 +1038,18 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         cancelarComanda();
     }//GEN-LAST:event_btnCancelarComandaActionPerformed
 
-    private void btnMonitorCocinaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMonitorCocinaActionPerformed
+    private void btnReporteComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteComandasActionPerformed
+        java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
+        com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas dialog = new com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas(padre, true);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }//GEN-LAST:event_btnReporteComandasActionPerformed
+
+    private void txtBuscarCedulaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarCedulaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBuscarCedulaActionPerformed
+
+    private void btnMonitorCocina1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMonitorCocina1ActionPerformed
         if (cocinaFrame == null || !cocinaFrame.isDisplayable()) {
             cocinaFrame = new CocinaFrame();
             cocinaFrame.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -1046,11 +1062,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         cocinaFrame.setLocationRelativeTo(this);
         cocinaFrame.toFront();
         cocinaFrame.setVisible(true);
-    }//GEN-LAST:event_btnMonitorCocinaActionPerformed
-
-    private void txtBuscarCedulaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarCedulaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtBuscarCedulaActionPerformed
+    }//GEN-LAST:event_btnMonitorCocina1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1060,11 +1072,12 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnCancelarComanda;
     private javax.swing.JButton btnConsumidorFinal;
     private javax.swing.JButton btnLimpiarCarrito;
-    private javax.swing.JButton btnMonitorCocina;
+    private javax.swing.JButton btnMonitorCocina1;
     private javax.swing.JButton btnNuevoCliente;
     private javax.swing.JButton btnQuitarPlatillo;
     private javax.swing.JButton btnRefrescar;
     private javax.swing.JButton btnRegistrarComanda;
+    private javax.swing.JButton btnReporteComandas;
     private javax.swing.JComboBox<com.mycompany.vlag.modelo.Cliente> cmbCliente;
     private javax.swing.JComboBox<com.mycompany.vlag.modelo.Mesa> cmbMesa;
     private javax.swing.JComboBox<com.mycompany.vlag.modelo.Producto> cmbProducto;
