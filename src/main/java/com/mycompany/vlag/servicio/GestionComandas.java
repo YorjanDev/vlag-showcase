@@ -103,7 +103,8 @@ public class GestionComandas {
         }
         // Regla: si ya está en preparación, solo un Administrador puede cancelarla
         if (!"Pendiente".equalsIgnoreCase(pedido.getEstado())) {
-            boolean esAdmin = usuarioEnSesion != null && "Administrador".equalsIgnoreCase(usuarioEnSesion.getRol());
+            boolean esAdmin = usuarioEnSesion != null && usuarioEnSesion.getRol() != null
+                && "Administrador".equalsIgnoreCase(usuarioEnSesion.getRol().trim());
             if (!esAdmin) {
                 throw new ReglaNegocioException("La comanda ya está en cocina (" + pedido.getEstado() + 
                         "). Solo un Administrador puede cancelarla.");

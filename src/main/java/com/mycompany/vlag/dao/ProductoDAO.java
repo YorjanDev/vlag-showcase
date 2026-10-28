@@ -21,7 +21,7 @@ public class ProductoDAO {
       public List<Producto> listarProductosDisponibles() throws SQLException {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT id_producto, id_categoria, nombre, descripcion, precio_usd, estado " +
-                     "FROM producto WHERE estado = 'Disponible' ORDER BY nombre ASC";
+                     "FROM producto WHERE estado = 'Activo' ORDER BY nombre ASC";
         try (Connection con = DatabaseManager.obtenerConexion();
              PreparedStatement stmt = con.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {

@@ -701,7 +701,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnBuscarCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnBuscarCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarCliente.setText("🔍 Buscar");
-        btnBuscarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBuscarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnBuscarCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscarClienteActionPerformed(evt);
@@ -725,7 +725,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnNuevoCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnNuevoCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevoCliente.setText("+ Nuevo");
-        btnNuevoCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnNuevoCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnNuevoCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNuevoClienteActionPerformed(evt);
@@ -737,7 +737,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnConsumidorFinal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnConsumidorFinal.setForeground(new java.awt.Color(27, 56, 134));
         btnConsumidorFinal.setText("cliente rapido ");
-        btnConsumidorFinal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnConsumidorFinal.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnConsumidorFinal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnConsumidorFinalActionPerformed(evt);
@@ -808,7 +808,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnAgregarPlatillo.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnAgregarPlatillo.setForeground(new java.awt.Color(255, 255, 255));
         btnAgregarPlatillo.setText("➕ Agregar");
-        btnAgregarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAgregarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnAgregarPlatillo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAgregarPlatilloActionPerformed(evt);
@@ -841,7 +841,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnQuitarPlatillo.setFont(new java.awt.Font("SansSerif", 1, 11)); // NOI18N
         btnQuitarPlatillo.setForeground(new java.awt.Color(198, 40, 40));
         btnQuitarPlatillo.setText("✕ Quitar Item");
-        btnQuitarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnQuitarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnQuitarPlatillo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnQuitarPlatilloActionPerformed(evt);
@@ -853,7 +853,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnLimpiarCarrito.setFont(new java.awt.Font("SansSerif", 0, 11)); // NOI18N
         btnLimpiarCarrito.setForeground(new java.awt.Color(102, 102, 102));
         btnLimpiarCarrito.setText("🧹 Vaciar Todo");
-        btnLimpiarCarrito.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLimpiarCarrito.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnLimpiarCarrito.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarCarritoActionPerformed(evt);
@@ -880,7 +880,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnRegistrarComanda.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         btnRegistrarComanda.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrarComanda.setText("✔ REGISTRAR COMANDA (ENVIAR A COCINA)");
-        btnRegistrarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRegistrarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRegistrarComanda.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarComandaActionPerformed(evt);
@@ -898,7 +898,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnRefrescar.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnRefrescar.setForeground(new java.awt.Color(27, 56, 134));
         btnRefrescar.setText("🔄 Refrescar");
-        btnRefrescar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRefrescar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRefrescar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRefrescarActionPerformed(evt);
@@ -910,7 +910,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnAvanzarEstado.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnAvanzarEstado.setForeground(new java.awt.Color(255, 255, 255));
         btnAvanzarEstado.setText("⏩ siguiente fase");
-        btnAvanzarEstado.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAvanzarEstado.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnAvanzarEstado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAvanzarEstadoActionPerformed(evt);
@@ -922,7 +922,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnCancelarComanda.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnCancelarComanda.setForeground(new java.awt.Color(255, 255, 255));
         btnCancelarComanda.setText("🚫 Cancelar Comanda");
-        btnCancelarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnCancelarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnCancelarComanda.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarComandaActionPerformed(evt);

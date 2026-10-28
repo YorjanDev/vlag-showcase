@@ -80,11 +80,11 @@ public class DashboardFrame extends javax.swing.JFrame {
         BarraModulos.setLayout(BarraModulosLayout);
         BarraModulosLayout.setHorizontalGroup(
             BarraModulosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 196, Short.MAX_VALUE)
+            .addGap(0, 1192, Short.MAX_VALUE)
         );
         BarraModulosLayout.setVerticalGroup(
             BarraModulosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 626, Short.MAX_VALUE)
+            .addGap(0, 834, Short.MAX_VALUE)
         );
 
         FondoDashboard.add(BarraModulos, java.awt.BorderLayout.WEST);
