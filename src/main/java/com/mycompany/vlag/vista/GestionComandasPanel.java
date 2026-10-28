@@ -4,6 +4,8 @@
  */
 package com.mycompany.vlag.vista;
 
+import java.awt.Dimension;
+
 import com.mycompany.vlag.modelo.Cliente;
 import com.mycompany.vlag.modelo.DetallePedido;
 import com.mycompany.vlag.modelo.Mesa;
@@ -45,9 +47,10 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     public GestionComandasPanel(Usuario usuario) {
         this.usuarioActual = (usuario != null)
                 ? usuario
-                : new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "admin", "Administrador", "Activo");
+                : new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "Local Vegalia", "admin", "Administrador", "Activo");
         this.gestionComandas = new GestionComandas();
         initComponents();
+        dimensionarPanelAdaptable();
         inicializarLogica();
     }
 
@@ -612,6 +615,25 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }
 
 
+
+    /**
+     * Ajusta el panel al área visible sin regenerar el .form de NetBeans.
+     * Solo se configuran medidas preferidas/mínimas.
+     */
+    private void dimensionarPanelAdaptable() {
+        Dimension areaPadre = (getParent() != null && getParent().getWidth() > 0)
+                ? getParent().getSize()
+                : Toolkit.getDefaultToolkit().getScreenSize();
+        int anchoSeguro = Math.max(960, Math.min(1120, areaPadre.width - 40));
+        int altoSeguro = Math.max(600, Math.min(665, areaPadre.height - 80));
+        setPreferredSize(new Dimension(anchoSeguro, altoSeguro));
+        setMinimumSize(new Dimension(900, 560));
+        tblDetalles.setPreferredSize(new Dimension(Math.max(460, anchoSeguro / 2 - 50), Math.max(220, altoSeguro / 2 - 140)));
+        tblComandas.setPreferredSize(new Dimension(Math.max(420, anchoSeguro / 2 - 60), Math.max(280, altoSeguro / 2 - 80)));
+        revalidate();
+        repaint();
+    }
+
     // Método pensado para el Dashboard al mostrar la tarjeta
     public void recargarComandas() {
         cargarClientes();
@@ -696,7 +718,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblTimerInfo.setFont(new java.awt.Font("SansSerif", 2, 11)); // NOI18N
         lblTimerInfo.setForeground(new java.awt.Color(208, 226, 255));
         lblTimerInfo.setText("🔔 Cocina en línea (10s) | 🟢 Activo");
-        pnlHeader.add(lblTimerInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 12, 230, 28));
+        pnlHeader.add(lblTimerInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 10, 230, 28));
 
         pnlClienteMesa.setBackground(new java.awt.Color(255, 255, 255));
         pnlClienteMesa.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "1. Información del Servicio (Cliente y Mesa)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
@@ -704,10 +726,11 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
         lblCedula.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lblCedula.setText("Cédula / C.I.:");
-        pnlClienteMesa.add(lblCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 85, 26));
+        pnlClienteMesa.add(lblCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 100, 30));
 
         txtBuscarCedula.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        pnlClienteMesa.add(txtBuscarCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(105, 24, 115, 26));
+        txtBuscarCedula.addActionListener(this::txtBuscarCedulaActionPerformed);
+        pnlClienteMesa.add(txtBuscarCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, 115, 26));
 
         btnBuscarCliente.setBackground(new java.awt.Color(27, 56, 134));
         btnBuscarCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
@@ -715,15 +738,15 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnBuscarCliente.setText("🔍 Buscar");
         btnBuscarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnBuscarCliente.addActionListener(this::btnBuscarClienteActionPerformed);
-        pnlClienteMesa.add(btnBuscarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(225, 24, 88, 26));
+        pnlClienteMesa.add(btnBuscarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 20, 110, 26));
 
         lblCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lblCliente.setText("Cliente:");
-        pnlClienteMesa.add(lblCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(325, 24, 50, 26));
+        pnlClienteMesa.add(lblCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 20, 70, 26));
 
         cmbCliente.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         cmbCliente.addActionListener(this::cmbClienteActionPerformed);
-        pnlClienteMesa.add(cmbCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 24, 315, 26));
+        pnlClienteMesa.add(cmbCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 20, 250, 26));
 
         btnNuevoCliente.setBackground(new java.awt.Color(44, 108, 217));
         btnNuevoCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
@@ -731,7 +754,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnNuevoCliente.setText("+ Nuevo");
         btnNuevoCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnNuevoCliente.addActionListener(this::btnNuevoClienteActionPerformed);
-        pnlClienteMesa.add(btnNuevoCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(705, 24, 85, 26));
+        pnlClienteMesa.add(btnNuevoCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 20, 100, 26));
 
         btnConsumidorFinal.setBackground(new java.awt.Color(230, 238, 248));
         btnConsumidorFinal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
@@ -739,7 +762,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnConsumidorFinal.setText("cliente rapido ");
         btnConsumidorFinal.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnConsumidorFinal.addActionListener(this::btnConsumidorFinalActionPerformed);
-        pnlClienteMesa.add(btnConsumidorFinal, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 24, 145, 26));
+        pnlClienteMesa.add(btnConsumidorFinal, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 20, 140, 26));
 
         lblTipoPedido.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lblTipoPedido.setText("Modalidad:");
@@ -752,20 +775,20 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
         lblMesa.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         lblMesa.setText("Mesa en Salón:");
-        pnlClienteMesa.add(lblMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(235, 62, 105, 26));
+        pnlClienteMesa.add(lblMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 60, 120, 26));
 
         cmbMesa.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         cmbMesa.addActionListener(this::cmbMesaActionPerformed);
-        pnlClienteMesa.add(cmbMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(345, 62, 230, 26));
+        pnlClienteMesa.add(cmbMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 60, 180, 26));
 
         lblCapacidadMesa.setFont(new java.awt.Font("SansSerif", 2, 12)); // NOI18N
         lblCapacidadMesa.setForeground(new java.awt.Color(102, 102, 102));
         lblCapacidadMesa.setText("Capacidad: -");
-        pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(585, 62, 220, 26));
+        pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 60, 100, 26));
 
         btnMonitorCocina.setText("Monitor Cocina");
         btnMonitorCocina.addActionListener(this::btnMonitorCocinaActionPerformed);
-        pnlClienteMesa.add(btnMonitorCocina, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 60, 140, 40));
+        pnlClienteMesa.add(btnMonitorCocina, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 60, 140, 40));
 
         pnlDetalles.setBackground(new java.awt.Color(255, 255, 255));
         pnlDetalles.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "2. Platillos de la Comanda (Pedido en Curso)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
@@ -888,7 +911,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnCancelarComanda.setText("🚫 Cancelar Comanda");
         btnCancelarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnCancelarComanda.addActionListener(this::btnCancelarComandaActionPerformed);
-        pnlHistorial.add(btnCancelarComanda, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 24, 200, 30));
+        pnlHistorial.add(btnCancelarComanda, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 24, 180, 30));
 
         tblComandas.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         tblComandas.setModel(new javax.swing.table.DefaultTableModel(
@@ -909,7 +932,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         });
         jScrollPaneComandas.setViewportView(tblComandas);
 
-        pnlHistorial.add(jScrollPaneComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 65, 505, 335));
+        pnlHistorial.add(jScrollPaneComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 500, 335));
 
         lblLeyenda.setFont(new java.awt.Font("SansSerif", 2, 11)); // NOI18N
         lblLeyenda.setForeground(new java.awt.Color(102, 102, 102));
@@ -925,33 +948,24 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1120, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(20, 20, 20)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 1100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(pnlClienteMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 1100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(10, 10, 10)
-                            .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 540, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(pnlClienteMesa, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlHeader, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 665, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(10, 10, 10)
-                    .addComponent(pnlClienteMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(8, 8, 8)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlClienteMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -1033,6 +1047,10 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         cocinaFrame.toFront();
         cocinaFrame.setVisible(true);
     }//GEN-LAST:event_btnMonitorCocinaActionPerformed
+
+    private void txtBuscarCedulaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarCedulaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBuscarCedulaActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

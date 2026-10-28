@@ -41,7 +41,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     public GestionComandasFrame() {
         this.gestionComandas = new GestionComandas();
         // Usuario genérico de respaldo si se abre sin pasar por Login
-        this.usuarioActual = new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "admin", "Administrador", "activo");
+        this.usuarioActual = new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "Local Vegalia", "admin", "Administrador", "Activo");
         initComponents();
         inicializarLogica();
     }
@@ -52,7 +52,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
      */
     public GestionComandasFrame(Usuario usuario) {
         this.gestionComandas = new GestionComandas();
-        this.usuarioActual = (usuario != null) ? usuario : new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "admin", "Administrador", "activo");
+        this.usuarioActual = (usuario != null) ? usuario : new Usuario(1, "Administrador Sistema", "V-00000000", "04140000000", "Local Vegalia", "admin", "Administrador", "Activo");
         initComponents();
         inicializarLogica();
     }
