@@ -22,20 +22,8 @@ SET time_zone = "+00:00";
 --
 
 -- --------------------------------------------------------
-CREATE DATABASE IF NOT EXISTS restaurantecomandas DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE restaurantecomandas;
 
--- Eliminar tablas si ya existen para evitar errores de llave duplicada
-DROP TABLE IF EXISTS factura;
-DROP TABLE IF EXISTS detalle_pedido;
-DROP TABLE IF EXISTS pedido;
-DROP TABLE IF EXISTS producto;
-DROP TABLE IF EXISTS mesa;
-DROP TABLE IF EXISTS gestion_cliente;
-DROP TABLE IF EXISTS empleado;
-DROP TABLE IF EXISTS tasa_cambio;
-DROP TABLE IF EXISTS categoria;
---
+
 -- Estructura de tabla para la tabla `categoria`
 --
 
@@ -44,6 +32,16 @@ CREATE TABLE `categoria` (
   `nombre` varchar(100) NOT NULL,
   `descripcion` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `categoria`
+--
+
+INSERT INTO `categoria` (`id_categoria`, `nombre`, `descripcion`) VALUES
+(1, 'Platillos Principales', NULL),
+(2, 'Entradas', NULL),
+(3, 'Bebidas', NULL),
+(4, 'Postres', NULL);
 
 -- --------------------------------------------------------
 
@@ -178,6 +176,14 @@ CREATE TABLE `producto` (
   `imagen` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `producto`
+--
+
+INSERT INTO `producto` (`id_producto`, `id_categoria`, `nombre`, `descripcion`, `precio_usd`, `estado`, `imagen`) VALUES
+(5, 1, 'Pizza', 'Pizza familiar + 1 ingrediente', 15.00, 'Activo', 'imagenesproductos\\1793148126901_PizzaIcon.jpg'),
+(6, 1, 'Hamburguesa Mini', 'Hamburguesa mini con carne y papas fritas', 4.50, 'Activo', 'imagenesproductos\\1793148632914_smash-burger-1024x683.jpg');
+
 -- --------------------------------------------------------
 
 --
@@ -274,7 +280,7 @@ ALTER TABLE `tasa_cambio`
 -- AUTO_INCREMENT de la tabla `categoria`
 --
 ALTER TABLE `categoria`
-  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_pedido`
@@ -316,7 +322,8 @@ ALTER TABLE `pedido`
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `tasa_cambio`
