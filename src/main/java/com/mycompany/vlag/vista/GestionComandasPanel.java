@@ -26,6 +26,8 @@ import javax.swing.JOptionPane;
 import javax.swing.Timer;
 import java.awt.event.HierarchyEvent;
 import java.awt.event.HierarchyListener;
+import java.awt.Color;
+import javax.swing.JScrollPane;
 
 /**
  *
@@ -52,6 +54,10 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         initComponents();
         dimensionarPanelAdaptable();
         inicializarLogica();
+        jScrollPaneDetalles.getViewport().setBackground(java.awt.Color.WHITE);
+        tblDetalles.setFillsViewportHeight(true);
+        jScrollPaneComandas.getViewport().setBackground(java.awt.Color.WHITE);
+        tblComandas.setFillsViewportHeight(true);
     }
 
     public GestionComandasPanel() {
@@ -72,7 +78,6 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
         boolean esAdministrador = "Administrador".equalsIgnoreCase(rol);
         boolean abreCocina = esAdministrador || "Cocina".equalsIgnoreCase(rol) || "Mesero".equalsIgnoreCase(rol);
-        btnMonitorCocina1.setVisible(abreCocina);
         btnReporteComandas.setVisible(esAdministrador);
 
         // 1. Configurar Modelos de las Tablas
@@ -652,12 +657,13 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlHeader = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
         lblMeseroEnTurno = new javax.swing.JLabel();
-        lblTimerInfo = new javax.swing.JLabel();
+        btnReporteComandas = new javax.swing.JButton();
         pnlClienteMesa = new javax.swing.JPanel();
         lblCedula = new javax.swing.JLabel();
         txtBuscarCedula = new javax.swing.JTextField();
@@ -671,8 +677,6 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblMesa = new javax.swing.JLabel();
         cmbMesa = new javax.swing.JComboBox<>();
         lblCapacidadMesa = new javax.swing.JLabel();
-        btnReporteComandas = new javax.swing.JButton();
-        btnMonitorCocina1 = new javax.swing.JButton();
         pnlDetalles = new javax.swing.JPanel();
         lblProducto = new javax.swing.JLabel();
         cmbProducto = new javax.swing.JComboBox<>();
@@ -690,147 +694,241 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblTotalMonto = new javax.swing.JLabel();
         btnRegistrarComanda = new javax.swing.JButton();
         pnlHistorial = new javax.swing.JPanel();
-        btnRefrescar = new javax.swing.JButton();
         btnAvanzarEstado = new javax.swing.JButton();
-        btnCancelarComanda = new javax.swing.JButton();
         jScrollPaneComandas = new javax.swing.JScrollPane();
         tblComandas = new javax.swing.JTable();
         lblLeyenda = new javax.swing.JLabel();
         lblNotificacion = new javax.swing.JLabel();
+        btnRefrescar = new javax.swing.JButton();
+        btnCancelarComanda = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(255, 255, 255));
+        setLayout(new java.awt.GridBagLayout());
 
         pnlHeader.setBackground(new java.awt.Color(27, 56, 134));
-        pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitulo.setFont(new java.awt.Font("SansSerif", 1, 22)); // NOI18N
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitulo.setText("VEGALIA");
-        pnlHeader.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 10, 110, 32));
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitulo.setText("VLAG");
 
-        lblSubtitulo.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblSubtitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         lblSubtitulo.setForeground(new java.awt.Color(168, 196, 240));
-        lblSubtitulo.setText("|  SISTEMA DE GESTIÓN DE COMANDAS & RESTAURANTE");
-        pnlHeader.add(lblSubtitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 14, 380, 26));
+        lblSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSubtitulo.setText("Gestión de Comandas");
 
         lblMeseroEnTurno.setFont(new java.awt.Font("SansSerif", 1, 13)); // NOI18N
         lblMeseroEnTurno.setForeground(new java.awt.Color(255, 255, 255));
         lblMeseroEnTurno.setText("👤 Usuario: Sistema");
-        pnlHeader.add(lblMeseroEnTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, 150, 28));
 
-        lblTimerInfo.setFont(new java.awt.Font("SansSerif", 2, 11)); // NOI18N
-        lblTimerInfo.setForeground(new java.awt.Color(208, 226, 255));
-        lblTimerInfo.setText("🔔 Cocina en línea (10s) | 🟢 Activo");
-        pnlHeader.add(lblTimerInfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 20, 230, 28));
+        btnReporteComandas.setBackground(new java.awt.Color(230, 238, 248));
+        btnReporteComandas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnReporteComandas.setForeground(new java.awt.Color(27, 56, 134));
+        btnReporteComandas.setText("Reporte Comandas");
+        btnReporteComandas.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnReporteComandas.addActionListener(this::btnReporteComandasActionPerformed);
+
+        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
+        pnlHeader.setLayout(pnlHeaderLayout);
+        pnlHeaderLayout.setHorizontalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGap(56, 56, 56)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblMeseroEnTurno, javax.swing.GroupLayout.DEFAULT_SIZE, 723, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnReporteComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(107, 107, 107))
+        );
+        pnlHeaderLayout.setVerticalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGap(11, 11, 11)
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSubtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblMeseroEnTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 6, Short.MAX_VALUE))
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnReporteComandas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 412;
+        gridBagConstraints.ipady = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 0, 0);
+        add(pnlHeader, gridBagConstraints);
 
         pnlClienteMesa.setBackground(new java.awt.Color(255, 255, 255));
-        pnlClienteMesa.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "1. Información del Servicio (Cliente y Mesa)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
-        pnlClienteMesa.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlClienteMesa.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(205, 224, 242), 3), "Información del Cliente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(27, 56, 134))); // NOI18N
 
-        lblCedula.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblCedula.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCedula.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblCedula.setText("Cédula / C.I.:");
-        pnlClienteMesa.add(lblCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 100, 30));
 
         txtBuscarCedula.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         txtBuscarCedula.addActionListener(this::txtBuscarCedulaActionPerformed);
-        pnlClienteMesa.add(txtBuscarCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, 115, 26));
 
         btnBuscarCliente.setBackground(new java.awt.Color(27, 56, 134));
-        btnBuscarCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnBuscarCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarCliente.setText("🔍 Buscar");
         btnBuscarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnBuscarCliente.addActionListener(this::btnBuscarClienteActionPerformed);
-        pnlClienteMesa.add(btnBuscarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 20, 110, 26));
 
-        lblCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblCliente.setText("Cliente:");
-        pnlClienteMesa.add(lblCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 20, 70, 26));
 
         cmbCliente.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         cmbCliente.addActionListener(this::cmbClienteActionPerformed);
-        pnlClienteMesa.add(cmbCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 20, 250, 26));
 
         btnNuevoCliente.setBackground(new java.awt.Color(44, 108, 217));
-        btnNuevoCliente.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnNuevoCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnNuevoCliente.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevoCliente.setText("+ Nuevo");
+        btnNuevoCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/AddIcon.png"))); // NOI18N
+        btnNuevoCliente.setText("Nuevo");
         btnNuevoCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnNuevoCliente.addActionListener(this::btnNuevoClienteActionPerformed);
-        pnlClienteMesa.add(btnNuevoCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 20, 100, 26));
 
         btnConsumidorFinal.setBackground(new java.awt.Color(230, 238, 248));
-        btnConsumidorFinal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnConsumidorFinal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnConsumidorFinal.setForeground(new java.awt.Color(27, 56, 134));
-        btnConsumidorFinal.setText("cliente rapido ");
+        btnConsumidorFinal.setText("Cliente Rápido");
         btnConsumidorFinal.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnConsumidorFinal.addActionListener(this::btnConsumidorFinalActionPerformed);
-        pnlClienteMesa.add(btnConsumidorFinal, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 20, 140, 26));
 
-        lblTipoPedido.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblTipoPedido.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTipoPedido.setText("Modalidad:");
-        pnlClienteMesa.add(lblTipoPedido, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 62, 85, 26));
 
-        cmbTipoPedido.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         cmbTipoPedido.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mesa", "Para Llevar", "Delivery" }));
         cmbTipoPedido.addActionListener(this::cmbTipoPedidoActionPerformed);
-        pnlClienteMesa.add(cmbTipoPedido, new org.netbeans.lib.awtextra.AbsoluteConstraints(105, 62, 115, 26));
 
-        lblMesa.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblMesa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblMesa.setText("Mesa en Salón:");
-        pnlClienteMesa.add(lblMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 60, 120, 26));
 
-        cmbMesa.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         cmbMesa.addActionListener(this::cmbMesaActionPerformed);
-        pnlClienteMesa.add(cmbMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 60, 180, 26));
 
-        lblCapacidadMesa.setFont(new java.awt.Font("SansSerif", 2, 12)); // NOI18N
+        lblCapacidadMesa.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblCapacidadMesa.setForeground(new java.awt.Color(102, 102, 102));
         lblCapacidadMesa.setText("Capacidad: -");
-        pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 60, 100, 26));
 
-        btnReporteComandas.setText("Reporte Comandas");
-        btnReporteComandas.addActionListener(this::btnReporteComandasActionPerformed);
-        pnlClienteMesa.add(btnReporteComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 60, 160, 40));
+        javax.swing.GroupLayout pnlClienteMesaLayout = new javax.swing.GroupLayout(pnlClienteMesa);
+        pnlClienteMesa.setLayout(pnlClienteMesaLayout);
+        pnlClienteMesaLayout.setHorizontalGroup(
+            pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                        .addComponent(lblTipoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(24, 24, 24)
+                        .addComponent(cmbTipoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                        .addComponent(lblCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtBuscarCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBuscarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addComponent(lblCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(btnConsumidorFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(543, Short.MAX_VALUE))
+        );
+        pnlClienteMesaLayout.setVerticalGroup(
+            pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                        .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlClienteMesaLayout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(txtBuscarCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(btnBuscarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnConsumidorFinal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(8, 8, 8))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClienteMesaLayout.createSequentialGroup()
+                        .addComponent(lblCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbTipoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTipoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
-        btnMonitorCocina1.setText("Monitor Cocina");
-        btnMonitorCocina1.addActionListener(this::btnMonitorCocina1ActionPerformed);
-        pnlClienteMesa.add(btnMonitorCocina1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 60, 140, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 110;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 0, 0);
+        add(pnlClienteMesa, gridBagConstraints);
 
         pnlDetalles.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDetalles.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "2. Platillos de la Comanda (Pedido en Curso)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
-        pnlDetalles.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlDetalles.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(205, 224, 242), 3, true), "Datos de la Comanda - Pedido en Curso", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(27, 56, 134))); // NOI18N
 
-        lblProducto.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblProducto.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblProducto.setText("Platillo / Bebida:");
-        pnlDetalles.add(lblProducto, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 24, 100, 26));
 
-        cmbProducto.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        pnlDetalles.add(cmbProducto, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 24, 295, 26));
-
-        lblCantidad.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblCantidad.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblCantidad.setText("Cant:");
-        pnlDetalles.add(lblCantidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 24, 35, 26));
 
         spnCantidad.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         spnCantidad.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
-        pnlDetalles.add(spnCantidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(465, 24, 70, 26));
 
-        lblNotas.setFont(new java.awt.Font("SansSerif", 0, 11)); // NOI18N
         lblNotas.setForeground(new java.awt.Color(102, 102, 102));
         lblNotas.setText("Instrucciones de la comanda  (Ej: sin/cebolla, sin/salsa):");
-        pnlDetalles.add(lblNotas, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 55, 350, 20));
 
         txtNotas.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
-        pnlDetalles.add(txtNotas, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 78, 380, 26));
 
         btnAgregarPlatillo.setBackground(new java.awt.Color(44, 108, 217));
-        btnAgregarPlatillo.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnAgregarPlatillo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAgregarPlatillo.setForeground(new java.awt.Color(255, 255, 255));
-        btnAgregarPlatillo.setText("➕ Agregar");
+        btnAgregarPlatillo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/AddIcon.png"))); // NOI18N
+        btnAgregarPlatillo.setText(" Agregar");
         btnAgregarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnAgregarPlatillo.setMaximumSize(new java.awt.Dimension(131, 27));
+        btnAgregarPlatillo.setMinimumSize(new java.awt.Dimension(131, 27));
+        btnAgregarPlatillo.setPreferredSize(new java.awt.Dimension(131, 27));
         btnAgregarPlatillo.addActionListener(this::btnAgregarPlatilloActionPerformed);
-        pnlDetalles.add(btnAgregarPlatillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(405, 78, 130, 26));
 
-        tblDetalles.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jScrollPaneDetalles.setBackground(new java.awt.Color(255, 255, 255));
+
         tblDetalles.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -847,78 +945,140 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        tblDetalles.setSelectionBackground(new java.awt.Color(255, 255, 255));
         jScrollPaneDetalles.setViewportView(tblDetalles);
 
-        pnlDetalles.add(jScrollPaneDetalles, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 112, 520, 248));
-
         btnQuitarPlatillo.setBackground(new java.awt.Color(255, 240, 240));
-        btnQuitarPlatillo.setFont(new java.awt.Font("SansSerif", 1, 11)); // NOI18N
+        btnQuitarPlatillo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnQuitarPlatillo.setForeground(new java.awt.Color(198, 40, 40));
-        btnQuitarPlatillo.setText("✕ Quitar Item");
+        btnQuitarPlatillo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_anular.png"))); // NOI18N
+        btnQuitarPlatillo.setText("Quitar Item");
         btnQuitarPlatillo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnQuitarPlatillo.addActionListener(this::btnQuitarPlatilloActionPerformed);
-        pnlDetalles.add(btnQuitarPlatillo, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 370, 115, 30));
 
         btnLimpiarCarrito.setBackground(new java.awt.Color(245, 247, 250));
-        btnLimpiarCarrito.setFont(new java.awt.Font("SansSerif", 0, 11)); // NOI18N
+        btnLimpiarCarrito.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnLimpiarCarrito.setForeground(new java.awt.Color(102, 102, 102));
-        btnLimpiarCarrito.setText("🧹 Vaciar Todo");
+        btnLimpiarCarrito.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarIcon.png"))); // NOI18N
+        btnLimpiarCarrito.setText("Vaciar Todo");
         btnLimpiarCarrito.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnLimpiarCarrito.addActionListener(this::btnLimpiarCarritoActionPerformed);
-        pnlDetalles.add(btnLimpiarCarrito, new org.netbeans.lib.awtextra.AbsoluteConstraints(135, 370, 115, 30));
 
-        lblCantItems.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        lblCantItems.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblCantItems.setForeground(new java.awt.Color(27, 56, 134));
         lblCantItems.setText("Items: 0");
-        pnlDetalles.add(lblCantItems, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 370, 80, 30));
 
-        lblTotalTexto.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        lblTotalTexto.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         lblTotalTexto.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblTotalTexto.setText("TOTAL:");
-        pnlDetalles.add(lblTotalTexto, new org.netbeans.lib.awtextra.AbsoluteConstraints(345, 370, 60, 30));
 
-        lblTotalMonto.setFont(new java.awt.Font("SansSerif", 1, 22)); // NOI18N
+        lblTotalMonto.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblTotalMonto.setForeground(new java.awt.Color(27, 56, 134));
         lblTotalMonto.setText("$ 0.00");
-        pnlDetalles.add(lblTotalMonto, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 370, 125, 30));
 
         btnRegistrarComanda.setBackground(new java.awt.Color(27, 56, 134));
-        btnRegistrarComanda.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnRegistrarComanda.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         btnRegistrarComanda.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrarComanda.setText("✔ REGISTRAR COMANDA (ENVIAR A COCINA)");
+        btnRegistrarComanda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/RegistroIcon.png"))); // NOI18N
+        btnRegistrarComanda.setText("     REGISTRAR COMANDA (ENVIAR A COCINA)");
         btnRegistrarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnRegistrarComanda.addActionListener(this::btnRegistrarComandaActionPerformed);
-        pnlDetalles.add(btnRegistrarComanda, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 420, 520, 46));
+
+        javax.swing.GroupLayout pnlDetallesLayout = new javax.swing.GroupLayout(pnlDetalles);
+        pnlDetalles.setLayout(pnlDetallesLayout);
+        pnlDetallesLayout.setHorizontalGroup(
+            pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPaneDetalles)
+                    .addGroup(pnlDetallesLayout.createSequentialGroup()
+                        .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                                .addComponent(lblProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(39, 39, 39)
+                                .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                                .addComponent(btnQuitarPlatillo, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnLimpiarCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                                .addComponent(txtNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnAgregarPlatillo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                                .addComponent(lblCantItems, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(393, 393, 393)
+                                .addComponent(lblTotalTexto, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(lblTotalMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 68, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDetallesLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnRegistrarComanda, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(117, 117, 117))
+        );
+        pnlDetallesLayout.setVerticalGroup(
+            pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDetallesLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAgregarPlatillo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
+                .addComponent(jScrollPaneDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblTotalTexto, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblTotalMonto, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblCantItems, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnQuitarPlatillo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLimpiarCarrito, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(45, 45, 45)
+                .addComponent(btnRegistrarComanda, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40))
+        );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 0.55;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 0, 0);
+        add(pnlDetalles, gridBagConstraints);
 
         pnlHistorial.setBackground(new java.awt.Color(255, 255, 255));
-        pnlHistorial.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "3. Monitor de Comandas Activas en Salón y Cocina", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("SansSerif", 1, 12), new java.awt.Color(27, 56, 134))); // NOI18N
-        pnlHistorial.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        btnRefrescar.setBackground(new java.awt.Color(240, 244, 250));
-        btnRefrescar.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
-        btnRefrescar.setForeground(new java.awt.Color(27, 56, 134));
-        btnRefrescar.setText("🔄 Refrescar");
-        btnRefrescar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnRefrescar.addActionListener(this::btnRefrescarActionPerformed);
-        pnlHistorial.add(btnRefrescar, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 24, 115, 30));
+        pnlHistorial.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(205, 224, 242), 3, true), "Monitor de Comandas Activas en Salón y Cocina", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(27, 56, 134))); // NOI18N
 
         btnAvanzarEstado.setBackground(new java.awt.Color(44, 108, 217));
-        btnAvanzarEstado.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnAvanzarEstado.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAvanzarEstado.setForeground(new java.awt.Color(255, 255, 255));
-        btnAvanzarEstado.setText("⏩ siguiente fase");
+        btnAvanzarEstado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/NextIcon.png"))); // NOI18N
+        btnAvanzarEstado.setText("Siguiente Fase");
         btnAvanzarEstado.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnAvanzarEstado.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnAvanzarEstado.setMargin(null);
         btnAvanzarEstado.addActionListener(this::btnAvanzarEstadoActionPerformed);
-        pnlHistorial.add(btnAvanzarEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 24, 170, 30));
 
-        btnCancelarComanda.setBackground(new java.awt.Color(211, 47, 47));
-        btnCancelarComanda.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
-        btnCancelarComanda.setForeground(new java.awt.Color(255, 255, 255));
-        btnCancelarComanda.setText("🚫 Cancelar Comanda");
-        btnCancelarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnCancelarComanda.addActionListener(this::btnCancelarComandaActionPerformed);
-        pnlHistorial.add(btnCancelarComanda, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 24, 180, 30));
-
-        tblComandas.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         tblComandas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -937,41 +1097,88 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         });
         jScrollPaneComandas.setViewportView(tblComandas);
 
-        pnlHistorial.add(jScrollPaneComandas, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 500, 335));
-
-        lblLeyenda.setFont(new java.awt.Font("SansSerif", 2, 11)); // NOI18N
+        lblLeyenda.setFont(new java.awt.Font("Segoe UI", 2, 13)); // NOI18N
         lblLeyenda.setForeground(new java.awt.Color(102, 102, 102));
         lblLeyenda.setText("Ciclo: 🟡 Pendiente ➔ 🔵 En Cocina ➔ 🟢 ¡Listo! ➔ ⚪ Entregado");
-        pnlHistorial.add(lblLeyenda, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 410, 505, 20));
 
-        lblNotificacion.setFont(new java.awt.Font("SansSerif", 0, 11)); // NOI18N
+        lblNotificacion.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblNotificacion.setForeground(new java.awt.Color(27, 56, 134));
-        lblNotificacion.setText("💡 Haz clic en una comanda para ver detalles o doble clic para ver el ticket completo.");
-        pnlHistorial.add(lblNotificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 435, 505, 24));
+        lblNotificacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/HintIcon.png"))); // NOI18N
+        lblNotificacion.setText("Haz clic en una comanda para ver detalles o doble clic para ver el ticket completo.");
+        lblNotificacion.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addComponent(pnlClienteMesa, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(pnlHeader, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        btnRefrescar.setBackground(new java.awt.Color(240, 244, 250));
+        btnRefrescar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnRefrescar.setForeground(new java.awt.Color(27, 56, 134));
+        btnRefrescar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
+        btnRefrescar.setText("Refrescar");
+        btnRefrescar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnRefrescar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        btnRefrescar.setMaximumSize(new java.awt.Dimension(91, 23));
+        btnRefrescar.setMinimumSize(new java.awt.Dimension(91, 23));
+        btnRefrescar.setPreferredSize(new java.awt.Dimension(91, 23));
+        btnRefrescar.addActionListener(this::btnRefrescarActionPerformed);
+
+        btnCancelarComanda.setBackground(new java.awt.Color(211, 47, 47));
+        btnCancelarComanda.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCancelarComanda.setForeground(new java.awt.Color(255, 255, 255));
+        btnCancelarComanda.setText("Cancelar Comanda");
+        btnCancelarComanda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCancelarComanda.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCancelarComanda.setMargin(null);
+        btnCancelarComanda.addActionListener(this::btnCancelarComandaActionPerformed);
+
+        javax.swing.GroupLayout pnlHistorialLayout = new javax.swing.GroupLayout(pnlHistorial);
+        pnlHistorial.setLayout(pnlHistorialLayout);
+        pnlHistorialLayout.setHorizontalGroup(
+            pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(btnRefrescar, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 233, Short.MAX_VALUE)
+                .addComponent(btnAvanzarEstado)
+                .addGap(32, 32, 32)
+                .addComponent(btnCancelarComanda, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(55, 55, 55))
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPaneComandas)
+                .addContainerGap())
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblNotificacion, javax.swing.GroupLayout.PREFERRED_SIZE, 505, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLeyenda, javax.swing.GroupLayout.PREFERRED_SIZE, 505, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlClienteMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(pnlDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 490, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        pnlHistorialLayout.setVerticalGroup(
+            pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHistorialLayout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addGroup(pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRefrescar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAvanzarEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelarComanda, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addComponent(jScrollPaneComandas, javax.swing.GroupLayout.PREFERRED_SIZE, 406, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblLeyenda, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(lblNotificacion, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 172;
+        gridBagConstraints.ipady = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 0.45;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        add(pnlHistorial, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBuscarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClienteActionPerformed
@@ -1049,21 +1256,6 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBuscarCedulaActionPerformed
 
-    private void btnMonitorCocina1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMonitorCocina1ActionPerformed
-        if (cocinaFrame == null || !cocinaFrame.isDisplayable()) {
-            cocinaFrame = new CocinaFrame();
-            cocinaFrame.addWindowListener(new java.awt.event.WindowAdapter() {
-                @Override
-                public void windowClosed(java.awt.event.WindowEvent e) {
-                    cocinaFrame = null;
-                }
-            });
-        }
-        cocinaFrame.setLocationRelativeTo(this);
-        cocinaFrame.toFront();
-        cocinaFrame.setVisible(true);
-    }//GEN-LAST:event_btnMonitorCocina1ActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregarPlatillo;
@@ -1072,7 +1264,6 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnCancelarComanda;
     private javax.swing.JButton btnConsumidorFinal;
     private javax.swing.JButton btnLimpiarCarrito;
-    private javax.swing.JButton btnMonitorCocina1;
     private javax.swing.JButton btnNuevoCliente;
     private javax.swing.JButton btnQuitarPlatillo;
     private javax.swing.JButton btnRefrescar;
@@ -1096,7 +1287,6 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblNotificacion;
     private javax.swing.JLabel lblProducto;
     private javax.swing.JLabel lblSubtitulo;
-    private javax.swing.JLabel lblTimerInfo;
     private javax.swing.JLabel lblTipoPedido;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblTotalMonto;

@@ -754,6 +754,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         );
 
         PanelVista.add(PanelCardInicio, "card2");
+        PanelCardInicio.getAccessibleContext().setAccessibleName("");
 
         FondoDashboard.add(PanelVista, java.awt.BorderLayout.CENTER);
 
