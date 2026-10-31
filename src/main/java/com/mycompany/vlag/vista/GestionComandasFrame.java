@@ -236,7 +236,11 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     private void actualizarCapacidadMesa() {
         Mesa m = (Mesa) cmbMesa.getSelectedItem();
         if (m != null && "Mesa".equalsIgnoreCase((String) cmbTipoPedido.getSelectedItem())) {
-            lblCapacidadMesa.setText("Capacidad: " + m.getCapacidad() + " personas (Libre)");
+            if (m.tieneMesasUnidas()) {
+                lblCapacidadMesa.setText("Capacidad: " + m.getCapacidadTotal() + " personas (" + m.getDetalleUniones() + ")");
+            } else {
+                lblCapacidadMesa.setText("Capacidad: " + m.getCapacidad() + " personas (Libre)");
+            }
         } else {
             lblCapacidadMesa.setText("Capacidad: -");
         }
@@ -300,7 +304,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Cliente encontrado y seleccionado: " + encontrado.getNombre() + " " + encontrado.getApellido(), "Éxito", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 int resp = JOptionPane.showConfirmDialog(this, 
-                        "No se encontró ningún cliente con la C.I. " + cedula + ".\n¿Desea registrarlo ahora mismo?", 
+                        "No se encontró ningún cliente con la C.I. " + cedula + ".\n¿Desea registrarlo rápidamente ahora?", 
                         "Cliente No Encontrado", JOptionPane.YES_NO_OPTION);
                 if (resp == JOptionPane.YES_OPTION) {
                     registrarClienteRapidoConCedula(cedula);
@@ -312,20 +316,31 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     }
 
     private void registrarClienteRapidoConCedula(String cedulaSugerida) {
-        String cedula = JOptionPane.showInputDialog(this, "Cédula del nuevo cliente:", cedulaSugerida != null ? cedulaSugerida : "");
+        String cedula = JOptionPane.showInputDialog(this, "Cédula / C.I. del cliente:", cedulaSugerida != null ? cedulaSugerida : "");
         if (cedula == null || cedula.trim().isEmpty()) return;
 
-        String nombre = JOptionPane.showInputDialog(this, "Nombre del cliente:");
-        if (nombre == null || nombre.trim().isEmpty()) return;
+        String nombreCompleto = JOptionPane.showInputDialog(this, "Nombre y Apellido del cliente:");
+        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) return;
 
-        String apellido = JOptionPane.showInputDialog(this, "Apellido del cliente:");
-        if (apellido == null) apellido = "";
-
-        String telefono = JOptionPane.showInputDialog(this, "Teléfono de contacto:");
-        if (telefono == null) telefono = "";
+        String nombre = nombreCompleto.trim();
+        String apellido = "";
+        int idx = nombre.indexOf(" ");
+        if (idx > 0) {
+            apellido = nombre.substring(idx + 1).trim();
+            nombre = nombre.substring(0, idx).trim();
+        }
+        if (nombre.length() > 15) nombre = nombre.substring(0, 15);
+        if (apellido.length() > 15) apellido = apellido.substring(0, 15);
 
         try {
-            Cliente nuevo = gestionComandas.registrarClienteRapido(nombre, apellido, cedula, telefono);
+            Cliente nuevo = new Cliente();
+            nuevo.setCedula(cedula.trim());
+            nuevo.setNombre(nombre);
+            nuevo.setApellido(apellido);
+            nuevo.setTelefono("");
+            nuevo.setDireccion("Local");
+            gestionComandas.guardarCliente(nuevo);
+
             cargarClientes();
             for (int i = 0; i < cmbCliente.getItemCount(); i++) {
                 Cliente item = cmbCliente.getItemAt(i);
@@ -334,9 +349,11 @@ public class GestionComandasFrame extends javax.swing.JFrame {
                     break;
                 }
             }
-            JOptionPane.showMessageDialog(this, "Cliente registrado y seleccionado exitosamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-        } catch (ReglaNegocioException | SQLException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Cliente registrado y seleccionado con éxito.", "Registro Rápido", JOptionPane.INFORMATION_MESSAGE);
+        } catch (ReglaNegocioException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Atención", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error al registrar cliente: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -355,7 +372,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
                 cmbCliente.setSelectedItem(cf);
             }
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Error al obtener Consumidor Final: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error al obtener Cliente Rápido: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -629,6 +646,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         cmbTipoPedido = new javax.swing.JComboBox<>();
         lblMesa = new javax.swing.JLabel();
         cmbMesa = new javax.swing.JComboBox<>();
+        btnGestionMesas = new javax.swing.JButton();
         lblCapacidadMesa = new javax.swing.JLabel();
         pnlDetalles = new javax.swing.JPanel();
         lblProducto = new javax.swing.JLabel();
@@ -736,7 +754,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         btnConsumidorFinal.setBackground(new java.awt.Color(230, 238, 248));
         btnConsumidorFinal.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnConsumidorFinal.setForeground(new java.awt.Color(27, 56, 134));
-        btnConsumidorFinal.setText("cliente rapido ");
+        btnConsumidorFinal.setText("Cliente Rápido");
         btnConsumidorFinal.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnConsumidorFinal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -770,10 +788,22 @@ public class GestionComandasFrame extends javax.swing.JFrame {
         });
         pnlClienteMesa.add(cmbMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(345, 62, 230, 26));
 
+        btnGestionMesas.setBackground(new java.awt.Color(27, 56, 134));
+        btnGestionMesas.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnGestionMesas.setForeground(new java.awt.Color(255, 255, 255));
+        btnGestionMesas.setText("🪑 Mesas");
+        btnGestionMesas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnGestionMesas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGestionMesasActionPerformed(evt);
+            }
+        });
+        pnlClienteMesa.add(btnGestionMesas, new org.netbeans.lib.awtextra.AbsoluteConstraints(585, 62, 95, 26));
+
         lblCapacidadMesa.setFont(new java.awt.Font("SansSerif", 2, 12)); // NOI18N
         lblCapacidadMesa.setForeground(new java.awt.Color(102, 102, 102));
         lblCapacidadMesa.setText("Capacidad: -");
-        pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(585, 62, 220, 26));
+        pnlClienteMesa.add(lblCapacidadMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 62, 380, 26));
 
         getContentPane().add(pnlClienteMesa, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 62, 1100, 105));
 
@@ -972,8 +1002,28 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnBuscarClienteActionPerformed
 
     private void btnNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClienteActionPerformed
-        registrarClienteRapidoConCedula(null);
+        String cedulaSugerida = txtBuscarCedula.getText().trim();
+        registrarClienteRapidoConCedula(cedulaSugerida.isEmpty() ? null : cedulaSugerida);
     }//GEN-LAST:event_btnNuevoClienteActionPerformed
+
+    private void abrirGestionClientes(Cliente clienteAEditar, String cedulaSugerida) {
+        GestionClientesDialog dialog = new GestionClientesDialog(this, true, clienteAEditar, cedulaSugerida);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+
+        cargarClientes();
+
+        Cliente elegido = dialog.getClienteSeleccionado();
+        if (elegido != null) {
+            for (int i = 0; i < cmbCliente.getItemCount(); i++) {
+                Cliente item = cmbCliente.getItemAt(i);
+                if (item.getIdCliente() == elegido.getIdCliente()) {
+                    cmbCliente.setSelectedIndex(i);
+                    break;
+                }
+            }
+        }
+    }
 
     private void btnConsumidorFinalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsumidorFinalActionPerformed
         seleccionarConsumidorFinal();
@@ -996,6 +1046,14 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     private void cmbMesaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMesaActionPerformed
         actualizarCapacidadMesa();
     }//GEN-LAST:event_cmbMesaActionPerformed
+
+    private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
+        GestionMesasDialog dialog = new GestionMesasDialog(this, true);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+
+        cargarMesas();
+    }
 
     private void btnAgregarPlatilloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarPlatilloActionPerformed
         agregarPlatillo();
@@ -1059,6 +1117,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnBuscarCliente;
     private javax.swing.JButton btnCancelarComanda;
     private javax.swing.JButton btnConsumidorFinal;
+    private javax.swing.JButton btnGestionMesas;
     private javax.swing.JButton btnLimpiarCarrito;
     private javax.swing.JButton btnNuevoCliente;
     private javax.swing.JButton btnQuitarPlatillo;
