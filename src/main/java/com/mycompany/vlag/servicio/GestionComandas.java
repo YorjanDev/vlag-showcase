@@ -119,6 +119,114 @@ public class GestionComandas {
     public List<Mesa> listarMesasDisponibles() throws SQLException {
         return mesaDAO.listarMesasDisponibles();
     }
+
+    public List<Mesa> listarTodasLasMesas() throws SQLException {
+        return mesaDAO.listarTodasLasMesas();
+    }
+
+    public void guardarMesa(Mesa mesa) throws ReglaNegocioException, SQLException {
+        if (mesa == null) {
+            throw new ReglaNegocioException("Los datos de la mesa son inválidos.");
+        }
+        if (mesa.getNumeroMesa() <= 0) {
+            throw new ReglaNegocioException("El número de mesa debe ser un entero positivo.");
+        }
+        if (mesa.getCapacidad() <= 0) {
+            throw new ReglaNegocioException("La capacidad de puestos de la mesa debe ser mayor a 0.");
+        }
+        if (mesaDAO.existeNumeroMesa(mesa.getNumeroMesa(), mesa.getIdMesa())) {
+            throw new ReglaNegocioException("Ya existe una mesa con el número " + mesa.getNumeroMesa());
+        }
+        if (mesa.getIdMesa() > 0) {
+            boolean ok = mesaDAO.actualizarMesa(mesa);
+            if (!ok) {
+                throw new ReglaNegocioException("No se pudo actualizar la mesa.");
+            }
+        } else {
+            boolean ok = mesaDAO.crearMesa(mesa);
+            if (!ok) {
+                throw new ReglaNegocioException("No se pudo registrar la nueva mesa.");
+            }
+        }
+    }
+
+    public void eliminarMesa(int idMesa) throws ReglaNegocioException, SQLException {
+        if (idMesa <= 0) {
+            throw new ReglaNegocioException("Debe seleccionar una mesa válida para eliminar.");
+        }
+        Mesa m = mesaDAO.obtenerPorId(idMesa);
+        if (m == null) {
+            throw new ReglaNegocioException("La mesa no existe.");
+        }
+        if ("Ocupada".equalsIgnoreCase(m.getEstado())) {
+            throw new ReglaNegocioException("No se puede eliminar la mesa porque actualmente está 'Ocupada'.");
+        }
+        if (mesaDAO.tienePedidosAsociados(idMesa)) {
+            throw new ReglaNegocioException("No se puede eliminar la mesa porque tiene comandas registradas en el historial. Puede modificar su capacidad o número.");
+        }
+        boolean ok = mesaDAO.eliminarMesa(idMesa);
+        if (!ok) {
+            throw new ReglaNegocioException("No se pudo eliminar la mesa.");
+        }
+    }
+
+    public void unirMesas(int idPrincipal, int idSecundaria) throws ReglaNegocioException, SQLException {
+        if (idPrincipal <= 0 || idSecundaria <= 0) {
+            throw new ReglaNegocioException("Debe seleccionar ambas mesas para realizar la unión.");
+        }
+        if (idPrincipal == idSecundaria) {
+            throw new ReglaNegocioException("No se puede unir una mesa consigo misma.");
+        }
+        Mesa principal = mesaDAO.obtenerPorId(idPrincipal);
+        Mesa secundaria = mesaDAO.obtenerPorId(idSecundaria);
+        if (principal == null || secundaria == null) {
+            throw new ReglaNegocioException("Una de las mesas seleccionadas no existe.");
+        }
+        if (!"Libre".equalsIgnoreCase(principal.getEstado()) && !"Unida".equalsIgnoreCase(principal.getEstado())) {
+            throw new ReglaNegocioException("La mesa principal debe estar 'Libre' para unirle otra mesa.");
+        }
+        if (!"Libre".equalsIgnoreCase(secundaria.getEstado())) {
+            throw new ReglaNegocioException("La mesa secundaria a unir debe estar en estado 'Libre'.");
+        }
+        if (secundaria.estaUnidaAotra()) {
+            throw new ReglaNegocioException("La mesa " + secundaria.getNumeroMesa() + " ya se encuentra unida a otra mesa.");
+        }
+        boolean ok = mesaDAO.unirMesas(idPrincipal, idSecundaria);
+        if (!ok) {
+            throw new ReglaNegocioException("No se pudo completar la unión de mesas.");
+        }
+    }
+
+    public void desunirMesa(int idSecundaria) throws ReglaNegocioException, SQLException {
+        if (idSecundaria <= 0) {
+            throw new ReglaNegocioException("Debe seleccionar una mesa válida para separar.");
+        }
+        Mesa m = mesaDAO.obtenerPorId(idSecundaria);
+        if (m == null) {
+            throw new ReglaNegocioException("La mesa no existe.");
+        }
+        if ("Ocupada".equalsIgnoreCase(m.getEstado())) {
+            throw new ReglaNegocioException("No se puede separar una mesa mientras se encuentre 'Ocupada'.");
+        }
+        boolean ok = mesaDAO.desunirMesa(idSecundaria);
+        if (!ok) {
+            throw new ReglaNegocioException("No se pudo separar la mesa.");
+        }
+    }
+
+    public void desunirTodasLasMesas(int idPrincipal) throws ReglaNegocioException, SQLException {
+        if (idPrincipal <= 0) {
+            throw new ReglaNegocioException("Debe seleccionar una mesa válida.");
+        }
+        Mesa m = mesaDAO.obtenerPorId(idPrincipal);
+        if (m == null) {
+            throw new ReglaNegocioException("La mesa no existe.");
+        }
+        if ("Ocupada".equalsIgnoreCase(m.getEstado())) {
+            throw new ReglaNegocioException("No se pueden separar las mesas mientras la mesa principal esté 'Ocupada'.");
+        }
+        mesaDAO.desunirTodasLasMesasDe(idPrincipal);
+    }
     public List<Producto> listarProductosDisponibles() throws SQLException {
         return productoDAO.listarProductosDisponibles();
     }
@@ -161,11 +269,57 @@ public class GestionComandas {
     }
     
     
-     public List<Cliente> listarClientes() {
+    public List<Cliente> listarClientes() {
         return new com.mycompany.vlag.dao.ClienteDAO().listarClientes();
     }
+
     public Cliente buscarClientePorCedula(String cedula) throws SQLException {
         return new com.mycompany.vlag.dao.ClienteDAO().buscarPorCedula(cedula);
+    }
+
+    public void guardarCliente(Cliente cliente) throws ReglaNegocioException, SQLException {
+        if (cliente == null) {
+            throw new ReglaNegocioException("Los datos del cliente son inválidos.");
+        }
+        if (cliente.getNombre() == null || cliente.getNombre().trim().isEmpty()) {
+            throw new ReglaNegocioException("El nombre del cliente es obligatorio.");
+        }
+        if (cliente.getCedula() == null || cliente.getCedula().trim().isEmpty()) {
+            throw new ReglaNegocioException("La cédula del cliente es obligatoria.");
+        }
+        com.mycompany.vlag.dao.ClienteDAO cDao = new com.mycompany.vlag.dao.ClienteDAO();
+        if (cDao.existeCedulaEnOtroCliente(cliente.getCedula(), cliente.getIdCliente())) {
+            throw new ReglaNegocioException("Ya existe otro cliente registrado con la cédula " + cliente.getCedula());
+        }
+        if (cliente.getIdCliente() > 0) {
+            boolean ok = cDao.actualizarCliente(cliente);
+            if (!ok) {
+                throw new ReglaNegocioException("No se pudo actualizar la información del cliente.");
+            }
+        } else {
+            boolean ok = cDao.crearCliente(cliente);
+            if (!ok) {
+                throw new ReglaNegocioException("No se pudo registrar el nuevo cliente en el sistema.");
+            }
+        }
+    }
+
+    public void eliminarCliente(int idCliente) throws ReglaNegocioException, SQLException {
+        if (idCliente <= 0) {
+            throw new ReglaNegocioException("Debe seleccionar un cliente válido para eliminar.");
+        }
+        com.mycompany.vlag.dao.ClienteDAO cDao = new com.mycompany.vlag.dao.ClienteDAO();
+        Cliente c = cDao.buscarPorId(idCliente);
+        if (c != null && ("0".equals(c.getCedula()) || (c.getNombre() != null && (c.getNombre().toLowerCase().contains("consumidor") || c.getNombre().toLowerCase().contains("cliente r"))))) {
+            throw new ReglaNegocioException("No está permitido eliminar el registro de 'Cliente Rápido'.");
+        }
+        if (cDao.tienePedidosAsociados(idCliente)) {
+            throw new ReglaNegocioException("No se puede eliminar este cliente porque posee comandas registradas en el historial. Puede modificar sus datos si se cometió una equivocación.");
+        }
+        boolean ok = cDao.eliminarCliente(idCliente);
+        if (!ok) {
+            throw new ReglaNegocioException("No se pudo eliminar el cliente seleccionado.");
+        }
     }
     public Cliente registrarClienteRapido(String nombre, String apellido, String cedula, String telefono) 
             throws ReglaNegocioException, SQLException {

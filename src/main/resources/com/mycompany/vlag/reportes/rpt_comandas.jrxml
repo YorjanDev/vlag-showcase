@@ -28,16 +28,24 @@
     <field name="items" class="java.lang.String"/>
 
     <title>
-        <band height="42">
+        <band height="52">
+            <image scaleImage="RetainShape" hAlign="Right" vAlign="Top">
+                <reportElement x="712" y="0" width="90" height="52"/>
+                <imageExpression><![CDATA[
+                    com.mycompany.vlag.util.JasperUtil.class.getResourceAsStream(
+                        "/com/mycompany/vlag/recursos/LogoHeader.png"
+                    )
+                ]]></imageExpression>
+            </image>
             <textField>
-                <reportElement x="0" y="0" width="802" height="24"/>
+                <reportElement x="0" y="0" width="690" height="24"/>
                 <textElement textAlignment="Center">
                     <font size="16" isBold="true"/>
                 </textElement>
                 <textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="0" y="24" width="802" height="18"/>
+                <reportElement x="0" y="24" width="690" height="18"/>
                 <textElement textAlignment="Center">
                     <font size="10"/>
                 </textElement>

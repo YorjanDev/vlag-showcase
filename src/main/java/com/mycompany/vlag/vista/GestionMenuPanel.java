@@ -150,11 +150,12 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         TextIDProducto = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         btnCrear = new javax.swing.JButton();
-        btnEliminar = new javax.swing.JButton();
         btnEditar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
         btnSubirImagen = new javax.swing.JButton();
         LbFotoProducto = new javax.swing.JLabel();
+        btnGenerarQrMenu = new javax.swing.JButton();
         PanelListaProductos = new javax.swing.JPanel();
         ScrollProductos = new javax.swing.JScrollPane();
         ListProductos = new javax.swing.JList<>();
@@ -246,15 +247,6 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnCrear.setPreferredSize(new java.awt.Dimension(186, 39));
         btnCrear.addActionListener(this::btnCrearActionPerformed);
 
-        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnEliminar.setForeground(new java.awt.Color(214, 69, 65));
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarIcon.png"))); // NOI18N
-        btnEliminar.setText("Eliminar Producto");
-        btnEliminar.setMaximumSize(new java.awt.Dimension(186, 39));
-        btnEliminar.setMinimumSize(new java.awt.Dimension(186, 39));
-        btnEliminar.setPreferredSize(new java.awt.Dimension(186, 39));
-        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
-
         btnEditar.setBackground(new java.awt.Color(24, 53, 121));
         btnEditar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEditar.setForeground(new java.awt.Color(255, 255, 255));
@@ -264,6 +256,15 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnEditar.setMinimumSize(new java.awt.Dimension(186, 39));
         btnEditar.setPreferredSize(new java.awt.Dimension(186, 39));
         btnEditar.addActionListener(this::btnEditarActionPerformed);
+
+        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnEliminar.setForeground(new java.awt.Color(214, 69, 65));
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarIcon.png"))); // NOI18N
+        btnEliminar.setText("Eliminar Producto");
+        btnEliminar.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnEliminar.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(186, 39));
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         btnCancelar.setBackground(new java.awt.Color(241, 182, 26));
         btnCancelar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -288,6 +289,16 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         LbFotoProducto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(24, 53, 121)));
         LbFotoProducto.setOpaque(true);
 
+        btnGenerarQrMenu.setBackground(new java.awt.Color(204, 204, 204));
+        btnGenerarQrMenu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnGenerarQrMenu.setForeground(new java.awt.Color(0, 0, 0));
+        btnGenerarQrMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/qr-code.png"))); // NOI18N
+        btnGenerarQrMenu.setText("Generar Código QR del menú");
+        btnGenerarQrMenu.setMaximumSize(new java.awt.Dimension(186, 39));
+        btnGenerarQrMenu.setMinimumSize(new java.awt.Dimension(186, 39));
+        btnGenerarQrMenu.setPreferredSize(new java.awt.Dimension(186, 39));
+        btnGenerarQrMenu.addActionListener(this::btnGenerarQrMenuActionPerformed);
+
         javax.swing.GroupLayout PanelFormularioRegistroLayout = new javax.swing.GroupLayout(PanelFormularioRegistro);
         PanelFormularioRegistro.setLayout(PanelFormularioRegistroLayout);
         PanelFormularioRegistroLayout.setHorizontalGroup(
@@ -299,7 +310,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(118, 118, 118))
             .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(18, 18, 18)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(LbDescripcion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
@@ -336,21 +347,29 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                                         .addGap(45, 45, 45)
                                         .addComponent(btnSubirImagen, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
-                                        .addComponent(EsActivo)
-                                        .addGap(23, 23, 23)
-                                        .addComponent(EsInactivo))
-                                    .addComponent(btnEditar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btnCrear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(57, 57, 57)
-                                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(38, 38, 38)
+                                .addComponent(EsActivo)
+                                .addGap(23, 23, 23)
+                                .addComponent(EsInactivo))
                             .addComponent(TextNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 488, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(TextIDProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 488, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(TextDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 486, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnEditar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(57, 57, 57)
+                        .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PanelFormularioRegistroLayout.createSequentialGroup()
+                        .addGap(128, 128, 128)
+                        .addComponent(btnGenerarQrMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         PanelFormularioRegistroLayout.setVerticalGroup(
@@ -400,7 +419,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(EsActivo)
                     .addComponent(EsInactivo))
-                .addGap(69, 69, 69)
+                .addGap(18, 18, 18)
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -408,7 +427,9 @@ public class GestionMenuPanel extends javax.swing.JPanel {
                 .addGroup(PanelFormularioRegistroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(135, 135, 135))
+                .addGap(18, 18, 18)
+                .addComponent(btnGenerarQrMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(186, 186, 186))
         );
 
         PanelListaProductos.setBackground(new java.awt.Color(235, 245, 247));
@@ -481,8 +502,8 @@ public class GestionMenuPanel extends javax.swing.JPanel {
             .addGroup(PanelListaProductosLayout.createSequentialGroup()
                 .addComponent(PanelEncabezado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(ScrollProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 879, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(ScrollProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 786, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -498,12 +519,11 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(PanelFormularioRegistro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(PanelListaProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(PanelFormularioRegistro, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(PanelListaProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -555,6 +575,24 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_ListProductosValueChanged
 
+    private void btnGenerarQrMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarQrMenuActionPerformed
+        try {
+            com.mycompany.vlag.util.MenuQrService servicio = new com.mycompany.vlag.util.MenuQrService();
+            java.awt.image.BufferedImage imagen = servicio.generarQr();
+            String contenido = servicio.obtenerContenidoQr();
+
+            MenuQrDialog dialog = new MenuQrDialog(javax.swing.JOptionPane.getFrameForComponent(this), true);
+            dialog.cargarQr(imagen, contenido);
+            dialog.setLocationRelativeTo(this);
+            dialog.setVisible(true);
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se pudo generar el QR del menu:\n" + ex.getMessage(),
+                    "QR del menu", javax.swing.JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
+        }
+    }//GEN-LAST:event_btnGenerarQrMenuActionPerformed
+
     /**
      * Configura la lógica del panel: grupos de selección única, enlace de
      * botones, cálculo del precio en VES y RBAC.
@@ -580,6 +618,11 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnEditar.addActionListener(e -> cargarSeleccionadoParaEditar());
         btnEliminar.addActionListener(e -> eliminarSeleccionado());
         btnCancelar.addActionListener(e -> limpiarFormulario());
+
+        boolean esAdministradorMenu = adminSesion != null
+                && adminSesion.getRol() != null
+                && "Administrador".equalsIgnoreCase(adminSesion.getRol().trim());
+        btnGenerarQrMenu.setVisible(esAdministradorMenu);
 
         // Recalcular el precio en VES mientras se escribe el precio en USD
         TextPrecioUSD.getDocument().addDocumentListener(new DocumentListener() {
@@ -981,6 +1024,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnGenerarQrMenu;
     private javax.swing.JButton btnSubirImagen;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JSeparator jSeparator1;

@@ -72,25 +72,33 @@
 
     <title>
         <band height="75">
+            <image scaleImage="RetainShape" hAlign="Right" vAlign="Top">
+                <reportElement x="475" y="0" width="80" height="44"/>
+                <imageExpression><![CDATA[
+                    com.mycompany.vlag.util.JasperUtil.class.getResourceAsStream(
+                        "/com/mycompany/vlag/recursos/LogoHeader.png"
+                    )
+                ]]></imageExpression>
+            </image>
             <staticText>
-                <reportElement x="0" y="0" width="555" height="24"/>
+                <reportElement x="0" y="0" width="460" height="24"/>
                 <textElement textAlignment="Center" verticalAlignment="Middle">
                     <font size="16" isBold="true"/>
                 </textElement>
                 <text><![CDATA[REPORTE DE FACTURAS POR RANGO DE FECHA]]></text>
             </staticText>
             <textField>
-                <reportElement x="0" y="26" width="555" height="16"/>
+                <reportElement x="0" y="26" width="460" height="16"/>
                 <textElement textAlignment="Center"/>
                 <textFieldExpression><![CDATA["Rango: " + $P{FECHA_DESDE} + "  -  " + $P{FECHA_HASTA}]]></textFieldExpression>
             </textField>
             <textField>
-                <reportElement x="0" y="44" width="555" height="16"/>
+                <reportElement x="0" y="44" width="460" height="16"/>
                 <textElement textAlignment="Center"/>
                 <textFieldExpression><![CDATA["Generado: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
             </textField>
             <staticText>
-                <reportElement x="0" y="60" width="555" height="12"/>
+                <reportElement x="0" y="60" width="460" height="12"/>
                 <textElement textAlignment="Center">
                     <font size="9"/>
                 </textElement>
