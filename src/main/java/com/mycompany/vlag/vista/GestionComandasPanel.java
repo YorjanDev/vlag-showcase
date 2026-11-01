@@ -1265,7 +1265,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
     private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
         java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
-        GestionMesasDialog dialog = new GestionMesasDialog(padre, true);
+        GestionMesasDialog dialog = new GestionMesasDialog(padre, true, this::cargarMesas);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
 

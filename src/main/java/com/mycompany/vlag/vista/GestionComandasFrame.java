@@ -1048,7 +1048,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbMesaActionPerformed
 
     private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
-        GestionMesasDialog dialog = new GestionMesasDialog(this, true);
+        GestionMesasDialog dialog = new GestionMesasDialog(this, true, this::cargarMesas);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
 
