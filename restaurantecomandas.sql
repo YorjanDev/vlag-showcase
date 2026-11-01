@@ -1,4 +1,5 @@
--- phpMyAdmin SQL Dump
+CREATE DATABASE IF NOT EXISTS restaurantecomandas;
+USE restaurantecomandas;-- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
@@ -141,7 +142,8 @@ CREATE TABLE `mesa` (
   `numero_mesa` int(11) NOT NULL,
   `capacidad` int(11) NOT NULL DEFAULT 4,
   `estado` varchar(20) DEFAULT 'Libre',
-  `codigo_qr` varchar(255) DEFAULT NULL
+  `codigo_qr` varchar(255) DEFAULT NULL,
+  `id_mesa_padre` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -175,6 +177,23 @@ CREATE TABLE `producto` (
   `estado` varchar(20) DEFAULT 'Disponible',
   `imagen` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+--
+-- Volcado de datos para la tabla `mesa`
+--
+
+INSERT INTO `mesa` (`id_mesa`, `numero_mesa`, `capacidad`, `estado`, `codigo_qr`) VALUES
+(1, 1, 2, 'Libre', NULL),
+(2, 2, 2, 'Libre', NULL),
+(3, 3, 4, 'Libre', NULL),
+(4, 4, 4, 'Libre', NULL),
+(5, 5, 4, 'Libre', NULL),
+(6, 6, 4, 'Libre', NULL),
+(7, 7, 6, 'Libre', NULL),
+(8, 8, 6, 'Libre', NULL),
+(9, 9, 8, 'Libre', NULL),
+(10, 10, 4, 'Libre', NULL);
 
 --
 -- Volcado de datos para la tabla `producto`

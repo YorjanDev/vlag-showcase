@@ -252,7 +252,11 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private void actualizarCapacidadMesa() {
         Mesa m = (Mesa) cmbMesa.getSelectedItem();
         if (m != null && "Mesa".equalsIgnoreCase((String) cmbTipoPedido.getSelectedItem())) {
-            lblCapacidadMesa.setText("Capacidad: " + m.getCapacidad() + " personas (Libre)");
+            if (m.tieneMesasUnidas()) {
+                lblCapacidadMesa.setText("Capacidad: " + m.getCapacidadTotal() + " personas (" + m.getDetalleUniones() + ")");
+            } else {
+                lblCapacidadMesa.setText("Capacidad: " + m.getCapacidad() + " personas (Libre)");
+            }
         } else {
             lblCapacidadMesa.setText("Capacidad: -");
         }
@@ -328,20 +332,31 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }
 
     private void registrarClienteRapidoConCedula(String cedulaSugerida) {
-        String cedula = JOptionPane.showInputDialog(this, "Cédula del nuevo cliente:", cedulaSugerida != null ? cedulaSugerida : "");
+        String cedula = JOptionPane.showInputDialog(this, "Cédula / C.I. del cliente:", cedulaSugerida != null ? cedulaSugerida : "");
         if (cedula == null || cedula.trim().isEmpty()) return;
 
-        String nombre = JOptionPane.showInputDialog(this, "Nombre del cliente:");
-        if (nombre == null || nombre.trim().isEmpty()) return;
+        String nombreCompleto = JOptionPane.showInputDialog(this, "Nombre y Apellido del cliente:");
+        if (nombreCompleto == null || nombreCompleto.trim().isEmpty()) return;
 
-        String apellido = JOptionPane.showInputDialog(this, "Apellido del cliente:");
-        if (apellido == null) apellido = "";
-
-        String telefono = JOptionPane.showInputDialog(this, "Teléfono de contacto:");
-        if (telefono == null) telefono = "";
+        String nombre = nombreCompleto.trim();
+        String apellido = "";
+        int idx = nombre.indexOf(" ");
+        if (idx > 0) {
+            apellido = nombre.substring(idx + 1).trim();
+            nombre = nombre.substring(0, idx).trim();
+        }
+        if (nombre.length() > 15) nombre = nombre.substring(0, 15);
+        if (apellido.length() > 15) apellido = apellido.substring(0, 15);
 
         try {
-            Cliente nuevo = gestionComandas.registrarClienteRapido(nombre, apellido, cedula, telefono);
+            Cliente nuevo = new Cliente();
+            nuevo.setCedula(cedula.trim());
+            nuevo.setNombre(nombre);
+            nuevo.setApellido(apellido);
+            nuevo.setTelefono("");
+            nuevo.setDireccion("Local");
+            gestionComandas.guardarCliente(nuevo);
+
             cargarClientes();
             for (int i = 0; i < cmbCliente.getItemCount(); i++) {
                 Cliente item = cmbCliente.getItemAt(i);
@@ -350,7 +365,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                     break;
                 }
             }
-            JOptionPane.showMessageDialog(this, "Cliente registrado y seleccionado exitosamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Cliente registrado y seleccionado en la comanda.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
         } catch (ReglaNegocioException | SQLException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -371,7 +386,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                 cmbCliente.setSelectedItem(cf);
             }
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Error al obtener Consumidor Final: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error al obtener Cliente Rápido: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -671,11 +686,13 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblCliente = new javax.swing.JLabel();
         cmbCliente = new javax.swing.JComboBox<>();
         btnNuevoCliente = new javax.swing.JButton();
+        btnModificarCliente = new javax.swing.JButton();
         btnConsumidorFinal = new javax.swing.JButton();
         lblTipoPedido = new javax.swing.JLabel();
         cmbTipoPedido = new javax.swing.JComboBox<>();
         lblMesa = new javax.swing.JLabel();
         cmbMesa = new javax.swing.JComboBox<>();
+        btnGestionMesas = new javax.swing.JButton();
         lblCapacidadMesa = new javax.swing.JLabel();
         pnlDetalles = new javax.swing.JPanel();
         lblProducto = new javax.swing.JLabel();
@@ -801,6 +818,13 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnNuevoCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnNuevoCliente.addActionListener(this::btnNuevoClienteActionPerformed);
 
+        btnModificarCliente.setBackground(new java.awt.Color(27, 56, 134));
+        btnModificarCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnModificarCliente.setForeground(new java.awt.Color(255, 255, 255));
+        btnModificarCliente.setText("✏️ Modificar");
+        btnModificarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnModificarCliente.addActionListener(this::btnModificarClienteActionPerformed);
+
         btnConsumidorFinal.setBackground(new java.awt.Color(230, 238, 248));
         btnConsumidorFinal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnConsumidorFinal.setForeground(new java.awt.Color(27, 56, 134));
@@ -818,6 +842,13 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblMesa.setText("Mesa en Salón:");
 
         cmbMesa.addActionListener(this::cmbMesaActionPerformed);
+
+        btnGestionMesas.setBackground(new java.awt.Color(27, 56, 134));
+        btnGestionMesas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnGestionMesas.setForeground(new java.awt.Color(255, 255, 255));
+        btnGestionMesas.setText("🪑 Mesas");
+        btnGestionMesas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnGestionMesas.addActionListener(this::btnGestionMesasActionPerformed);
 
         lblCapacidadMesa.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblCapacidadMesa.setForeground(new java.awt.Color(102, 102, 102));
@@ -850,13 +881,17 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                         .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnModificarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnConsumidorFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlClienteMesaLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnGestionMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(543, Short.MAX_VALUE))
         );
         pnlClienteMesaLayout.setVerticalGroup(
@@ -866,6 +901,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                     .addGroup(pnlClienteMesaLayout.createSequentialGroup()
                         .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnModificarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(pnlClienteMesaLayout.createSequentialGroup()
                                 .addGap(2, 2, 2)
                                 .addGroup(pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -884,6 +920,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                     .addComponent(lblTipoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGestionMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -1190,8 +1227,16 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_cmbClienteActionPerformed
 
     private void btnNuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoClienteActionPerformed
-        registrarClienteRapidoConCedula(null);
+        String cedulaSugerida = txtBuscarCedula.getText().trim();
+        registrarClienteRapidoConCedula(cedulaSugerida.isEmpty() ? null : cedulaSugerida);
     }//GEN-LAST:event_btnNuevoClienteActionPerformed
+
+    private void btnModificarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClienteActionPerformed
+        Cliente seleccionado = (Cliente) cmbCliente.getSelectedItem();
+        GestionClientesPanel.mostrarEnDialogo(this, seleccionado, this::cargarClientes);
+
+        cargarClientes();
+    }//GEN-LAST:event_btnModificarClienteActionPerformed
 
     private void btnConsumidorFinalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsumidorFinalActionPerformed
         seleccionarConsumidorFinal();
@@ -1214,6 +1259,12 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private void cmbMesaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMesaActionPerformed
         actualizarCapacidadMesa();
     }//GEN-LAST:event_cmbMesaActionPerformed
+
+    private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
+        GestionMesasPanel.mostrarEnDialogo(this, this::cargarMesas);
+
+        cargarMesas();
+    }
 
     private void btnAgregarPlatilloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarPlatilloActionPerformed
         agregarPlatillo();
@@ -1246,8 +1297,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCancelarComandaActionPerformed
 
     private void btnReporteComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteComandasActionPerformed
-        java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
-        com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas dialog = new com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas(padre, true);
+        com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas dialog = new com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas(javax.swing.JOptionPane.getFrameForComponent(this), true);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
     }//GEN-LAST:event_btnReporteComandasActionPerformed
@@ -1263,7 +1313,9 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnBuscarCliente;
     private javax.swing.JButton btnCancelarComanda;
     private javax.swing.JButton btnConsumidorFinal;
+    private javax.swing.JButton btnGestionMesas;
     private javax.swing.JButton btnLimpiarCarrito;
+    private javax.swing.JButton btnModificarCliente;
     private javax.swing.JButton btnNuevoCliente;
     private javax.swing.JButton btnQuitarPlatillo;
     private javax.swing.JButton btnRefrescar;
