@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -73,6 +74,8 @@ public class FacturacionService {
                                      .setScale(2, RoundingMode.HALF_UP);
 
         Factura factura = new Factura(idPedido, tasaVigente.getIdTasa(), totalUsd, totalBs, metodoPago);
+        factura.setValorTasaBcv(tasaVigente.getValorBsPorUsd());
+        factura.setFechaPago(LocalDateTime.now());
         boolean exito = facturaDAO.emitirFactura(factura);
 
         if (!exito) {

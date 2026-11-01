@@ -8,6 +8,10 @@ import com.mycompany.vlag.servicio.FacturacionService;
 import com.mycompany.vlag.servicio.TasaCambioService;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.print.PrinterException;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -15,7 +19,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.text.MessageFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +30,8 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -890,6 +898,13 @@ public class FacturacionFrame extends javax.swing.JFrame {
         cmbMetodoPago.addItem("Efectivo Bs");
         cmbMetodoPago.addItem("Punto de Venta");
         cmbMetodoPago.addItem("Pago Móvil");
+
+        if (cmbVistaCierre != null) {
+            cmbVistaCierre.removeAllItems();
+            cmbVistaCierre.addItem("📋 Comandas Cobradas");
+            cmbVistaCierre.addItem("💳 Resumen por Métodos");
+            cmbVistaCierre.setSelectedIndex(0);
+        }
     }
 
     // Inicializar listeners de eventos
@@ -1089,6 +1104,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
 
         try {
+            BigDecimal subtotalFacturado = subtotalActualUsd;
             Factura factura = facturacionService.emitirFactura(
                 cp.getIdPedido(), 
                 subtotalActualUsd, 
@@ -1097,18 +1113,17 @@ public class FacturacionFrame extends javax.swing.JFrame {
                 idEmpleadoSesion
             );
 
-            JOptionPane.showMessageDialog(this, 
-                "¡Factura emitida exitosamente!\n\n" +
-                "N° Factura: " + factura.getIdFactura() + "\n" +
-                "Total USD: $" + factura.getTotalUsd().toPlainString() + "\n" +
-                "Total VES: Bs. " + factura.getTotalBs().toPlainString() + "\n" +
-                "Método: " + factura.getMetodoPago() + "\n" +
-                "Comanda #" + cp.getIdPedido() + " Cancelada y Mesa Liberada.", 
-                "Facturación Exitosa", 
-                JOptionPane.INFORMATION_MESSAGE);
+            List<Object[]> items = null;
+            try {
+                items = facturacionService.obtenerItemsComanda(cp.getIdPedido());
+            } catch (Exception e) {
+                // Silencioso si no se pueden recuperar items
+            }
 
             cargarComandasPendientes();
             cargarHistorialFacturas();
+
+            mostrarComprobanteFactura(factura, cp, items, subtotalFacturado, conIva);
 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, 
@@ -1119,6 +1134,111 @@ public class FacturacionFrame extends javax.swing.JFrame {
     }
 
     // Limpiar detalle de factura al quedar vacío
+        // Mostrar comprobante imprimible de la factura emitida
+    private void mostrarComprobanteFactura(Factura factura, ComandaPendiente cp, List<Object[]> items, BigDecimal subtotalUsd, boolean conIva) {
+        StringBuilder sb = new StringBuilder();
+        String sepDoble = "========================================================\n";
+        String sepSimple = "--------------------------------------------------------\n";
+
+        sb.append(sepDoble);
+        sb.append("                     VEGALIA, C.A.                      \n");
+        sb.append("                   RIF: J-50478129-0                    \n");
+        sb.append("              FACTURA DE VENTA / RECIBO                 \n");
+        sb.append(sepDoble);
+        sb.append(String.format(" Factura N°:      %06d\n", factura.getIdFactura()));
+        String fechaStr = factura.getFechaPago() != null 
+                ? factura.getFechaPago().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"))
+                : LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        sb.append(String.format(" Fecha / Hora:    %s\n", fechaStr));
+        sb.append(String.format(" Comanda N°:      #%d\n", cp.getIdPedido()));
+        String mesaStr = (cp.getNumeroMesa() != null && cp.getNumeroMesa() > 0) 
+                ? "Mesa " + cp.getNumeroMesa() 
+                : (cp.getTipoPedido() != null ? cp.getTipoPedido() : "General");
+        sb.append(String.format(" Ubicación/Mesa:  %s\n", mesaStr));
+        sb.append(String.format(" Cliente:         %s\n", (cp.getNombreCliente() != null && !cp.getNombreCliente().trim().isEmpty() ? cp.getNombreCliente() : "Consumidor Final")));
+        sb.append(String.format(" Cédula / RIF:    %s\n", (cp.getCedulaCliente() != null && !cp.getCedulaCliente().trim().isEmpty() ? cp.getCedulaCliente() : "No registrado")));
+        sb.append(String.format(" Método de Pago:  %s\n", factura.getMetodoPago()));
+        if (factura.getValorTasaBcv() != null) {
+            sb.append(String.format(" Tasa BCV:        Bs. %s / USD\n", FORMATO_NUMERO.format(factura.getValorTasaBcv())));
+        }
+        sb.append(sepSimple);
+        sb.append(String.format(" %-4s %-26s %8s %12s\n", "CANT", "DESCRIPCIÓN", "P.UNIT", "TOTAL"));
+        sb.append(sepSimple);
+
+        if (items != null && !items.isEmpty()) {
+            for (Object[] it : items) {
+                String desc = String.valueOf(it[0]);
+                if (desc.length() > 26) {
+                    desc = desc.substring(0, 23) + "...";
+                }
+                int cant = ((Number) it[1]).intValue();
+                BigDecimal pUnit = (BigDecimal) it[2];
+                BigDecimal sub = (BigDecimal) it[3];
+                sb.append(String.format(" %-4d %-26s %8s %12s\n", 
+                        cant, desc, formatearUsd(pUnit), formatearUsd(sub)));
+            }
+        } else {
+            sb.append(" Consumo general registrado en comanda\n");
+        }
+
+        sb.append(sepSimple);
+        sb.append(String.format(" Subtotal:                             %17s\n", formatearUsd(subtotalUsd)));
+        if (conIva) {
+            BigDecimal montoIva = subtotalUsd.multiply(new BigDecimal("0.16")).setScale(2, RoundingMode.HALF_UP);
+            sb.append(String.format(" IVA (16%%):                            %17s\n", formatearUsd(montoIva)));
+        } else {
+            sb.append(" IVA Exento (0%):                      $            0.00\n");
+        }
+        sb.append(sepDoble);
+        sb.append(String.format(" TOTAL USD:                            %17s\n", formatearUsd(factura.getTotalUsd())));
+        sb.append(String.format(" TOTAL BS:                         %21s\n", formatearBs(factura.getTotalBs())));
+        sb.append(sepDoble);
+        sb.append("             ¡GRACIAS POR SU PREFERENCIA!               \n");
+        sb.append("          Este documento certifica su pago.             \n");
+        sb.append(sepDoble);
+
+        JTextArea txtTicket = new JTextArea(sb.toString());
+        txtTicket.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        txtTicket.setEditable(false);
+        txtTicket.setCaretPosition(0);
+        txtTicket.setBackground(new Color(254, 254, 250));
+        txtTicket.setMargin(new Insets(10, 10, 10, 10));
+
+        JScrollPane scroll = new JScrollPane(txtTicket);
+        scroll.setPreferredSize(new Dimension(460, 480));
+
+        Object[] opciones = {"🖨️ Imprimir Factura", "Cerrar"};
+        int res = JOptionPane.showOptionDialog(
+            this,
+            scroll,
+            "Comprobante de Factura N° " + factura.getIdFactura() + " - Vegalia C.A.",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.PLAIN_MESSAGE,
+            null,
+            opciones,
+            opciones[0]
+        );
+
+        if (res == JOptionPane.YES_OPTION) {
+            try {
+                MessageFormat header = new MessageFormat("Vegalia, C.A. - Factura N° " + factura.getIdFactura());
+                MessageFormat footer = new MessageFormat("- Página {0} -");
+                boolean impreso = txtTicket.print(header, footer, true, null, null, true);
+                if (impreso) {
+                    JOptionPane.showMessageDialog(this, 
+                        "La factura N° " + factura.getIdFactura() + " fue enviada a la impresora con éxito.", 
+                        "Impresión Exitosa", 
+                        JOptionPane.INFORMATION_MESSAGE);
+                }
+            } catch (PrinterException pe) {
+                JOptionPane.showMessageDialog(this, 
+                    "No se pudo completar la impresión: " + pe.getMessage(), 
+                    "Error de Impresión", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
     private void limpiarDetalleFactura() {
         DefaultTableModel model = (DefaultTableModel) tblConsumo.getModel();
         model.setRowCount(0);
