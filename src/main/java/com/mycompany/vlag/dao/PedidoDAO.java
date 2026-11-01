@@ -189,4 +189,42 @@ public class PedidoDAO {
         return p;
     }
     
-}
+    
+    public int obtenerTotalComandasHoy() {
+        String sql = "SELECT COUNT(*) FROM pedido WHERE DATE(fecha_hora) = CURDATE()";
+        
+        try (Connection con = DatabaseManager.obtenerConexion();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+        
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+        System.err.println("Error al obtener total de comandas hoy: " + e.getMessage());
+        }
+        
+        return 0;
+    }
+
+
+    public int obtenerComandasPorEstadoHoy(String estado) {
+        String sql = "SELECT COUNT(*) FROM pedido WHERE estado = ? AND DATE(fecha_hora) = CURDATE()";
+        
+        try (Connection conn = DatabaseManager.obtenerConexion();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        
+            stmt.setString(1, estado); // 1. Asignas el parámetro primero
+        
+            try (ResultSet rs = stmt.executeQuery()) { // 2. Ejecutas después
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+        System.err.println("Error al contar comandas por estado hoy: " + e.getMessage());
+    }
+    return 0;
+    }
+    
+  }
