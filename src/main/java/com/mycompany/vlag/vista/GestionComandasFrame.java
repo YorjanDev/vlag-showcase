@@ -62,6 +62,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
      */
     private void inicializarLogica() {
         this.setLocationRelativeTo(null);
+        com.mycompany.vlag.util.IconoUtil.aplicarIcono(this);
         getContentPane().setBackground(new java.awt.Color(241, 245, 248));
         String rol = (usuarioActual != null && usuarioActual.getRol() != null && !usuarioActual.getRol().trim().isEmpty()) 
                 ? usuarioActual.getRol().trim() : "Usuario";

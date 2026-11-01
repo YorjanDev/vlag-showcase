@@ -53,6 +53,7 @@ public class DashboardFrame extends javax.swing.JFrame {
     
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         this.setLocationRelativeTo(null);
+        com.mycompany.vlag.util.IconoUtil.aplicarIcono(this);
         this.setTitle("VLAG - Dashboard (" + (this.usuarioActual != null ? this.usuarioActual.getNombre() : "Invitado") + ")");
     }
 

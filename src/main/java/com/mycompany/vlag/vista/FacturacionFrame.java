@@ -72,6 +72,7 @@ public class FacturacionFrame extends javax.swing.JFrame {
     public FacturacionFrame() {
         initComponents();
         this.setLocationRelativeTo(null);
+        com.mycompany.vlag.util.IconoUtil.aplicarIcono(this);
         configurarTablas();
         configurarAspectoBotones();
         cargarMetodosPago();

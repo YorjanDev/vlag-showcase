@@ -44,6 +44,7 @@ public class CocinaFrame extends javax.swing.JFrame {
 
     private void inicializarCocina() {
         this.setLocationRelativeTo(null);
+        com.mycompany.vlag.util.IconoUtil.aplicarIcono(this);
 
         // 1. Configurar Modelos de las dos tablas
         String[] columnas = {"ID", "Ubicación", "Mesero", "Hora"};

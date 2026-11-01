@@ -22,6 +22,7 @@ public class LoginFrameVlag extends javax.swing.JFrame {
     this.setUndecorated(true); // Quita la barra superior 
     initComponents();
     this.setLocationRelativeTo(null); // Centra la ventana en la pantalla
+    com.mycompany.vlag.util.IconoUtil.aplicarIcono(this);
 }
   private void ejecutarLogin() {
     String usuario = txtUser.getText().trim();
@@ -335,7 +336,7 @@ public class LoginFrameVlag extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
-        new LoginFrameVlag().setVisible(true);
+        new SplashScreenFrame().setVisible(true);
     });
 }
 
