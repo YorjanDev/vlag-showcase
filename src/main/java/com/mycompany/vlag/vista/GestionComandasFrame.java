@@ -1007,22 +1007,9 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnNuevoClienteActionPerformed
 
     private void abrirGestionClientes(Cliente clienteAEditar, String cedulaSugerida) {
-        GestionClientesDialog dialog = new GestionClientesDialog(this, true, clienteAEditar, cedulaSugerida);
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
+        GestionClientesPanel.mostrarEnDialogo(this, clienteAEditar, this::cargarClientes);
 
         cargarClientes();
-
-        Cliente elegido = dialog.getClienteSeleccionado();
-        if (elegido != null) {
-            for (int i = 0; i < cmbCliente.getItemCount(); i++) {
-                Cliente item = cmbCliente.getItemAt(i);
-                if (item.getIdCliente() == elegido.getIdCliente()) {
-                    cmbCliente.setSelectedIndex(i);
-                    break;
-                }
-            }
-        }
     }
 
     private void btnConsumidorFinalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsumidorFinalActionPerformed
@@ -1048,9 +1035,7 @@ public class GestionComandasFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbMesaActionPerformed
 
     private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
-        GestionMesasDialog dialog = new GestionMesasDialog(this, true, this::cargarMesas);
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
+        GestionMesasPanel.mostrarEnDialogo(this, this::cargarMesas);
 
         cargarMesas();
     }

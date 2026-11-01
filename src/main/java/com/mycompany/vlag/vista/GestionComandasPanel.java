@@ -1233,10 +1233,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
     private void btnModificarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarClienteActionPerformed
         Cliente seleccionado = (Cliente) cmbCliente.getSelectedItem();
-        java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
-        GestionClientesDialog dialog = new GestionClientesDialog(padre, true, seleccionado);
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
+        GestionClientesPanel.mostrarEnDialogo(this, seleccionado, this::cargarClientes);
 
         cargarClientes();
     }//GEN-LAST:event_btnModificarClienteActionPerformed
@@ -1264,10 +1261,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_cmbMesaActionPerformed
 
     private void btnGestionMesasActionPerformed(java.awt.event.ActionEvent evt) {
-        java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
-        GestionMesasDialog dialog = new GestionMesasDialog(padre, true, this::cargarMesas);
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
+        GestionMesasPanel.mostrarEnDialogo(this, this::cargarMesas);
 
         cargarMesas();
     }
@@ -1303,8 +1297,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCancelarComandaActionPerformed
 
     private void btnReporteComandasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReporteComandasActionPerformed
-        java.awt.Frame padre = javax.swing.JOptionPane.getFrameForComponent(this);
-        com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas dialog = new com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas(padre, true);
+        com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas dialog = new com.mycompany.vlag.vista.reportes.FrmFiltroReporteComandas(javax.swing.JOptionPane.getFrameForComponent(this), true);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
     }//GEN-LAST:event_btnReporteComandasActionPerformed
