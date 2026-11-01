@@ -179,14 +179,18 @@
                           <Component id="cmbCliente" min="-2" pref="250" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="btnNuevoCliente" min="-2" pref="114" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                          <Component id="btnModificarCliente" min="-2" pref="125" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                           <Component id="btnConsumidorFinal" min="-2" pref="140" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="cmbMesa" min="-2" pref="180" max="-2" attributes="0"/>
+                          <Component id="cmbMesa" min="-2" pref="210" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="lblCapacidadMesa" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Component id="btnGestionMesas" min="-2" pref="115" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="lblCapacidadMesa" min="-2" pref="320" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace pref="543" max="32767" attributes="0"/>
@@ -200,6 +204,7 @@
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Component id="btnNuevoCliente" min="-2" pref="34" max="-2" attributes="0"/>
+                              <Component id="btnModificarCliente" min="-2" pref="34" max="-2" attributes="0"/>
                               <Group type="102" attributes="0">
                                   <EmptySpace min="2" pref="2" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
@@ -225,6 +230,7 @@
                       <Component id="lblTipoPedido" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="lblMesa" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="cmbMesa" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
+                      <Component id="btnGestionMesas" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="lblCapacidadMesa" alignment="3" min="-2" pref="26" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
@@ -319,6 +325,26 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnNuevoClienteActionPerformed"/>
           </Events>
         </Component>
+        <Component class="javax.swing.JButton" name="btnModificarCliente">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="86" green="38" red="1b" type="rgb"/>
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="14" style="1"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="&#x270f;&#xfe0f; Modificar"/>
+            <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+              <Color id="Cursor Por defecto"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnModificarClienteActionPerformed"/>
+          </Events>
+        </Component>
         <Component class="javax.swing.JButton" name="btnConsumidorFinal">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -371,6 +397,26 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Mesa en Sal&#xf3;n:"/>
           </Properties>
+        </Component>
+        <Component class="javax.swing.JButton" name="btnGestionMesas">
+          <Properties>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="86" green="38" red="1b" type="rgb"/>
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="13" style="1"/>
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="&#x1fa91; Mesas"/>
+            <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+              <Color id="Cursor Por defecto"/>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGestionMesasActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JComboBox" name="cmbMesa">
           <Properties>
