@@ -180,6 +180,35 @@ public class FacturaDAO {
         return resultados;
     }
 
+    public double obtenerIngresosHoy() {
+        String sql = "SELECT SUM(total_usd) FROM factura WHERE DATE(fecha_pago) = CURDATE()";
+        
+        try (Connection con = DatabaseManager.obtenerConexion();
+                
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            
+            if (rs.next()) return rs.getDouble(1);
+        } catch (SQLException e) {
+        System.err.println("Error al cargar ingresos hoy: " + e.getMessage());
+        }
+        return 0.0;
+    }
+    
+    public double obtenerIngresosAyer() {
+        String sql = "SELECT SUM(total_usd) FROM factura WHERE DATE(fecha_pago) = CURDATE() - INTERVAL 1 DAY";
+        
+        try (Connection con = DatabaseManager.obtenerConexion();
+                
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            
+            if (rs.next()) return rs.getDouble(1);
+        } catch (SQLException e) {
+        System.err.println("Error ingresos ayer: " + e.getMessage());
+        }
+        return 0.0;
+    }
     // Facturas y comandas pagadas en una fecha específica para detalle de cierre
     public List<Factura> obtenerFacturasPorFecha(LocalDate fecha) throws SQLException {
         List<Factura> lista = new ArrayList<>();

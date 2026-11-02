@@ -178,7 +178,30 @@ public class ProductoDAO {
         }
         return false;
     }
-
+    public String[] obtenerProductoMasVendidoHoy() {
+        String sql = "SELECT p.nombre, SUM(dp.cantidad) as total_vendidos " +
+                 "FROM detalle_pedido dp " +
+                 "JOIN producto p ON dp.id_producto = p.id_producto " +
+                 "JOIN pedido ped ON dp.id_pedido = ped.id_pedido " +
+                 "WHERE DATE(ped.fecha_hora) = CURDATE() " +
+                 "GROUP BY p.id_producto, p.nombre " +
+                 "ORDER BY total_vendidos DESC " +
+                 "LIMIT 1";
+                 
+        try (Connection con = DatabaseManager.obtenerConexion();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+        
+            if (rs.next()) {
+                String nombre = rs.getString("nombre");
+                int cantidad = rs.getInt("total_vendidos");
+                return new String[]{nombre, String.valueOf(cantidad)};
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al obtener el producto estrella de hoy: " + e.getMessage());
+        }
+        return new String[]{"Sin ventas hoy", "0"};
+    }
     public List<Producto> listarProductosDisponibles() throws SQLException {
         List<Producto> lista = new ArrayList<>();
         String sql = "SELECT p.id_producto, p.id_categoria, c.nombre AS nombre_categoria, "

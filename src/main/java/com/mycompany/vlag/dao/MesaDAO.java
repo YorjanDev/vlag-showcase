@@ -307,4 +307,36 @@ public class MesaDAO {
             System.err.println("Error al verificar o inicializar mesas por defecto: " + e.getMessage());
         }
     }
+    
+    public int contarTotalMesas() {
+    String sql = "SELECT COUNT(*) FROM mesa";
+    try (Connection con = DatabaseManager.obtenerConexion();
+         PreparedStatement stmt = con.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+        if (rs.next()) {
+            return rs.getInt(1); 
+        }
+    } catch (SQLException e) {
+        System.err.println("Error al contar total de mesas: " + e.getMessage());
+    }
+    return 0;
+}
+
+    public int contarMesasPorEstado(String estado) {
+        String sql = "SELECT COUNT(*) FROM mesa WHERE estado = ?";
+        
+        try (Connection con = DatabaseManager.obtenerConexion();
+            PreparedStatement stmt = con.prepareStatement(sql)) {
+        
+            stmt.setString(1, estado);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al contar mesas por estado: " + e.getMessage());
+        }
+    return 0;
+    }
 }
