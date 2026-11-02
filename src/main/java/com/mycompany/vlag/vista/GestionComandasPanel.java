@@ -691,8 +691,8 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblTipoPedido = new javax.swing.JLabel();
         cmbTipoPedido = new javax.swing.JComboBox<>();
         lblMesa = new javax.swing.JLabel();
-        cmbMesa = new javax.swing.JComboBox<>();
         btnGestionMesas = new javax.swing.JButton();
+        cmbMesa = new javax.swing.JComboBox<>();
         lblCapacidadMesa = new javax.swing.JLabel();
         pnlDetalles = new javax.swing.JPanel();
         lblProducto = new javax.swing.JLabel();
@@ -800,7 +800,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnBuscarCliente.setBackground(new java.awt.Color(27, 56, 134));
         btnBuscarCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBuscarCliente.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarCliente.setText("🔍 Buscar");
+        btnBuscarCliente.setText("Buscar");
         btnBuscarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnBuscarCliente.addActionListener(this::btnBuscarClienteActionPerformed);
 
@@ -821,7 +821,8 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         btnModificarCliente.setBackground(new java.awt.Color(27, 56, 134));
         btnModificarCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnModificarCliente.setForeground(new java.awt.Color(255, 255, 255));
-        btnModificarCliente.setText("✏️ Modificar");
+        btnModificarCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EditIcon.png"))); // NOI18N
+        btnModificarCliente.setText("Modificar");
         btnModificarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnModificarCliente.addActionListener(this::btnModificarClienteActionPerformed);
 
@@ -841,14 +842,14 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         lblMesa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblMesa.setText("Mesa en Salón:");
 
-        cmbMesa.addActionListener(this::cmbMesaActionPerformed);
-
         btnGestionMesas.setBackground(new java.awt.Color(27, 56, 134));
         btnGestionMesas.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGestionMesas.setForeground(new java.awt.Color(255, 255, 255));
-        btnGestionMesas.setText("🪑 Mesas");
+        btnGestionMesas.setText("Mesas");
         btnGestionMesas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnGestionMesas.addActionListener(this::btnGestionMesasActionPerformed);
+
+        cmbMesa.addActionListener(this::cmbMesaActionPerformed);
 
         lblCapacidadMesa.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblCapacidadMesa.setForeground(new java.awt.Color(102, 102, 102));
@@ -881,9 +882,9 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                         .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnNuevoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(8, 8, 8)
                         .addComponent(btnModificarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(8, 8, 8)
                         .addComponent(btnConsumidorFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlClienteMesaLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -892,7 +893,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                         .addComponent(btnGestionMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lblCapacidadMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(543, Short.MAX_VALUE))
+                .addContainerGap(412, Short.MAX_VALUE))
         );
         pnlClienteMesaLayout.setVerticalGroup(
             pnlClienteMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1076,7 +1077,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
                 .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAgregarPlatillo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 71, Short.MAX_VALUE)
                 .addComponent(jScrollPaneDetalles, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDetallesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1136,7 +1137,7 @@ public class GestionComandasPanel extends javax.swing.JPanel {
 
         lblLeyenda.setFont(new java.awt.Font("Segoe UI", 2, 13)); // NOI18N
         lblLeyenda.setForeground(new java.awt.Color(102, 102, 102));
-        lblLeyenda.setText("Ciclo: 🟡 Pendiente ➔ 🔵 En Cocina ➔ 🟢 ¡Listo! ➔ ⚪ Entregado");
+        lblLeyenda.setText("Ciclo: → Pendiente → En Cocina → ¡Listo! → Entregado");
 
         lblNotificacion.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblNotificacion.setForeground(new java.awt.Color(27, 56, 134));

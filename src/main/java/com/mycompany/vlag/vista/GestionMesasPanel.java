@@ -228,7 +228,7 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         lblCapacidad = new javax.swing.JLabel();
         spnCapacidad = new javax.swing.JSpinner();
         lblEstado = new javax.swing.JLabel();
-        cmbEstado = new javax.swing.JComboBox<>();
+        cmbEstado = new javax.swing.JComboBox();
         lblNotaCapacidad = new javax.swing.JLabel();
         btnNuevo = new javax.swing.JButton();
         btnGuardar = new javax.swing.JButton();
@@ -238,7 +238,7 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         lblMesaPrincipal = new javax.swing.JLabel();
         lblMesaPrincipalValor = new javax.swing.JLabel();
         lblUnirCon = new javax.swing.JLabel();
-        cmbMesasDisponibles = new javax.swing.JComboBox<>();
+        cmbMesasDisponibles = new javax.swing.JComboBox();
         btnUnir = new javax.swing.JButton();
         btnDesunir = new javax.swing.JButton();
         lblResultadoUnion = new javax.swing.JLabel();
@@ -284,10 +284,8 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         lblTituloDirectorio.setForeground(new java.awt.Color(27, 56, 134));
         lblTituloDirectorio.setText("Directorio de Mesas");
 
-        lblBuscar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblBuscar.setText("Buscar:");
 
-        txtBuscar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBuscarKeyReleased(evt);
@@ -322,8 +320,10 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         lblConteo.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblConteo.setText("Total mesas: 0");
 
-        btnRefrescar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        btnRefrescar.setText("🔄 Refrescar");
+        btnRefrescar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnRefrescar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
+        btnRefrescar.setText("Refrescar");
+        btnRefrescar.setActionCommand("Refrescar");
         btnRefrescar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRefrescarActionPerformed(evt);
@@ -374,32 +374,30 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         pnlFormularioMesa.setBackground(new java.awt.Color(255, 255, 255));
         pnlFormularioMesa.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Configuración de Mesa", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 13), new java.awt.Color(27, 56, 134))); // NOI18N
 
-        lblNumero.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblNumero.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblNumero.setText("Número de Mesa:");
 
-        spnNumero.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         spnNumero.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
 
-        lblCapacidad.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCapacidad.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblCapacidad.setText("Capacidad (puestos):");
 
-        spnCapacidad.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         spnCapacidad.setModel(new javax.swing.SpinnerNumberModel(4, 1, null, 1));
 
-        lblEstado.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblEstado.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblEstado.setText("Estado:");
 
-        cmbEstado.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Libre", "Ocupada" }));
+        cmbEstado.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Libre", "Ocupada" }));
 
         lblNotaCapacidad.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
         lblNotaCapacidad.setForeground(new java.awt.Color(102, 102, 102));
-        lblNotaCapacidad.setText("💡 Capacidad personalizable libremente sin restricciones fijas.");
+        lblNotaCapacidad.setText("Capacidad personalizable libremente sin restricciones fijas.");
 
         btnNuevo.setBackground(new java.awt.Color(44, 108, 217));
-        btnNuevo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo.setText("➕ Nueva Mesa");
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/AddIcon.png"))); // NOI18N
+        btnNuevo.setText("Nueva Mesa");
         btnNuevo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNuevoActionPerformed(evt);
@@ -407,9 +405,10 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         });
 
         btnGuardar.setBackground(new java.awt.Color(27, 56, 134));
-        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setText("💾 Guardar");
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_guardar.png"))); // NOI18N
+        btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -417,9 +416,10 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         });
 
         btnEliminar.setBackground(new java.awt.Color(211, 47, 47));
-        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminar.setText("🗑️ Eliminar");
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarIcon.png"))); // NOI18N
+        btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
@@ -437,7 +437,7 @@ public class GestionMesasPanel extends javax.swing.JPanel {
                     .addGroup(pnlFormularioMesaLayout.createSequentialGroup()
                         .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlFormularioMesaLayout.createSequentialGroup()
@@ -480,25 +480,26 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         pnlUnirMesas.setBackground(new java.awt.Color(255, 255, 255));
         pnlUnirMesas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Unión Dinámica de Mesas (Sumar Puestos)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 13), new java.awt.Color(27, 56, 134))); // NOI18N
 
-        lblInfoUnion.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
-        lblInfoUnion.setText("✅ Une dos mesas para sumar automáticamente sus puestos en comandas.");
+        lblInfoUnion.setFont(new java.awt.Font("Segoe UI", 2, 13)); // NOI18N
+        lblInfoUnion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/link.png"))); // NOI18N
+        lblInfoUnion.setText(" Une dos mesas para sumar automáticamente sus puestos en comandas.");
 
-        lblMesaPrincipal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMesaPrincipal.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblMesaPrincipal.setText("Mesa Principal:");
 
-        lblMesaPrincipalValor.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblMesaPrincipalValor.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblMesaPrincipalValor.setForeground(new java.awt.Color(27, 56, 134));
         lblMesaPrincipalValor.setText("(Seleccione una mesa)");
 
-        lblUnirCon.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblUnirCon.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblUnirCon.setText("Unir con Mesa:");
 
-        cmbMesasDisponibles.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-
         btnUnir.setBackground(new java.awt.Color(34, 139, 34));
-        btnUnir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnUnir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnUnir.setForeground(new java.awt.Color(255, 255, 255));
-        btnUnir.setText("🔗 Unir Mesas");
+        btnUnir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/UnirMesas (1).png"))); // NOI18N
+        btnUnir.setText(" Unir Mesas");
+        btnUnir.setActionCommand(" Unir Mesas");
         btnUnir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUnirActionPerformed(evt);
@@ -506,9 +507,10 @@ public class GestionMesasPanel extends javax.swing.JPanel {
         });
 
         btnDesunir.setBackground(new java.awt.Color(230, 81, 0));
-        btnDesunir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnDesunir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnDesunir.setForeground(new java.awt.Color(255, 255, 255));
-        btnDesunir.setText("✂️ Separar / Desunir");
+        btnDesunir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/SepararMesas.png"))); // NOI18N
+        btnDesunir.setText("Separar / Desunir");
         btnDesunir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDesunirActionPerformed(evt);
@@ -561,7 +563,7 @@ public class GestionMesasPanel extends javax.swing.JPanel {
                     .addComponent(btnDesunir, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblResultadoUnion, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(110, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout pnlDetallesMesaLayout = new javax.swing.GroupLayout(pnlDetallesMesa);
@@ -812,8 +814,8 @@ public class GestionMesasPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnNuevo;
     private javax.swing.JButton btnRefrescar;
     private javax.swing.JButton btnUnir;
-    private javax.swing.JComboBox<String> cmbEstado;
-    private javax.swing.JComboBox<Mesa> cmbMesasDisponibles;
+    private javax.swing.JComboBox cmbEstado;
+    private javax.swing.JComboBox cmbMesasDisponibles;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBuscar;
     private javax.swing.JLabel lblCapacidad;

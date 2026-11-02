@@ -222,10 +222,8 @@ public class GestionClientesPanel extends javax.swing.JPanel {
         lblTituloDirectorio.setForeground(new java.awt.Color(27, 56, 134));
         lblTituloDirectorio.setText("Directorio de Clientes");
 
-        lblBuscar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         lblBuscar.setText("Buscar:");
 
-        txtBuscar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
         txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBuscarKeyReleased(evt);
@@ -260,8 +258,9 @@ public class GestionClientesPanel extends javax.swing.JPanel {
         lblConteo.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lblConteo.setText("Total clientes: 0");
 
-        btnRefrescar.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-        btnRefrescar.setText("🔄 Refrescar");
+        btnRefrescar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnRefrescar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_refrescar.png"))); // NOI18N
+        btnRefrescar.setText("Refrescar");
         btnRefrescar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRefrescarActionPerformed(evt);
@@ -310,27 +309,26 @@ public class GestionClientesPanel extends javax.swing.JPanel {
         pnlFormularioCliente.setBackground(new java.awt.Color(255, 255, 255));
         pnlFormularioCliente.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Edición del Cliente Seleccionado", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 13), new java.awt.Color(27, 56, 134))); // NOI18N
 
-        lblInfo.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
-        lblInfo.setText("✏️ Corrige errores en C.I. / Nombre o elimina clientes creados por error.");
+        lblInfo.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EditIcon.png"))); // NOI18N
+        lblInfo.setText("Corrige errores en C.I. / Nombre o elimina clientes creados por error.");
 
-        lblCedula.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblCedula.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblCedula.setText("Cédula de Identidad:");
 
-        txtCedula.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
-
-        lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblNombre.setText("Nombre y Apellido:");
-
-        txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 12)); // NOI18N
 
         lblAviso.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
         lblAviso.setForeground(new java.awt.Color(102, 102, 102));
         lblAviso.setText("Nota: El 'Cliente Rápido' (C.I. 0) es un registro protegido del sistema.");
 
         btnGuardar.setBackground(new java.awt.Color(27, 56, 134));
-        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setText("💾 Modificar Cliente");
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EditCliente.png"))); // NOI18N
+        btnGuardar.setText("Modificar Cliente");
+        btnGuardar.setActionCommand(" Modificar Cliente");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -338,9 +336,11 @@ public class GestionClientesPanel extends javax.swing.JPanel {
         });
 
         btnEliminar.setBackground(new java.awt.Color(211, 47, 47));
-        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminar.setText("🗑️ Eliminar Cliente");
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/EliminarCliente.png"))); // NOI18N
+        btnEliminar.setText("Eliminar Cliente");
+        btnEliminar.setToolTipText("");
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
@@ -356,7 +356,7 @@ public class GestionClientesPanel extends javax.swing.JPanel {
                 .addGroup(pnlFormularioClienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlFormularioClienteLayout.createSequentialGroup()
-                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, 208, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlFormularioClienteLayout.createSequentialGroup()
@@ -389,7 +389,7 @@ public class GestionClientesPanel extends javax.swing.JPanel {
                 .addGroup(pnlFormularioClienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(180, Short.MAX_VALUE))
+                .addContainerGap(199, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
