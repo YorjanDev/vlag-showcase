@@ -200,7 +200,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Refrescar"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Default Cursor"/>
+                  <Color id="Cursor Por defecto"/>
                 </Property>
                 <Property name="iconTextGap" type="int" value="6"/>
               </Properties>
@@ -256,7 +256,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="PROCESAR COBRO"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Default Cursor"/>
+                  <Color id="Cursor Por defecto"/>
                 </Property>
                 <Property name="iconTextGap" type="int" value="10"/>
               </Properties>
@@ -468,7 +468,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Actualizar Tasa BCV"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Default Cursor"/>
+                  <Color id="Cursor Por defecto"/>
                 </Property>
                 <Property name="iconTextGap" type="int" value="8"/>
               </Properties>
@@ -569,9 +569,6 @@
           <SubComponents>
             <Component class="javax.swing.JButton" name="btnReporteVentas">
               <Properties>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="0" green="0" red="0" type="rgb"/>
-                </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/com/mycompany/vlag/recursos/ic_reporte.png"/>
                 </Property>
@@ -634,7 +631,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Calcular Cierre"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Default Cursor"/>
+                  <Color id="Cursor Por defecto"/>
                 </Property>
                 <Property name="iconTextGap" type="int" value="8"/>
               </Properties>
@@ -859,7 +856,7 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Anular Factura"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Default Cursor"/>
+                  <Color id="Cursor Por defecto"/>
                 </Property>
                 <Property name="iconTextGap" type="int" value="6"/>
               </Properties>
@@ -905,7 +902,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="8d" green="8c" red="7f" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="* Para anular una factura se requiere contrase&#xf1;a y autorizaci&#xf3;n de Administrador (Req. 2.2.4.4)"/>
+                <Property name="text" type="java.lang.String" value="* Para anular una factura se requiere contrase&#xf1;a y autorizaci&#xf3;n de Administrador"/>
               </Properties>
             </Component>
           </SubComponents>

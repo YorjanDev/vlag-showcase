@@ -106,6 +106,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         });
 
         configurarEventoBoton(PanelBtnComandas, TextComandas, () -> {
+            panelComandas.aplicarPermisosComandas(this.rolUsuario);
             panelComandas.recargarComandas();
             cl.show(PanelVista, "CARD_COMANDAS");
         });
@@ -217,8 +218,7 @@ public class DashboardFrame extends javax.swing.JFrame {
         java.awt.CardLayout cl = (java.awt.CardLayout) PanelVista.getLayout();
         cl.show(PanelVista, "CARD_FACTURACION");
         
-    } else if (rolLimpio.equals("cocina")) {
-        // Cocina: monitor de producción; sin acceso a Empleados ni Facturación
+    } else if (rolLimpio.equals("cocina") || rolLimpio.equals("Cocina"))  {
         PanelBtnInicio.setVisible(true);
         PanelBtnComandas.setVisible(true);
         PanelBtnMenu.setVisible(true);

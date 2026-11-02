@@ -375,7 +375,6 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
 
         pnlCierreCaja.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnReporteVentas.setForeground(new java.awt.Color(0, 0, 0));
         btnReporteVentas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/ic_reporte.png"))); // NOI18N
         btnReporteVentas.setText("Reporte de Ventas");
         btnReporteVentas.addActionListener(this::btnReporteVentasActionPerformed);
@@ -553,7 +552,7 @@ public class GestionFacturacionPagos extends javax.swing.JPanel {
 
         lblNotaHistorial.setFont(new java.awt.Font("Segoe UI", 2, 11)); // NOI18N
         lblNotaHistorial.setForeground(new java.awt.Color(127, 140, 141));
-        lblNotaHistorial.setText("* Para anular una factura se requiere contraseña y autorización de Administrador (Req. 2.2.4.4)");
+        lblNotaHistorial.setText("* Para anular una factura se requiere contraseña y autorización de Administrador");
 
         javax.swing.GroupLayout pnlHistorialFacturasLayout = new javax.swing.GroupLayout(pnlHistorialFacturas);
         pnlHistorialFacturas.setLayout(pnlHistorialFacturasLayout);

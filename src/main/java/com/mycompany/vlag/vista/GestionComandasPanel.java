@@ -166,7 +166,26 @@ public class GestionComandasPanel extends javax.swing.JPanel {
         });
 
     }
+public void aplicarPermisosComandas(String rolUsuario) {
+    if (rolUsuario == null) return;
+    String rolLimpio = rolUsuario.trim().toLowerCase();
 
+    if (rolLimpio.equals("Cocina") || rolLimpio.equals("cocina"))  {
+        pnlClienteMesa.setVisible(false);
+        pnlDetalles.setVisible(false); 
+        
+    } else if (rolLimpio.equals("mesero") || rolLimpio.equals("empleado")) {
+        btnAvanzarEstado.setEnabled(false);   
+        btnCancelarComanda.setEnabled(false);
+        btnAvanzarEstado.setToolTipText("No tienes permisos para modificar el estado de las comandas.");
+        btnCancelarComanda.setToolTipText("Acción restringida para meseros.");
+        
+    } else if (rolLimpio.equals("Administrador") || rolLimpio.equals("Admin")) {
+        pnlDetalles.setVisible(true);
+        btnAvanzarEstado.setEnabled(true);
+        btnCancelarComanda.setEnabled(true);
+    }
+}
     private void optimizarTablaDetalles() {
         tblDetalles.setRowHeight(26);
         tblDetalles.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));

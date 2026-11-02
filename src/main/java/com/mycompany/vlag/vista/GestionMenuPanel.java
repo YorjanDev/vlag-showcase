@@ -291,7 +291,6 @@ public class GestionMenuPanel extends javax.swing.JPanel {
 
         btnGenerarQrMenu.setBackground(new java.awt.Color(204, 204, 204));
         btnGenerarQrMenu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnGenerarQrMenu.setForeground(new java.awt.Color(0, 0, 0));
         btnGenerarQrMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/vlag/recursos/qr-code.png"))); // NOI18N
         btnGenerarQrMenu.setText("Generar Código QR del menú");
         btnGenerarQrMenu.setMaximumSize(new java.awt.Dimension(186, 39));
@@ -648,6 +647,7 @@ public class GestionMenuPanel extends javax.swing.JPanel {
         btnCrear.setEnabled(esAdministrador);
         btnEditar.setEnabled(esAdministrador);
         btnEliminar.setEnabled(esAdministrador);
+        btnSubirImagen.setEnabled(esAdministrador);
 
         limpiarFormulario();
         
