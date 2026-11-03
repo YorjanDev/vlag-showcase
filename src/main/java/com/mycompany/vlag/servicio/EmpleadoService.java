@@ -86,6 +86,11 @@ public class EmpleadoService {
             throw new ReglaNegocioException("El empleado seleccionado ya no existe.");
         }
 
+        // Al modificar, se conserva el estado actual. Si algun registro historico
+        // llego sin estado, se normaliza a Activo en lugar de dejar null.
+        usuario.setEstado(actual.getEstado() != null && !actual.getEstado().trim().isEmpty()
+                ? actual.getEstado().trim() : "Activo");
+
         boolean esAdministrador = adminSesion != null
                 && ROL_ADMINISTRADOR.equalsIgnoreCase(adminSesion.getRol());
 

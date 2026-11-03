@@ -105,7 +105,8 @@ public Usuario obtenerPorNombreUsuario(String nombreUsuario) throws SQLException
             sentencia.setString(4, usuario.getDireccion());
             sentencia.setString(5, usuario.getUsuario());
             sentencia.setString(6, usuario.getRol());
-            sentencia.setString(7, usuario.getEstado());
+            sentencia.setString(7, usuario.getEstado() != null && !usuario.getEstado().trim().isEmpty()
+                    ? usuario.getEstado().trim() : "Activo");
             sentencia.setInt(8, usuario.getIdEmpleado());
 
             return sentencia.executeUpdate() > 0;
