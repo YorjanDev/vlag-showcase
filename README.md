@@ -82,9 +82,9 @@ mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.mycompan
 
 ## Limitaciones conocidas y alcance
 
-    El alcance se delimita exclusivamente a gestión de comandas y facturación; no incluye módulos de inventario, nómina ni contabilidad.
+El alcance se delimita exclusivamente a gestión de comandas y facturación; no incluye módulos de inventario, nómina ni contabilidad.
 
-    Pensado para ejecución en entorno local con MariaDB/XAMPP (sin despliegue en la nube ni sincronización multi-sucursal).
+Pensado para ejecución en entorno local con MariaDB/XAMPP (sin despliegue en la nube ni sincronización multi-sucursal).
 
 Licencia
 
