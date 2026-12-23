@@ -71,3 +71,21 @@ mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.mycompan
 ```
 
 (También puede ejecutarse `com.mycompany.vlag.vista.LoginFrameVlag` directamente para ir al inicio de sesión.)
+
+## Base de datos (XAMPP / MariaDB)
+
+1. Inicia **Apache** y **MySQL / MariaDB** en tu entorno local (XAMPP o servicio nativo en Linux).
+2. Crea una base de datos vacía llamada `restaurantecomandas`.
+3. Importa el archivo `database/restaurantecomandas.sql` desde **phpMyAdmin** o por terminal:
+   ```bash
+   mysql -u root -p restaurantecomandas < database/restaurantecomandas.sql
+
+## Limitaciones conocidas y alcance
+
+    El alcance se delimita exclusivamente a gestión de comandas y facturación; no incluye módulos de inventario, nómina ni contabilidad.
+
+    Pensado para ejecución en entorno local con MariaDB/XAMPP (sin despliegue en la nube ni sincronización multi-sucursal).
+
+Licencia
+
+Distribuido bajo licencia MIT. Consulta el archivo LICENSE para más detalles.
