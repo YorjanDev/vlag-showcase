@@ -1,4 +1,5 @@
 # Vlag Showcase
+> **Nota:** Esta es una copia personal basada en un proyecto académico grupal desarrollado durante mi formación universitaria. Se conserva su alcance original delimitado (gestión de comandas y facturación); las mejoras en esta copia se enfocan en limpieza de configuración, esquema SQL reproducible y pruebas unitarias.
 
 Sistema de comandas de restaurante en **Java Swing** con **MariaDB**, organizado bajo una arquitectura **MVC** (`modelo/`, `dao/`, `servicio/`, `vista/`, `util/`).
 
